@@ -1,0 +1,55 @@
+﻿@using NonFactors.Mvc.Grid
+<h3>Entidades Auditoras</h3>
+<div class="col-md-12">
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="EntidadAuditoraJS.add.open();">
+            <span class="glyphicon glyphicon-plus"></span>
+        </button>
+    </div>
+</div>
+<div class="col-md-12">
+    <hr />
+    @Html.AjaxGrid(Url.Action("EntidadAuditoraGrid"), new { id = "EntidadAuditoraGrid" })
+</div>
+<div class="col-md-6">
+    <h3 id="ttl-ea">Entidades Auditadas</h3>
+    <div class="col-md-12">
+        <div class="btn-group pull-right" role="group">
+            <button id="btn-add-auditada" type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="EntidadAuditadaJS.add.open();" disabled>
+                <span class="glyphicon glyphicon-plus"></span>
+            </button>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <hr />
+        @Html.AjaxGrid(Url.Action("EntidadAuditadaGrid", "EntidadAuditada"), new { id = "EntidadAuditadaGrid" })
+    </div>
+</div>
+<hr />
+<div class="col-md-6">
+    <h3 id="ttl-ev">Entidades Verificadoras</h3>
+    <div class="col-md-12">
+        <div class="btn-group pull-right" role="group">
+            <button id="btn-add-verificadora" type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="EntidadVerificadoraJS.add.open();" disabled>
+                <span class="glyphicon glyphicon-plus"></span>
+            </button>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <hr />
+        @Html.AjaxGrid(Url.Action("EntidadVerificadoraGrid", "EntidadVerificadora"), new { id = "EntidadVerificadoraGrid" })
+    </div>
+</div>
+<script src="~/Scripts/Views/EntidadAuditoraJS.js"></script>
+<script src="~/Scripts/Views/EntidadAuditadaJS.js"></script>
+<script src="~/Scripts/Views/EntidadVerificadoraJS.js"></script>
+<script>
+    EntidadAuditoraJS.add.url = "@Url.Action("Add")";
+    EntidadAuditoraJS.edit.url = "@Url.Action("Edit")";
+    EntidadAuditoraJS.subTipos.apiUrl = '@((string)ViewBag.ApiUrl)';
+    EntidadAuditoraJS.subTipos.apiToken = '@((string)ViewBag.ApiToken)';
+    EntidadAuditadaJS.add.url = "@Url.Action("Add","EntidadAuditada")";
+    EntidadAuditadaJS.edit.url = "@Url.Action("Edit", "EntidadAuditada")";
+    EntidadVerificadoraJS.add.url = "@Url.Action("Add", "EntidadVerificadora")";
+    EntidadVerificadoraJS.edit.url = "@Url.Action("Edit", "EntidadVerificadora")";
+</script>

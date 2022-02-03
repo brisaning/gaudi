@@ -1,0 +1,25 @@
+﻿@model IEnumerable<SNS.SSO.BLL.DataContracts.AspNetUsersDC>
+
+@(Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.Id).Css("hidden");
+        columns.Add(model => model.UserName).Titled("Usuario");
+        columns.Add(model => model.Email).Titled("Email");
+        columns.Add(model => model.ETipo).Titled("Tipo");
+        columns.Add(model => model.EmailConfirmed).Titled("Email Confirmado").RenderedAs(foo => @MVCHelpers.RenderBool(foo.EmailConfirmed));
+        columns.Add(model =>
+        "<div class=\"btn-group \" >"
+        + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Editar\" onclick=\"AspNetUserJS.edit.open('" + model.Id + "')\"><span class='glyphicon glyphicon-pencil'></span></button>"
+        + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Verificar Email\" onclick=\"AspNetUserJS.verifyEmail.open('" + model.Id + "')\"><span class='glyphicon glyphicon-envelope'></span></button>"
+        + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Roles\" onclick=\"AspNetUserJS.roles.open('" + model.Id + "')\"><span class='glyphicon glyphicon-lock'></span></button>"
+        + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Vigilado\" onclick=\"AspNetUserJS.vigilados.open('" + model.Id + "')\"><span class='glyphicon glyphicon-home'></span></button>"
+        + "</div>").Encoded(false).Css("text-center");
+    })
+    .Id("AspNetUserGrid")
+    .Empty("No se encontraton resultados")
+    .Pageable(pager => { pager.PagesToDisplay = 3; pager.RowsPerPage = 20; })
+    .Filterable()
+    .Sortable()
+)

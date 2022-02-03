@@ -1,0 +1,27 @@
+﻿@model IEnumerable<SNS.AUD.BLL.DataContracts.CfgCriterioDC>
+
+@(Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.Id).Css("hidden");
+        columns.Add(model => model.Estandar).Titled("Estandar");
+        columns.Add(model => model.Orden).Titled("Orden");
+        columns.Add(model => model.Nombre).Titled("Criterio");
+        columns.Add(model => model.Verificacion).Titled("Modo Verificación");
+        columns.Add(model => model.Situacion).Titled("Situacion Evidenciada");
+        columns.Add(model => model.Normatividad).Titled("Normatividad");
+        columns.Add(model => model.Activo).Titled("Activo").RenderedAs(foo => @MVCHelpers.RenderBool(foo.Activo));
+        columns.Add(model =>
+        "<div class=\"optionsCol btn-group \" >"
+        + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Editar\" onclick=\"CfgCriterioJS.edit.open('" + model.Id + "')\"><span class='glyphicon glyphicon-pencil'></span></button>"
+        + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Hallazgos\" onclick=\"CfgCriterioJS.hallazgos.load('" + model.Id + "')\"><span class='glyphicon glyphicon-eye-open'></span></button>"
+        + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Detalle\" onclick=\"CfgCriterioJS.conjuntoDatos.load('" + model.Id + "')\"><span class='glyphicon glyphicon-list-alt'></span></button>"
+        + "</div>").Encoded(false).Css("text-center");
+    })
+    .Id("CfgCriterioGrid")
+    .Empty("No se encontraton resultados")
+    .Pageable(pager => { pager.PagesToDisplay = 3; pager.RowsPerPage = 10; })
+    .Filterable()
+    .Sortable()
+)

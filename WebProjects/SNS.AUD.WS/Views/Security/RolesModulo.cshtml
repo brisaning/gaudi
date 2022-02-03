@@ -1,0 +1,20 @@
+﻿@model IEnumerable<SNS.AUD.BLL.DataContracts.RolesModuloDC>
+<div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Roles Modulo</h4>
+    </div>
+    <div class="modal-body">
+        @Html.AjaxGrid(Url.Action("RolesModuloGrid", new { id = ViewBag.IdModulo }), new { id = "RolesModulosGrid" })
+    </div>
+    <div class="modal-footer">
+    </div>
+</div>
+<script>
+    [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+        new MvcGrid(element);
+    });
+
+    SecurityJS.rolesModulo.apiUrl = '@((string)ViewBag.ApiUrl)';
+    SecurityJS.rolesModulo.apiToken = '@((string)ViewBag.ApiToken)';
+</script>

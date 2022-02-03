@@ -1,0 +1,39 @@
+﻿@using NonFactors.Mvc.Grid
+<h1>Administración Seguridad</h1>
+<div class="col-md-6">
+    <h3>Modulos</h3>
+    <div class="col-md-12">
+        <div class="btn-group pull-right" role="group">
+            <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="SecurityJS.addModulo.open();">
+                <span class="glyphicon glyphicon-plus"></span>
+            </button>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <hr />
+        @Html.AjaxGrid(Url.Action("ModulosGrid"), new { id = "ModulosGrid" })
+    </div>
+</div>
+<div class="col-md-6">
+    <h3 id="h3Menu">Menu</h3>
+    <div class="col-md-12">
+        <div class="btn-group pull-right" role="group">
+            <button id="AddMenuBtn" type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="SecurityJS.addMenu.open();" disabled>
+                <span class="glyphicon glyphicon-plus"></span>
+            </button>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <hr />
+        @Html.AjaxGrid(Url.Action("MenusGrid"), new { id = "MenusGrid" })
+    </div>
+</div>
+<script src="~/Scripts/Views/SecurityJS.js"></script>
+<script>
+    SecurityJS.addModulo.url = "@Url.Action("AddModulo", "Security")";
+    SecurityJS.editModulo.url = "@Url.Action("EditModulo", "Security")";
+    SecurityJS.addMenu.url = "@Url.Action("AddMenu", "Security")";
+    SecurityJS.editMenu.url = "@Url.Action("EditMenu", "Security")";
+    SecurityJS.rolesModulo.url = "@Url.Action("RolesModulo", "Security")";
+    SecurityJS.rolesMenu.url = "@Url.Action("RolesMenu", "Security")";
+</script>

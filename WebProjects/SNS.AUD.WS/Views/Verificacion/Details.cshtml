@@ -1,0 +1,54 @@
+﻿@model SNS.AUD.BLL.DataContracts.AuditoriaDC
+<div class="col-md-12">
+    <h4>Auditoria</h4>
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Guardar" onclick="VerificacionJS.save.open();">
+            <span class="glyphicon glyphicon-floppy-disk"> </span> Guardar
+        </button>
+    </div>
+</div>
+<div class="col-md-12">
+    <hr />
+    <div class="mvc-grid">
+        <table>
+            <thead>
+                <tr class="mvc-grid-headers">
+                    <th>Auditado</th>
+                    <th>Periodo</th>
+                    <th>Fecha Inicio</th>
+                    <th>Fecha Fin</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@Html.DisplayFor(model => model.Auditado)</td>
+                    <td>@Html.DisplayFor(model => model.FPeriodo)</td>
+                    <td>@Html.DisplayFor(model => model.FechaInicio)</td>
+                    <td>@Html.DisplayFor(model => model.FechaFin)</td>
+                    <td>@Html.DisplayFor(model => model.FEstado)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="col-md-12">
+    <hr />
+    <h4>Criterios</h4>
+    <hr />
+    @Html.AjaxGrid(Url.Action("CriteriosGrid", new { id = Model.Id }), new { id = "CriteriosGrid" })
+</div>
+<div class="col-md-12">
+    <hr />
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Volver" onclick="VerificacionJS.back.load();">
+            <span class="glyphicon glyphicon-chevron-left"></span> Volver
+        </button>
+    </div>
+</div>
+<script src="~/Scripts/Views/VerificacionJS.js"></script>
+<script>
+    VerificacionJS.back.url = "@Url.Action("Index")";
+    VerificacionJS.save.url = "@Url.Action("Aprove", new {id = Model.Id })";
+    VerificacionJS.criterios.url = "@Url.Action("Verificacion","Criterio")";
+</script>

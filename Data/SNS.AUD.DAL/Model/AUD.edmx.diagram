@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="3de6a2d9a82d4ba595e900e03ab88fc8" Name="Diagram1" ShowGrid="true" ZoomLevel="74">
+        <EntityTypeShape EntityType="Model.Estandar" Width="1.5" PointX="5.25" PointY="25.375" />
+        <EntityTypeShape EntityType="Model.LogAcceso" Width="1.5" PointX="5.75" PointY="5.75" />
+        <EntityTypeShape EntityType="Model.LogAuditoria" Width="1.5" PointX="7.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Model.Modulo" Width="1.5" PointX="0.75" PointY="3.375" />
+        <EntityTypeShape EntityType="Model.ModuloRol" Width="1.5" PointX="3" PointY="5.875" />
+        <AssociationConnector Association="Model.FK_ModuloRol_Modulo" />
+        <EntityTypeShape EntityType="Model.Menu" Width="1.5" PointX="3" PointY="1.125" />
+        <AssociationConnector Association="Model.FK_Menu_MenuPadre" />
+        <AssociationConnector Association="Model.FK_Menu_Modulo" />
+        <EntityTypeShape EntityType="Model.MenuRol" Width="1.5" PointX="5.25" PointY="1.875" />
+        <AssociationConnector Association="Model.FK_MenuRol_Menu" />
+        <EntityTypeShape EntityType="Model.CfgTipoDato" Width="1.5" PointX="7.5" PointY="23.5" />
+        <EntityTypeShape EntityType="Model.CfgPlantilla" Width="1.5" PointX="9.75" PointY="39.375" />
+        <EntityTypeShape EntityType="Model.EntidadAuditada" Width="1.5" PointX="10.25" PointY="21.5" />
+        <EntityTypeShape EntityType="Model.EntidadVerificadora" Width="1.5" PointX="13.25" PointY="22.5" />
+        <EntityTypeShape EntityType="Model.EntidadAuditora" Width="1.5" PointX="3" PointY="30.875" />
+        <AssociationConnector Association="Model.FK_EntidadAuditada_EntidadAuditora" />
+        <AssociationConnector Association="Model.FK_EntidadVerificadora_EntidadAuditora" />
+        <EntityTypeShape EntityType="Model.TrSubTipoVigilado" Width="1.5" PointX="0.75" PointY="22.125" />
+        <AssociationConnector Association="Model.FK_EntidadAuditada_TrSubTipoVigilado" />
+        <AssociationConnector Association="Model.FK_EntidadAuditora_TrSubTipoVigilado" />
+        <AssociationConnector Association="Model.FK_EntidadVerificadora_TrSubTipoVigilado" />
+        <EntityTypeShape EntityType="Model.CfgBateria" Width="1.5" PointX="5.25" PointY="20.75" />
+        <AssociationConnector Association="Model.FK_CfgBateria_TrSubTipoVigilado" />
+        <EntityTypeShape EntityType="Model.CfgCriterioBateria" Width="1.5" PointX="7.5" PointY="28.125" />
+        <AssociationConnector Association="Model.FK_CfgCriterioBateria_CfgBateria" />
+        <EntityTypeShape EntityType="Model.CfgValorTipo" Width="1.5" PointX="9.75" PointY="17.75" />
+        <AssociationConnector Association="Model.FK_CfgValorTipo_CfgTipoDato" />
+        <EntityTypeShape EntityType="Model.CfgRangoMuestra" Width="1.5" PointX="12" PointY="43.125" />
+        <EntityTypeShape EntityType="Model.CfgHallazgo" Width="1.5" PointX="7.5" PointY="38.25" />
+        <EntityTypeShape EntityType="Model.CfgColumnaMuestra" Width="1.5" PointX="12" PointY="32.75" />
+        <EntityTypeShape EntityType="Model.CfgMuestra" Width="1.5" PointX="9.75" PointY="43.125" />
+        <AssociationConnector Association="Model.FK_CfgRangoMuestra_CfgMuestra" />
+        <EntityTypeShape EntityType="Model.GnVigilado" Width="1.5" PointX="0.75" PointY="17.25" />
+        <EntityTypeShape EntityType="Model.CfgConjuntoDatos" Width="1.5" PointX="7.5" PointY="31.75" />
+        <EntityTypeShape EntityType="Model.ConjuntoDatos" Width="1.5" PointX="15.75" PointY="25.625" />
+        <AssociationConnector Association="Model.FK_CfgColumnaMuestra_CfgConjuntoDatos" />
+        <AssociationConnector Association="Model.FK_CfgMuestra_CfgConjuntoDatos" />
+        <AssociationConnector Association="Model.FK_CfgPlantilla_CfgConjuntoDatos" />
+        <AssociationConnector Association="Model.FK_ConjuntoDatos_CfgConjuntoDatos" />
+        <EntityTypeShape EntityType="Model.Hallazgo" Width="1.5" PointX="12.75" PointY="26.5" />
+        <EntityTypeShape EntityType="Model.Registro" Width="1.5" PointX="18" PointY="26.375" />
+        <AssociationConnector Association="Model.FK_Registro_ConjuntoDatos" />
+        <EntityTypeShape EntityType="Model.Comentario" Width="1.5" PointX="20.25" PointY="24.875" />
+        <EntityTypeShape EntityType="Model.Soporte" Width="1.5" PointX="20.25" PointY="28.375" />
+        <AssociationConnector Association="Model.FK_Comentario_Registro" />
+        <AssociationConnector Association="Model.FK_Soporte_Registro" />
+        <EntityTypeShape EntityType="Model.EvalConjunto" Width="1.5" PointX="18" PointY="30.5" />
+        <AssociationConnector Association="Model.FK_EvalConjunto_ConjuntoDatos" />
+        <EntityTypeShape EntityType="Model.Muestra" Width="1.5" PointX="18" PointY="34.625" />
+        <AssociationConnector Association="Model.FK_Muestra_CfgMuestra" />
+        <AssociationConnector Association="Model.FK_Muestra_ConjuntoDatos" />
+        <EntityTypeShape EntityType="Model.Auditoria" Width="1.5" PointX="3" PointY="18.875" />
+        <EntityTypeShape EntityType="Model.CfgColumna" Width="1.5" PointX="9.75" PointY="31.875" />
+        <EntityTypeShape EntityType="Model.Columna" Width="1.5" PointX="15" PointY="31.875" />
+        <AssociationConnector Association="Model.FK_Auditoria_Auditado" />
+        <AssociationConnector Association="Model.FK_Auditoria_Auditor" />
+        <AssociationConnector Association="Model.FK_Auditoria_TrSubTipoVigilado" />
+        <AssociationConnector Association="Model.FK_Estandar_Auditoria" />
+        <AssociationConnector Association="Model.FK_CfgColumna_CfgConjuntoDatos" />
+        <AssociationConnector Association="Model.FK_CfgColumna_CfgTipoDato" />
+        <AssociationConnector Association="Model.FK_CfgColumnaMuestra_CfgColumna" />
+        <AssociationConnector Association="Model.FK_Columna_CfgColumna" />
+        <AssociationConnector Association="Model.FK_Columna_CfgTipoDato" />
+        <AssociationConnector Association="Model.FK_EvalConjunto_Columna" />
+        <EntityTypeShape EntityType="Model.CfgValidacion" Width="1.5" PointX="12" PointY="36.25" />
+        <EntityTypeShape EntityType="Model.Validacion" Width="1.5" PointX="21" PointY="32.125" />
+        <AssociationConnector Association="Model.FK_CfgValidacion_CfgColDestino" />
+        <AssociationConnector Association="Model.FK_CfgValidacion_CfgConjuntoDatos" />
+        <AssociationConnector Association="Model.FK_Validacion_CfgColDestino" />
+        <AssociationConnector Association="Model.FK_Validacion_ConjuntoDatos" />
+        <EntityTypeShape EntityType="Model.Festivos" Width="1.5" PointX="7.75" PointY="4.75" />
+        <EntityTypeShape EntityType="Model.CfgComponente" Width="1.5" PointX="0.75" PointY="26.75" />
+        <EntityTypeShape EntityType="Model.CfgEstandar" Width="1.5" PointX="3" PointY="26.5" />
+        <AssociationConnector Association="Model.FK_CfgEstandar_CfgComponente" />
+        <AssociationConnector Association="Model.FK_Estandar_CfgEstandar" />
+        <EntityTypeShape EntityType="Model.CfgCriterio" Width="1.5" PointX="5.25" PointY="30.25" />
+        <EntityTypeShape EntityType="Model.Criterio" Width="1.5" PointX="10.5" PointY="25.625" />
+        <AssociationConnector Association="Model.FK_CfgConjuntoDatos_CfgCriterio" />
+        <AssociationConnector Association="Model.FK_CfgCriterio_CfgEstandar" />
+        <AssociationConnector Association="Model.FK_CfgCriterioBateria_CfgCriterio" />
+        <AssociationConnector Association="Model.FK_CfgHallazgo_CfgCriterio" />
+        <AssociationConnector Association="Model.FK_Criterio_CfgCriterio" />
+        <AssociationConnector Association="Model.FK_ConjuntoDatos_Criterio" />
+        <AssociationConnector Association="Model.FK_Criterio_Estandar" />
+        <AssociationConnector Association="Model.FK_Hallazgo_Criterio" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

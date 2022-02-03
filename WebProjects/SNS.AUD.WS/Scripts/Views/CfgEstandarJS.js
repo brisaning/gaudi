@@ -1,0 +1,48 @@
+﻿[].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+    new MvcGrid(element);
+});
+
+var CfgEstandarJS = {
+    add: {
+        url: '',
+        apiUrl: '',
+        apiToken: '',
+        open: function () {
+            jsUtils.openModal('', this.url)
+        },
+        submit: function () {
+            var obj = ApiClient.SerializeObject("#AddForm");
+            ApiClient.AjaxPost(JSON.stringify(obj), this);
+        },
+        onSuccess: function (data) {
+            jsUtils.showAlert("success", "Estandar creado");
+            jsUtils.closeModal();
+            new MvcGrid(document.querySelector('#CfgEstandarGrid')).reload();
+        },
+        onError: function (data) {
+            jsUtils.showAlert("error", data.responseText); return null;
+        }
+    },
+    edit: {
+        url: '',
+        apiUrl: '',
+        apiToken: '',
+        open: function (id) {
+            jsUtils.openModal('', this.url + '/' + id);
+        },
+        submit: function () {
+            debugger
+            var obj = ApiClient.SerializeObject("#EditForm");
+            ApiClient.AjaxPost(JSON.stringify(obj), this);
+        },
+        onSuccess: function (data) {
+            jsUtils.showAlert("success", "Estandar Actualizado");
+            jsUtils.closeModal();
+            new MvcGrid(document.querySelector('#CfgEstandarGrid')).reload();
+        },
+        onError: function (data) {
+
+            jsUtils.showAlert("error", data.responseText); return null;
+        }
+    }
+}

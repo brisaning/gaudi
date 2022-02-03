@@ -1,0 +1,70 @@
+﻿@model SNS.AUD.BLL.DataContracts.RegistroXML
+@{
+    int index = 0;
+}
+<div class="modal-content">
+    <div class="modal-header">
+        @* <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>*@
+        <h4 class="modal-title">Auditar Criterio</h4>
+        <p align="left"> Registre la informacion completa para Guardar el criterio que se encuentra auditado</p>
+    </div>
+    <div class="modal-body">
+        <form id="RegistroForm" class="form-horizontal">
+            @Html.HiddenFor(model => model.Id)
+            @Html.HiddenFor(model => model.IdConjuntoDatos)
+            @foreach (var col in Model.Columnas)
+            {
+                if (col.Tipo == SNS.AUD.BLL.Enums.ETipoDato.Municipio)
+                {
+                    <div class="form-group">
+                        @Html.Label("Departamento", htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-6">
+                            @Html.DropDownList("Columnas[" + index + "][Dpto]", (SelectList)ViewData["Dpto" + col.Orden], new { @class = "form-control", @onchange = "CriterioJS.municipios.get(this,'" + col.Id + "');", @id = "D" + col.Id })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.Label("Municipio", htmlAttributes: new { @class = "control-label col-md-6" })
+                        <div class="col-md-6">
+                            <input type="hidden" id="@col.Id-Id" name="Columnas[@index][Id]" value="@col.Id" />
+                            <input type="hidden" id="@col.Id-readonly" name="Columnas[@index][ReadOnly]" value="@col.ReadOnly.ToString()" />
+                            <input type="hidden" id="@col.Id-orden" name="Columnas[@index][Orden]" value="@col.Orden" />
+                            @Html.DropDownList("Columnas[" + index + "][Valor]", (SelectList)ViewData["Mun" + col.Orden], new { @class = "form-control", @id = col.Id })
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    @MVCHelpers.RenderRegistro(col, index);
+                }
+                index++;
+            }
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="CriterioJS.registro.edit.submit()">Guardar</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+    </div>
+</div>
+<script>
+    CriterioJS.registro.edit.apiUrl = '@((string)ViewBag.ApiUrl)';
+    CriterioJS.registro.edit.apiToken = '@((string)ViewBag.ApiToken)';
+    CriterioJS.validation.apiUrl = '@((string)ViewBag.ValApiUrl)';
+    CriterioJS.validation.apiToken = '@((string)ViewBag.VAlApiToken)';
+    CriterioJS.municipios.apiUrl = '@((string)ViewBag.munApiUrl)';
+    CriterioJS.municipios.apiToken = '@((string)ViewBag.munApiToken)';
+    $("._dateFormatField").datetimepicker(
+        {
+            format: "DD/MM/YYYY",
+            minDate: moment("01/01/2021"),
+           // maxDate: moment("01/01/2022"),
+            maxDate: moment("12/31/2021"),
+          //  maxDate: moment().add(2, 'days'),
+            //maxDate: moment("31/12/2021"),
+            showTodayButton: true,
+            showClose: true,
+            useStrict: true,
+            locale: 'es'
+        }).on('dp.change', function (event) {
+            CriterioJS.validation.submit(this); 
+        });
+</script>

@@ -1,0 +1,17 @@
+﻿@using Microsoft.AspNet.Identity;
+
+
+<li data-toggle="popover" title="" data-container="body" data-placement="bottom" data-html="true" id="modulos">
+    <a href="#"><i class="glyphicon glyphicon-th-large"></i></a>
+    <div id="popover-content-modulos" class="hide">
+        <div class="icon-bar">
+
+            @foreach (var m in SNS.AUD.BLL.Adapters.ModuloAd.Instance.GetByUserID(User.Identity.GetUserId()))
+            {
+                <a href="#" data-toggle="tooltip" data-placement="bottom" title="@m.Nombre" onclick="jsUtils.loadMenu('@m.Id')">
+                    <i class="glyphicon @m.Icono"></i>
+                </a>
+            }
+        </div>
+    </div>
+</li>

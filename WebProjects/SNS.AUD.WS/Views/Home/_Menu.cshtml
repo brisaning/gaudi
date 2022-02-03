@@ -1,0 +1,48 @@
+﻿@model IEnumerable<SNS.AUD.BLL.DataContracts.MenuDC>
+<ul class="list-unstyled components">
+    @foreach (var m in Model)
+    {
+        if (m.SubMenu.Count == 0)
+        {
+            <li>
+                <a href="#" onclick="jsUtils.loadContent('@m.Accion')">
+                    @if (!string.IsNullOrEmpty(m.Icono))
+                    {
+                        <i class="glyphicon @m.Icono"></i>
+                    }
+                    <span> @m.Nombre</span>
+                </a>
+            </li>
+        }
+        else
+        {
+            <li>
+                <a href="#@m.Id" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                    @if (!string.IsNullOrEmpty(m.Icono))
+                    {
+                        <i class="glyphicon @m.Icono"></i>
+                    }
+                    @m.Nombre
+                </a>
+                <ul class="collapse list-unstyled" id="@m.Id">
+                    @foreach (var sm in m.SubMenu)
+                    {
+                        <li>
+                            <a href="#" onclick="jsUtils.loadContent('@sm.Accion')">
+                                @if (!string.IsNullOrEmpty(sm.Icono))
+                                {
+                                    <i class="glyphicon @sm.Icono"></i>
+                                }
+                                @sm.Nombre
+                            </a>
+                        </li>
+
+                    }
+                </ul>
+            </li>
+        }
+    }
+</ul>
+
+
+

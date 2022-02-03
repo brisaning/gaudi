@@ -1,0 +1,50 @@
+﻿@model SNS.AUD.BLL.DataContracts.CriterioDC
+
+<div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Guardar Criterio</h4>
+    </div>
+    <div class="modal-body">
+        <form id="SaveForm" class="form-horizontal">
+            @Html.HiddenFor(model => model.Id)
+
+
+            <div class="mvc-grid">
+                <table>
+                    <thead>
+                        <tr class="mvc-grid-headers">
+                            <th>Hallazgo</th>
+                            <th class="optionsCol"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Hallazgos.Count; i++)
+                        {
+                            <tr>
+                                <td>
+                                    @Model.Hallazgos[i].Descripcion
+                                </td>
+                                <td>
+                                    @MVCHelpers.RenderBool(Model.Hallazgos[i].Activo)
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </form>
+        <hr />
+        <p>
+            ¿Confirma la aprobación de la información diligenciada?
+        </p>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="CriterioJS.save.submit()">Guardar</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+    </div>
+</div>
+<script>
+CriterioJS.save.apiUrl = '@((string)ViewBag.ApiUrl)';
+CriterioJS.save.apiToken = '@((string)ViewBag.ApiToken)';
+</script>

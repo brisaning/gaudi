@@ -1,0 +1,27 @@
+﻿@model SNS.AUD.BLL.DataContracts.CfgColumnaMuestraDC
+
+<div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Agregar Columna</h4>
+    </div>
+    <div class="modal-body">
+        <form id="AddForm" class="form-horizontal">
+            <div class="form-group">
+                @Html.HiddenFor(model => model.IdCfgConjuntoDatos)
+                @Html.LabelFor(model => model.IdCfgColumna, "Columna", htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.DropDownListFor(model => model.IdCfgColumna, new SelectList(ViewBag.CfgColumna, "Id", "Nombre"), new { @class = "form-control" })
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="CfgMuestraJS.columna.add.submit()">Guardar</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+    </div>
+</div>
+<script>
+    CfgMuestraJS.columna.add.apiUrl = '@((string)ViewBag.ApiUrl)';
+    CfgMuestraJS.columna.add.apiToken = '@((string)ViewBag.ApiToken)';
+</script>

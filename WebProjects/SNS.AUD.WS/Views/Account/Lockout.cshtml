@@ -1,0 +1,12 @@
+﻿@model SNS.SSO.BLL.Model.LoginViewModel
+<div class="row">
+    <section id="loginForm">
+        @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-signin", role = "form" }))
+        {
+            @Html.AntiForgeryToken()
+            <h4 class="form-signin-heading">Cuenta Bloqueada</h4>
+            <hr />
+            <p>La cuenta se encuentra bloqueada, por favor contacte al administrador del sistema para su activación</p>
+        }
+    </section>
+</div>

@@ -1,0 +1,19 @@
+﻿@{
+    ViewBag.Title = "Confirmación Exitosa";
+}
+<div class="row">
+    <div class="form-signin">
+        <h4 class="form-signin-heading">Confirmación Exitosa</h4>
+        <hr />
+        <p>
+            Gracias por confirmar su correo electrónico.
+        </p>
+        <p>
+            @Html.ActionLink("Haga clic aquí para iniciar sesión", "Login", "Account", routeValues: null, htmlAttributes: new { id = "loginLink" })
+        </p>
+        <p>
+            @Html.ActionLink("Haga clic aquí para Reestablecer su contraseña", "ForgotPassword", "Account", routeValues: null, htmlAttributes: new { id = "loginLink" })
+        </p>
+    </div>
+</div>
+

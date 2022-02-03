@@ -1,0 +1,24 @@
+﻿@model IEnumerable<SNS.AUD.BLL.DataContracts.CfgBateriaDC>
+
+@(Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.Id).Css("hidden");
+        columns.Add(model => model.TrSubTipo).Titled("Tipo Entidad");
+        columns.Add(model => model.Descripcion).Titled("Descripción");
+        columns.Add(model => model.FechaInicio).Titled("Fecha Inicio").Formatted("{0: dd/MM/yyyy}"); ;
+        columns.Add(model => model.FechaFin).Titled("Fecha Fin").Formatted("{0: dd/MM/yyyy}");
+        columns.Add(model => model.Activo).Titled("Activo").RenderedAs(foo => @MVCHelpers.RenderBool(foo.Activo));
+        columns.Add(model =>
+        "<div class=\"btn-group \" >"
+        + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Editar\" onclick=\"CfgBateriaJS.edit.open('" + model.Id + "')\"><span class='glyphicon glyphicon-pencil'></span></button>"
+        + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Criterios\" onclick=\"CfgBateriaJS.editCriterio.open('" + model.Id + "')\"><span class='glyphicon glyphicon-th-list'></span></button>"
+        + "</div>").Encoded(false).Css("text-center");
+    })
+    .Id("CfgBateriaGrid")
+    .Empty("No se encontraton resultados")
+    .Pageable(pager => { pager.PagesToDisplay = 3; pager.RowsPerPage = 10; })
+    .Filterable()
+    .Sortable()
+)

@@ -1,0 +1,42 @@
+﻿@model SNS.AUD.BLL.DataContracts.CfgRangoMuestraDC
+
+<div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Agregar Rango</h4>
+    </div>
+    <div class="modal-body">
+        <form id="AddForm" class="form-horizontal">
+            @Html.HiddenFor(model => model.IdCfgMuestra)
+            <div class="form-group">
+                @Html.LabelFor(model => model.Minimo, htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.EditorFor(model => model.Minimo, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Maximo, htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.EditorFor(model => model.Maximo, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Porcentaje, htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    <div class="input-group">
+                        @Html.EditorFor(model => model.Porcentaje, new { htmlAttributes = new { @class = "form-control" } })
+                        <div class="input-group-addon">%</div>
+                    </div>                    
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="CfgMuestraJS.rango.add.submit()">Guardar</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+    </div>
+</div>
+<script>
+    CfgMuestraJS.rango.add.apiUrl = '@((string)ViewBag.ApiUrl)';
+    CfgMuestraJS.rango.add.apiToken = '@((string)ViewBag.ApiToken)';
+</script>

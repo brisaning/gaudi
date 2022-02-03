@@ -1,0 +1,22 @@
+﻿@model IEnumerable<SNS.AUD.BLL.DataContracts.CfgConjuntoDatosDC>
+
+@(Html
+                .Grid(Model)
+                .Build(columns =>
+                {
+                    columns.Add(model => model.Id).Css("hidden");
+                    columns.Add(model => model.OrdenCriterio).Titled("Id Criterio");
+                    columns.Add(model => model.Criterio).Titled("Criterio");
+                    columns.Add(model => model.Nombre).Titled("Plantilla");
+                    columns.Add(model =>
+                    "<div class=\"btn-group \" >"
+                    + "<a  class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Descargar Plantilla\" target=\"_blank\" href=\"" + Url.Action("Plantilla", "Muestra", new { id = model.Id }) + "\" ><span class='glyphicon glyphicon-paperclip'></span></a>"
+                    + "</div>").Encoded(false).Css("text-center").Css("optionCol");
+                })
+                .Id("PlantillasGrid")
+                .Empty("No se encontraton resultados")
+                .Pageable(pager => { pager.PagesToDisplay = 3; pager.RowsPerPage = 20; })
+                .Filterable()
+                .Sortable()
+)
+

@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<body>
+    <header class="he_header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 he_logo"> <a href="https://www.gov.co" title="Ir al sitio web gov.co" target="_blank"> <img src="~/Content/img/logo_header.png" alt="logo de gov.co" /> </a> </div>
+                <div class="col-lg-2">
+                    <a href="https://www.facebook.com/supersalud" title="Ir a la página oficial en Facebook de la Supersalud" target="_blank"><span class="fb"></span></a>
+                    <a href="https://twitter.com/supersalud" title="Ir a la cuenta oficial en Twitter de la Supersalud" target="_blank"><span class="tw"></span></a>
+                    <a href="https://www.youtube.com/supersaludcomunica" title="Ir al canal oficial en YouTube de la Supersalud" target="_blank"><span class="yt"></span></a>
+                    <a href="https://www.instagram.com/supersalud/" title="Ir a la cuenta oficial en Twitter de la Supersalud" target="_blank"><span class="ig"></span></a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="navbar navbar-default" style="border-radius:0px 0px 5px 5px">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="@Url.Action("Index", "Home", new { area = "", controller = "Home", inhomeAgain= true })">
+                <img src="~/Content/img/logo.png" class="img-circle" style="height:100%;background-color:white;" />
+            </a>
+            <a class="navbar-brand" href="@Url.Action("Index", "Home", new { area = "", controller = "Home", inhomeAgain= true })">
+                GAUDI
+            </a>
+        </div>
+        <div id="navbar" class="navbar-collapse collapse">
+            <ul class="nav navbar-nav">
+                <li id="sidebarCollapse"><a href="#"><i class="glyphicon glyphicon-menu-hamburger"></i></a></li>
+                @{Html.RenderPartial("_Modulos"); }
+            </ul>
+            @Html.Partial("_LoginPartial")
+        </div>
+    </div>
+    <div class="wrapper">
+        <!-- Sidebar  -->
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                @Html.Partial("_UserInfo")
+            </div>
+            <div id="sidebarMenu">
+            </div>
+        </nav>
+        <!-- Page Content  -->
+        <div id="content">
+
+            <div id="PartialContent">
+                @RenderBody()
+
+            </div>
+            @Html.Partial("_Alert")
+            @Html.Partial("_Modal")
+        </div>
+    </div>
+    @Html.Partial("_Footer")
+    <div id="spinner" style="display:none;">
+        <div class="center-screen">
+            Cargando...
+            <img id="spinnerImg" class="img-responsive" src="~/Content/img/loading.gif" />
+        </div>
+    </div>
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/unobtrusive")
+    @Scripts.Render("~/bundles/site")
+    @RenderSection("scripts", required: false)
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" integrity="sha384-cs/chFZiN24E4KMATLdqdvsezGxaGsi4hLGOzlXwp5UZB1LY//20VyM2taTB4QvJ" crossorigin="anonymous"></script>
+
+</body>
+</html>

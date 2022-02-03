@@ -1,0 +1,18 @@
+﻿@using NonFactors.Mvc.Grid
+<h3>Plantillas Información Solicitada</h3>
+<div class="col-md-12">
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="CfgEstandarJS.add.open();">
+            <span class="glyphicon glyphicon-plus"></span>
+        </button>
+    </div>
+</div>
+<div class="col-md-12">
+    <hr />
+    @Html.AjaxGrid(Url.Action("PlantillasGrid"), new { id = "PlantillasGrid" })
+</div>
+<script src="~/Scripts/Views/CfgEstandarJS.js"></script>
+<script>
+    CfgEstandarJS.add.url = "@Url.Action("Add", "CfgEstandar")";
+    CfgEstandarJS.edit.url = "@Url.Action("Edit", "CfgEstandar")";
+</script>

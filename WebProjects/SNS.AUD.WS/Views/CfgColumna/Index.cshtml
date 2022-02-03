@@ -1,0 +1,68 @@
+﻿@model SNS.AUD.BLL.DataContracts.CfgConjuntoDatosDC
+@using NonFactors.Mvc.Grid
+
+<h3>Configuración Columnas</h3>
+<div class="col-md-12">
+    <h4>Conjunto de Datos</h4>
+    <hr />
+    <div class="mvc-grid">
+        <table>
+            <thead>
+                <tr class="mvc-grid-headers">
+                    <th>Orden</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@Html.DisplayFor(model => model.Orden)</td>
+                    <td>@Html.DisplayFor(model => model.Nombre)</td>
+                    <td>@Html.DisplayFor(model => model.Descripcion)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="col-md-12">
+    <h4>Colummas</h4>
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="CfgColumnaJS.add.open();">
+            <span class="glyphicon glyphicon-plus"></span>
+        </button>
+    </div>
+</div>
+<div class="col-md-12">
+    <hr />
+    @Html.AjaxGrid(Url.Action("CfgColumnaGrid", new { id = Model.Id }), new { id = "CfgColumnaGrid" })
+</div>
+<div class="col-md-12">
+    <h4>Validaciones</h4>
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="CfgColumnaJS.validacion.add.open();">
+            <span class="glyphicon glyphicon-plus"></span>
+        </button>
+    </div>
+</div>
+<div class="col-md-12">
+    <hr />
+    @Html.AjaxGrid(Url.Action("CfgValidacionGrid", new { id = Model.Id }), new { id = "CfgValidacionGrid" })
+</div>
+<div class="col-md-12">
+    <hr />
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Volver" onclick="CfgColumnaJS.back.load();">
+            <span class="glyphicon glyphicon-chevron-left"></span> Volver
+        </button>
+    </div>
+</div>
+
+<script src="~/Scripts/Views/CfgColumnaJS.js"></script>
+<script>
+    CfgColumnaJS.add.url = "@Url.Action("Add", new { id = Model.Id})";
+    CfgColumnaJS.edit.url = "@Url.Action("Edit")";
+    CfgColumnaJS.back.url = "@Url.Action("Details", "CfgConjuntoDatos", new { id = Model.IdCfgCriterio})";
+    CfgColumnaJS.validacion.add.url = "@Url.Action("AddValidacion", new { id = Model.Id})";
+    CfgColumnaJS.validacion.edit.url = "@Url.Action("EditValidacion")";
+    CfgColumnaJS.urlDetail = "@Url.Action("Detail", "CfgPlantilla")";
+</script>

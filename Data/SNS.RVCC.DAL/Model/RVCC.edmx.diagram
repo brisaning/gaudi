@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="0fbf3dfe5e7441f08ea3d965eb65a920" Name="Diagram1">
+        <EntityTypeShape EntityType="Model.GnGrupoVigilado" Width="1.5" PointX="7.5" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.GnVigilado" Width="1.5" PointX="5.25" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.GnVigiladoUsuario" Width="1.5" PointX="7.5" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.TrDepartamento" Width="1.5" PointX="0.75" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.TrGrupoClasificacion" Width="1.5" PointX="5.25" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.TrMunicipio" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.TrSubTipoVigilado" Width="1.5" PointX="3" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Model.TrTipoVigilado" Width="1.5" PointX="0.75" PointY="7.375" IsExpanded="true" />
+        <AssociationConnector Association="Model.FK_GnGrupoVigilado_GnVigilado" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_GnGrupoVigilado_TrGrupoClasificacion" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_GnVigilado_TRMunicipio" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_GnVigiladoUsuario_GnVigilado" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_TRMunicipio_TRDepartamento" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_TrGrupoClasificacion_TrSubTipoVigilado" ManuallyRouted="false" />
+        <AssociationConnector Association="Model.FK_TrSubTipoVigilado_TrTipoVigilado" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

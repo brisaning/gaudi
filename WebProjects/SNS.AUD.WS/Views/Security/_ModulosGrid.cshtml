@@ -1,0 +1,24 @@
+﻿@model IEnumerable<SNS.AUD.BLL.DataContracts.ModuloDC>
+
+@(Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.Id).Css("hidden");
+        columns.Add(model => model.Nombre).Titled("Nombre");
+        columns.Add(model => "<span class='glyphicon " + model.Icono + "'></span>").Encoded(false).Titled("Icono");
+        columns.Add(model => model.Activo).Titled("Activo").RenderedAs(foo => @MVCHelpers.RenderBool(foo.Activo));
+        columns.Add(model =>
+        "<div class=\"optionsCol btn-group \" >"
+        + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Editar\" onclick=\"SecurityJS.editModulo.open('" + model.Id + "')\"><span class='glyphicon glyphicon-pencil'></span></button>"
+        + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Roles\" onclick=\"SecurityJS.rolesModulo.open('" + model.Id + "')\"><span class='glyphicon glyphicon-lock'></span></button>"
+        + "<button id='qwe' type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Menus\" onclick=\"SecurityJS.loadMenu('" + model.Id + "','"+ model.Nombre + "')\"><span class='glyphicon glyphicon glyphicon-th-list'></span></button>"
+        + "</div>").Encoded(false).Css("text-center");
+    })
+    .Id("ModulosGrid")
+    .Empty("No se encontraton resultados")
+    .Pageable(pager => { pager.PagesToDisplay = 3; pager.RowsPerPage = 10; })
+    .Filterable()
+    .Sortable()
+)
+

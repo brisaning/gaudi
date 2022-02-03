@@ -1,0 +1,21 @@
+﻿@using NonFactors.Mvc.Grid
+<h3>Configuración Baterías Auditorías</h3>
+<div class="col-md-12">
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="CfgBateriaJS.add.open();">
+            <span class="glyphicon glyphicon-plus"></span>
+        </button>
+    </div>
+</div>
+<div class="col-md-12">
+    <hr />
+    @Html.AjaxGrid(Url.Action("CfgBateriaGrid"), new { id = "CfgBateriaGrid" })
+</div>
+<script src="~/Scripts/Views/CfgBateriaJS.js"></script>
+<script>
+    CfgBateriaJS.subTipos.apiUrl = '@((string)ViewBag.ApiUrl)';
+    CfgBateriaJS.subTipos.apiToken = '@((string)ViewBag.ApiToken)';
+    CfgBateriaJS.add.url = "@Url.Action("Add")";
+    CfgBateriaJS.edit.url = "@Url.Action("Edit")";
+    CfgBateriaJS.editCriterio.url = '@Url.Action("EditCriterio")'
+</script>

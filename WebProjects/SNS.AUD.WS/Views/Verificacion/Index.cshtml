@@ -1,0 +1,10 @@
+﻿@using NonFactors.Mvc.Grid
+<h3>Mis Auditorías</h3>
+<div class="col-md-12">
+    <hr />
+    @Html.AjaxGrid(Url.Action("VerificacionGrid"), new { id = "VerificacionGrid" })
+</div>
+<script src="~/Scripts/Views/VerificacionJS.js"></script>
+<script>
+    VerificacionJS.details.url = "@Url.Action("Details")";
+</script>

@@ -1,0 +1,252 @@
+﻿using AutoMapper;
+using log4net;
+using SNS.AUD.BLL.DataContracts;
+using SNS.AUD.DAL.Model;
+using SNS.Utils;
+using System;
+using System.Collections.Generic;
+using System.Data.Entity;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace SNS.AUD.BLL.Adapters
+{
+    public class AuditoriaAd
+    {
+        protected static readonly ILog log = LogManager.GetLogger(typeof(AuditoriaAd));
+        protected static AuditoriaAd objControl = null;
+        protected static IMapper Map = null;
+        protected static IMapper ItemMap = null;
+        protected static IMapper VerMap = null;
+        public AuditoriaAd()
+        {
+            MapperConfiguration AuditoriaConfig = new MapperConfiguration(cfg => cfg.CreateMap<Auditoria, AuditoriaDC>());
+            Map = AuditoriaConfig.CreateMapper();
+            MapperConfiguration ItemAuditoriaConfig = new MapperConfiguration(cfg => cfg.CreateMap<AuditoriaItem, AuditoriaItemDC>());
+            ItemMap = ItemAuditoriaConfig.CreateMapper();
+            MapperConfiguration VerAuditoriaConfig = new MapperConfiguration(cfg => cfg.CreateMap<AuditoriasVer, AuditoriasVerDC>());
+            VerMap = VerAuditoriaConfig.CreateMapper();
+        }
+        public static AuditoriaAd Instance
+        {
+            get
+            {
+                if (objControl == null)
+                    objControl = new AuditoriaAd();
+                return objControl;
+            }
+        }
+        public async Task<List<AuditoriaDC>> GetList()
+        {
+            try
+            {
+                List<Auditoria> result = new List<Auditoria>();
+                using (AUDEntities db = new AUDEntities())
+                {
+                    result = await db.Auditoria.ToListAsync();
+                }
+
+                List<AuditoriaDC> retValue = new List<AuditoriaDC>();
+                result.ForEach(p => retValue.Add(Map.Map<Auditoria, AuditoriaDC>(p)));
+                return retValue;
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+        public async Task<AuditoriaDC> GetById(Guid id)
+        {
+            try
+            {
+                Auditoria result = null;
+                using (AUDEntities db = new AUDEntities())
+                {
+                    result = await db.Auditoria.Include(p => p.Auditado).FirstOrDefaultAsync(p => p.Id == id);
+                }
+
+                AuditoriaDC model = Map.Map<Auditoria, AuditoriaDC>(result);
+                model.Auditado = result.Auditado.Nit + "-" + result.Auditado.RazonSocial;
+                return model;
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+        public async Task<AuditoriaDC> GetByConjuntoDatosId(Guid id)
+        {
+            try
+            {
+                Auditoria result = null;
+                using (AUDEntities db = new AUDEntities())
+                {
+                    ConjuntoDatos cd = await db.ConjuntoDatos.FindAsync(id);
+                    Criterio c = await db.Criterio.FindAsync(cd.IdCriterio);
+                    Estandar e = await db.Estandar.FindAsync(c.IdEstandar);
+                    result = await db.Auditoria.FindAsync(e.IdAuditoria);
+                }
+
+                return  Map.Map<Auditoria, AuditoriaDC>(result);
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+        public AuditoriaDC Add(AuditoriaDC model, string username)
+        {
+            try
+            {
+                model.Id = Guid.NewGuid();
+                Auditoria result = null;
+
+                DateTime Fechahoy = DateTime.Now;
+
+                if(model.FechaInicio>Fechahoy)
+                {
+                    throw new InvalidOperationException("La fecha inicio de la auditoría no puede ser mayor a la fecha actual.");
+                }
+
+                model.FechaInicio = new DateTime(model.FechaInicio.Value.Year, model.FechaInicio.Value.Month, 1);
+
+                switch (model.EPeriodo)
+                {
+                    case Enums.EPeriodicidad.Mensual:
+                        model.FechaFin = model.FechaInicio.Value.AddMonths(1).AddDays(-1);
+                        break;
+                    case Enums.EPeriodicidad.Trimestral:
+                        model.FechaFin = model.FechaInicio.Value.AddMonths(3).AddDays(-1);
+                        break;
+                    case Enums.EPeriodicidad.Semestral:
+                        model.FechaFin = model.FechaInicio.Value.AddMonths(6).AddDays(-1);
+                        break;
+                    case Enums.EPeriodicidad.Anual:
+                        model.FechaFin = model.FechaInicio.Value.AddMonths(12).AddDays(-1);
+                        break;
+                }
+
+                using (AUDEntities db = new AUDEntities())
+                {
+                    result = db.CreateAuditoria(Serializer.SerializeToXml(model), username).FirstOrDefault();
+                }
+
+                return Map.Map<Auditoria, AuditoriaDC>(result);
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+        public List<AuditoriaItemDC> GetListByIdAuditor(Guid id, string username)
+        {
+            try
+            {
+                List<AuditoriaItem> result = null;
+
+                using (AUDEntities db = new AUDEntities())
+                {
+                    result = db.GetAuditorias(id.ToString()).OrderBy(p => p.Nit).ToList();
+                }
+
+                List<AuditoriaItemDC> model = new List<AuditoriaItemDC>();
+                result.ForEach(p => model.Add(ItemMap.Map<AuditoriaItem, AuditoriaItemDC>(p)));
+                return model;
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+        public List<AuditoriasVerDC> GetListByVerificador(Guid id, string username)
+        {
+            try
+            {
+                List<AuditoriasVer> result = null;
+
+                using (AUDEntities db = new AUDEntities())
+                {
+                    result = db.GetAuditoriasByVerificador(id.ToString()).ToList();
+                }
+
+                List<AuditoriasVerDC> model = new List<AuditoriasVerDC>();
+                result.ForEach(p => model.Add(VerMap.Map<AuditoriasVer, AuditoriasVerDC>(p)));
+                return model;
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+        public async Task<AuditoriaDC> Update(AuditoriaDC Auditoria, string username)
+        {
+            try
+            {
+                Auditoria toUpdate = null;
+                using (AUDEntities db = new AUDEntities())
+                {
+                    toUpdate = await db.Auditoria.FindAsync(Auditoria.Id);
+
+                    if (toUpdate == null)
+                        throw new InvalidOperationException();
+
+                    toUpdate.Activo = Auditoria.Activo;
+                    toUpdate.UsuarioMod = username;
+                    toUpdate.FechaMod = DateTime.Now;
+                    await db.SaveChangesAsync(username);
+                }
+                return Map.Map<Auditoria, AuditoriaDC>(toUpdate);
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+        public async Task<AuditoriaDC> UpdateState(AuditoriaDC model, string username)
+        {
+            try
+            {
+                AuditoriaDC aud = await GetById(model.Id);
+                if (aud.EEstado == Enums.EEstadoAuditoria.Desarrollo && model.EEstado != Enums.EEstadoAuditoria.Verificacion)
+                    throw new InvalidOperationException("Actualización no permitida");
+
+                if (aud.EEstado == Enums.EEstadoAuditoria.Verificacion && model.EEstado != Enums.EEstadoAuditoria.Finalizada)
+                    throw new InvalidOperationException("Actualización no permitida");
+
+                List<CriterioDC> criterios = await CriterioAd.Instance.GetList(model.Id);
+                if (model.EEstado == Enums.EEstadoAuditoria.Verificacion && 0 < criterios.Count(p => p.EEstado != Enums.EEstadoCriterio.Verificacion))
+                    throw new InvalidOperationException("Por favor guarde todos los criterios de la auditoria");
+
+                if (model.EEstado == Enums.EEstadoAuditoria.Finalizada && 0 < criterios.Count(p => p.EEstado != Enums.EEstadoCriterio.Finalizado))
+                    throw new InvalidOperationException("Por favor verifique todos los criterios de la auditoria");
+
+
+                Auditoria toUpdate = null;
+                using (AUDEntities db = new AUDEntities())
+                {
+                    toUpdate = await db.Auditoria.FindAsync(model.Id);
+
+                    if (toUpdate == null)
+                        throw new InvalidOperationException();
+                    toUpdate.Estado = model.Estado;
+                    toUpdate.UsuarioMod = username;
+                    toUpdate.FechaMod = DateTime.Now;
+                    await db.SaveChangesAsync(username);
+                }
+                return Map.Map<Auditoria, AuditoriaDC>(toUpdate);
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+    }
+}

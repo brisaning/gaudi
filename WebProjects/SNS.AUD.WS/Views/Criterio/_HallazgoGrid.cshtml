@@ -1,0 +1,18 @@
+﻿@model IEnumerable<SNS.AUD.BLL.DataContracts.HallazgoDC>
+
+@(Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.Id).Css("hidden");
+        columns.Add(model => model.Nombre).Titled("Nombre");
+        columns.Add(model =>
+                "<div class=\"btn-group \" >"
+                + "<label><input type=\"checkbox\" " + (model.Activo ? "checked" : "") + " onclick=\"CfgBateriaJS.editCriterio.submit('" + model.Id + "',this)\" ></label>"
+                + "</div>").Encoded(false).Titled("Activo");
+    })
+    .Id("HallazgoGrid")
+    .Empty("No se encontraton resultados")
+    .Filterable()
+    .Sortable()
+)

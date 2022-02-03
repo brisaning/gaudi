@@ -1,0 +1,40 @@
+﻿
+@using NonFactors.Mvc.Grid
+<h3>Configuración Columnas</h3>
+
+<div class="col-md-6">
+    <h3>Tipos Dato</h3>
+    <div class="col-md-12">
+        <div class="btn-group pull-right" role="group">
+            <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="CfgTipoDatoJS.add.open();">
+                <span class="glyphicon glyphicon-plus"></span>
+            </button>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <hr />
+        @Html.AjaxGrid(Url.Action("CfgTipoDatoGrid"), new { id = "CfgTipoDatoGrid" })
+    </div>
+</div>
+
+<div class="col-md-6">
+    <h3 id="h3Valores">Valores</h3>
+    <div class="col-md-12">
+        <div class="btn-group pull-right" role="group">
+            <button id="AddValorTipoBtn" type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="CfgTipoDatoJS.valorTipo.add.open();" disabled>
+                <span class="glyphicon glyphicon-plus"></span>
+            </button>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <hr />
+        @Html.AjaxGrid(Url.Action("CfgValorTipoGrid"), new { id = "CfgValorTipoGrid" })
+    </div>
+</div>
+<script src="~/Scripts/Views/CfgTipoDatoJS.js"></script>
+<script>
+    CfgTipoDatoJS.add.url = "@Url.Action("Add", "CfgTipoDato")";
+    CfgTipoDatoJS.edit.url = "@Url.Action("Edit", "CfgTipoDato")";
+    CfgTipoDatoJS.valorTipo.add.url = "@Url.Action("AddValorTipo", "CfgTipoDato")";
+    CfgTipoDatoJS.valorTipo.edit.url = "@Url.Action("EditValorTipo", "CfgTipoDato")";
+</script>

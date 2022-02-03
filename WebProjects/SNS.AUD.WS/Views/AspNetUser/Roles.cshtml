@@ -1,0 +1,19 @@
+﻿<div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Roles Usuario</h4>
+    </div>
+    <div class="modal-body">
+        @Html.AjaxGrid(Url.Action("RolesGrid", new { id = ViewBag.UserId }), new { id = "RolesGrid" })
+    </div>
+    <div class="modal-footer">
+    </div>
+</div>
+<script>
+    [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+        new MvcGrid(element);
+    });
+    AspNetUserJS.userId = '@((string)ViewBag.UserId)'
+    AspNetUserJS.roles.apiUrl = '@((string)ViewBag.ApiUrl)';
+    AspNetUserJS.roles.apiToken = '@((string)ViewBag.ApiToken)';
+</script>

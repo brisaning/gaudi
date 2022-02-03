@@ -1,0 +1,467 @@
+﻿using AutoMapper;
+using log4net;
+using OfficeOpenXml;
+using OfficeOpenXml.DataValidation;
+using OfficeOpenXml.Style;
+using SNS.AUD.BLL.DataContracts;
+using SNS.AUD.DAL.Model;
+using SNS.Utils;
+using System;
+using System.Collections.Generic;
+using System.Data.Entity;
+using System.Drawing;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace SNS.AUD.BLL.Adapters
+{
+    public class MuestraAd
+    {
+        protected static readonly ILog log = LogManager.GetLogger(typeof(MuestraAd));
+        protected static MuestraAd objControl = null;
+        protected static IMapper Map = null;
+        public MuestraAd()
+        {
+            MapperConfiguration MuestraConfig = new MapperConfiguration(cfg => cfg.CreateMap<Muestra, MuestraDC>());
+            Map = MuestraConfig.CreateMapper();
+        }
+        public static MuestraAd Instance
+        {
+            get
+            {
+                if (objControl == null)
+                    objControl = new MuestraAd();
+                return objControl;
+            }
+        }
+
+        public async Task<MuestraDC> GetById(Guid id)
+        {
+            try
+            {
+                Muestra result = null;
+                using (AUDEntities db = new AUDEntities())
+                {
+                    result = await db.Muestra.FirstOrDefaultAsync(p => p.IdConjuntoDatos == id);
+                }
+                return Map.Map<Muestra, MuestraDC>(result);
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+
+        public async Task<MuestraDC> Add(MuestraDC model, string path, string username)
+        {
+            try
+            {
+                List<string> Errors = new List<string>();
+                path = Path.Combine(path, "Temp", username);
+                if (!Directory.Exists(path))
+                    Directory.CreateDirectory(path);
+
+                path = Path.Combine(path, model.IdCfgMuestra + ".xlsx");
+
+                ByteArrayToFile(path, Convert.FromBase64String(model.Base64));
+
+                ConjuntoDatosDC cd = await ConjuntoDatosAd.Instance.GetById(model.IdConjuntoDatos);
+                List<CfgColumnaMuestraDC> muestra = await CfgColumnaMuestraAd.Instance.GetList(cd.IdCfgConjuntoDatos);
+                RegistroXML registroXML = await ConjuntoDatosAd.Instance.GetEmpyRegistroXML(cd.Id);
+                List<RegistroXML> regList = new List<RegistroXML>();
+                List<string> stringList = new List<string>();
+
+                int totalRegistros = 0;
+                byte[] bin = File.ReadAllBytes(path);
+                using (MemoryStream stream = new MemoryStream(bin))
+                using (ExcelPackage excelPackage = new ExcelPackage(stream))
+                {
+                    ExcelWorksheet ws = excelPackage.Workbook.Worksheets["Información"];
+                    if (ws == null)
+                        throw new InvalidOperationException("Hoja Información no existe");
+
+                    totalRegistros = ws.Dimension.End.Row - 1;
+                    if (totalRegistros == 0)
+                        throw new InvalidOperationException("Información vacía");
+
+                    //loop all rows
+                    for (int i = ws.Dimension.Start.Row + 1; i <= ws.Dimension.End.Row; i++)
+                    {
+                        RegistroXML reg = Generics.Clone<RegistroXML>(registroXML);
+                        string sReg = "";
+                        for (int j = ws.Dimension.Start.Column; j <= ws.Dimension.End.Column; j++)
+                        {
+                            ColumnaXML col = reg.Columnas.FirstOrDefault(p => p.Orden == j);
+                            if (ws.Cells[i, j].Value != null)
+                            {
+                                if (col.Tipo == Enums.ETipoDato.Lista && !col.Valores.Contains(ws.Cells[i, j].Value))
+                                {
+                                    Errors.Add(string.Format("Valor inválido {0} registro {1}{2}", ws.Cells[i, j].Text, ColumnName(j), i));
+                                }
+                                else if (col.Tipo == Enums.ETipoDato.Fecha)
+                                {
+                                    DateTime dt = DateTime.MinValue;
+
+                                    if (ws.Cells[i, j].Value.GetType() == typeof(DateTime))
+                                    {
+                                        dt = (DateTime)ws.Cells[i, j].Value;
+                                    }
+                                    else if (ws.Cells[i, j].Value.GetType() == typeof(double))
+                                    {
+                                        dt = DateTime.FromOADate((double)ws.Cells[i, j].Value);
+                                    }
+                                    else
+                                    {
+                                        if (!DateTime.TryParseExact(ws.Cells[i, j].Text, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out dt))
+                                            DateTime.TryParseExact(ws.Cells[i, j].Text, ws.Cells[i, j].Style.Numberformat.Format, CultureInfo.InvariantCulture, DateTimeStyles.None, out dt);
+
+                                    }
+
+                                    if (dt == DateTime.MinValue)
+                                        Errors.Add(string.Format("Formato inválido {0} registro {1}{2} {3}", ws.Cells[i, j].Text, ColumnName(j), i, "dd/mm/aaaa"));
+                                    else
+                                        col.Valor = dt.ToString("dd/MM/yyyy");
+                                }
+                                else if (col.Tipo == Enums.ETipoDato.FechaHora)
+                                {
+                                    DateTime dt = DateTime.MinValue;
+
+                                    if (ws.Cells[i, j].Value.GetType() == typeof(DateTime))
+                                    {
+                                        dt = (DateTime)ws.Cells[i, j].Value;
+                                    }
+                                    else if (ws.Cells[i, j].Value.GetType() == typeof(double))
+                                    {
+                                        dt = DateTime.FromOADate((double)ws.Cells[i, j].Value);
+                                    }
+                                    else
+                                    {
+                                        if (!DateTime.TryParseExact(ws.Cells[i, j].Text, "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out dt))
+                                            DateTime.TryParseExact(ws.Cells[i, j].Text, ws.Cells[i, j].Style.Numberformat.Format, CultureInfo.InvariantCulture, DateTimeStyles.None, out dt);
+
+                                    }
+
+                                    if (dt == DateTime.MinValue)
+                                        Errors.Add(string.Format("Formato inválido {0} registro {1}{2} {3}", ws.Cells[i, j].Text, ColumnName(j), i, "dd/mm/aaaa HH:mm"));
+                                    else
+                                        col.Valor = dt.ToString("dd/MM/yyyy HH:mm");
+                                }
+                                else
+                                {
+                                    col.Valor = ws.Cells[i, j].Text;
+                                }
+
+                                sReg += "[" + ws.Cells[i, j].Text + "]";
+                            }
+                            else
+                                Errors.Add(string.Format("Valor requerido registro {0}{1}", ColumnName(j), i));
+                        }
+                        regList.Add(reg);
+                        stringList.Add(sReg);
+                    }
+                }
+
+                var duplicateKeys = stringList.GroupBy(x => x)
+                        .Where(group => group.Count() > 1)
+                        .Select(group => group.Key);
+
+                foreach (string d in duplicateKeys.ToList())
+                    Errors.Add(string.Format("Registro duplicado {0}", d));
+
+                if (0 < Errors.Count)
+                    throw new InvalidOperationException(string.Join("<br/>", Errors.ToArray()));
+
+                CfgRangoMuestraDC rango = await CfgRangoMuestraAd.Instance.GetById(model.IdCfgMuestra, totalRegistros);
+                if (rango == null)
+                    throw new InvalidOperationException(string.Format("No se encontro rango para el total de registros {0}", totalRegistros));
+
+                Generics.Shuffle<RegistroXML>(regList);
+
+                int TotalAuditar = (int)Math.Sqrt(Convert.ToDouble(totalRegistros)) + 1;
+                TotalAuditar = (int)(TotalAuditar * (rango.Porcentaje / 100D));
+                regList = regList.Skip(0).Take(TotalAuditar).ToList();
+                regList = await ConjuntoDatosAd.Instance.ValidatePlantilla(model.IdConjuntoDatos, regList, username);
+
+                List<Registro> ToAdd = new List<Registro>();
+                int orden = 0;
+                regList.ForEach(p =>
+                {
+                    p.Id = Guid.NewGuid();
+                    p.IdConjuntoDatos = model.IdConjuntoDatos;
+                    p.Orden = orden++;
+                    Registro r = new Registro()
+                    {
+                        Id = p.Id,
+                        IdConjuntoDatos = p.IdConjuntoDatos,
+                        Orden = p.Orden,
+                        RegistroXML = Serializer.SerializeToXml(p),
+                        Activo = true,
+                        UsuarioReg = username,
+                        FechaReg = DateTime.Now,
+                        UsuarioMod = username,
+                        FechaMod = DateTime.Now
+                    };
+                    ToAdd.Add(r);
+                });
+
+
+                using (AUDEntities db = new AUDEntities())
+                {
+                    ConjuntoDatos conjuntoDatos = await db.ConjuntoDatos.FindAsync(model.IdConjuntoDatos);
+                    conjuntoDatos.Estado = (int)Enums.EEstadoConjuntoDatos.Muestreo;
+                    conjuntoDatos.UsuarioMod = username;
+                    conjuntoDatos.FechaMod = DateTime.Now;
+
+
+                    Muestra m = await db.Muestra.FindAsync(model.IdConjuntoDatos, model.IdCfgMuestra);
+
+                    if (m == null)
+                    {
+                        m = new Muestra()
+                        {
+                            IdConjuntoDatos = model.IdConjuntoDatos,
+                            IdCfgMuestra = model.IdCfgMuestra,
+                            TotalRegistros = totalRegistros,
+                            UsuarioReg = username,
+                            FechaReg = DateTime.Now,
+                            UsuarioMod = username,
+                            FechaMod = DateTime.Now
+                        };
+                        db.Muestra.Add(m);
+                    }
+                    else
+                    {
+                        throw new InvalidOperationException("Ya se encuentra cargada la informción solicitada");
+                    }
+
+                    db.Registro.AddRange(ToAdd);
+                    await db.SaveChangesAsync(username);
+                }
+                return model;
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+        public async Task<byte[]> GetPlantilla(Guid id, String folder, string username)
+        {
+            try
+            {
+                ConjuntoDatosDC cd = await ConjuntoDatosAd.Instance.GetById(id);
+                List<CfgColumnaMuestraDC> muestra = await CfgColumnaMuestraAd.Instance.GetList(cd.IdCfgConjuntoDatos);
+                List<ColumnaDC> columnas = await ColumnaAd.Instance.GetList(cd.Id);
+
+                using (ExcelPackage excelPackage = new ExcelPackage())
+                {
+                    //Set some properties of the Excel document
+                    excelPackage.Workbook.Properties.Author = "SNS.GAUDI";
+                    excelPackage.Workbook.Properties.Title = "Plantilla";
+                    excelPackage.Workbook.Properties.Subject = "Plantilla";
+                    excelPackage.Workbook.Properties.Created = DateTime.Now;
+
+                    //Create the WorkSheet
+                    ExcelWorksheet ws = excelPackage.Workbook.Worksheets.Add("Información");
+                    ws.Row(1).Style.Fill.PatternType = ExcelFillStyle.Solid;
+                    ws.Row(1).Style.Fill.BackgroundColor.SetColor(Color.Silver);
+                    ws.Row(1).Height = 50;
+                    ws.Row(1).Style.WrapText = true;
+                    ws.Protection.IsProtected = false;
+
+                    ExcelWorksheet valSheet = excelPackage.Workbook.Worksheets.Add("Val");
+                    valSheet.Hidden = eWorkSheetHidden.VeryHidden;
+                    valSheet.Protection.IsProtected = true;
+                    valSheet.Protection.SetPassword(cd.Id.ToString());
+
+
+                    foreach (CfgColumnaMuestraDC c in muestra)
+                    {
+                        ColumnaDC col = columnas.FirstOrDefault(p => p.IdCfgColumna == c.IdCfgColumna);
+                        ws.Cells[1, col.Orden].Value = col.Orden + ". " + col.Nombre;
+                        ws.Cells[1, col.Orden].Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        ws.Cells[1, col.Orden].Style.Fill.BackgroundColor.SetColor(Color.Silver);
+                        ws.Cells[1, col.Orden].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                        ws.Cells[1, col.Orden].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                        ws.Column(col.Orden).Width = 30;
+
+                        if (col.ETipoDato == Enums.ETipoDato.Lista)
+                        {
+                            string ColName = ColumnName(c.Orden);
+                            int index = 0;
+                            List<string> Valores = await CfgValorTipoAd.Instance.GetStringList(col.IdCfgTipoDato);
+                            foreach (string valor in Valores)
+                            {
+                                index++;
+                                valSheet.Cells[index, col.Orden].Value = valor;
+                                valSheet.Cells[index, col.Orden].Style.Locked = true;
+                            }
+
+                            var val = ws.DataValidations.AddListValidation(ColName + ":" + ColName);
+                            val.ShowErrorMessage = true;
+                            val.ErrorStyle = ExcelDataValidationWarningStyle.warning;
+                            val.ErrorTitle = "Valor Inválido";
+                            val.Error = "Seleccione un valor de la Lista";
+                            val.AllowBlank = false;
+                            val.Formula.ExcelFormula = "=" + "'Val'!$" + ColName + "$1:$" + ColName + "$" + index;
+                        }
+
+                        if (col.ETipoDato == Enums.ETipoDato.Fecha)
+                        {
+                            ws.Cells[1, col.Orden].Value = ws.Cells[1, col.Orden].Value + " (dd/mm/aaaa)";
+                            ws.Cells[ColumnName(c.Orden) + ":" + ColumnName(c.Orden)].Style.Numberformat.Format = "dd/MM/yyyy";
+                        }
+                        if (col.ETipoDato == Enums.ETipoDato.FechaHora)
+                        {
+                            ws.Cells[1, col.Orden].Value = ws.Cells[1, col.Orden].Value + " (dd/mm/yyyy HH:mm)";
+                            ws.Cells[ColumnName(c.Orden) + ":" + ColumnName(c.Orden)].Style.Numberformat.Format = "dd/MM/yyyy HH:mm";
+                        }
+                        if (col.ETipoDato == Enums.ETipoDato.Numero)
+                        {
+                            ws.Cells[ColumnName(c.Orden) + ":" + ColumnName(c.Orden)].Style.Numberformat.Format = "0";
+                        }
+                    }
+                    string path = Path.Combine(folder, "Temp", username);
+                    if (!Directory.Exists(path))
+                        Directory.CreateDirectory(path);
+
+                    path = Path.Combine(path, id.ToString() + ".xlsx");
+                    FileInfo fi = new FileInfo(path);
+                    excelPackage.SaveAs(fi);
+                    return File.ReadAllBytes(path);
+                }
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                return null;
+            }
+        }
+        public async Task<byte[]> GetCfgPlantilla(Guid id, String folder, string username)
+        {
+            try
+            {
+                List<CfgColumnaMuestraDC> muestra = await CfgColumnaMuestraAd.Instance.GetList(id);
+                List<CfgColumnaDC> columnas = await CfgColumnaAd.Instance.GetList(id);
+
+                using (ExcelPackage excelPackage = new ExcelPackage())
+                {
+                    //Set some properties of the Excel document
+                    excelPackage.Workbook.Properties.Author = "SNS.GAUDI";
+                    excelPackage.Workbook.Properties.Title = "Plantilla";
+                    excelPackage.Workbook.Properties.Subject = "Plantilla";
+                    excelPackage.Workbook.Properties.Created = DateTime.Now;
+
+                    //Create the WorkSheet
+                    ExcelWorksheet ws = excelPackage.Workbook.Worksheets.Add("Información");
+                    ws.Row(1).Style.Fill.PatternType = ExcelFillStyle.Solid;
+                    ws.Row(1).Style.Fill.BackgroundColor.SetColor(Color.Silver);
+                    ws.Row(1).Height = 50;
+                    ws.Row(1).Style.WrapText = true;
+                    ws.Protection.IsProtected = false;
+
+                    ExcelWorksheet valSheet = excelPackage.Workbook.Worksheets.Add("Val");
+                    valSheet.Hidden = eWorkSheetHidden.VeryHidden;
+                    valSheet.Protection.IsProtected = true;
+                    valSheet.Protection.SetPassword(id.ToString());
+
+
+                    foreach (CfgColumnaMuestraDC c in muestra)
+                    {
+                        CfgColumnaDC col = columnas.FirstOrDefault(p => p.Id == c.IdCfgColumna);
+                        ws.Cells[1, col.Orden].Value = col.Orden + ". " + col.Nombre;
+                        ws.Cells[1, col.Orden].Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        ws.Cells[1, col.Orden].Style.Fill.BackgroundColor.SetColor(Color.Silver);
+                        ws.Cells[1, col.Orden].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                        ws.Cells[1, col.Orden].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                        ws.Column(col.Orden).Width = 30;
+
+                        if (col.ETipoDato == Enums.ETipoDato.Lista)
+                        {
+                            string ColName = ColumnName(c.Orden);
+                            int index = 0;
+                            List<string> Valores = await CfgValorTipoAd.Instance.GetStringList(col.IdCfgTipoDato);
+                            foreach (string valor in Valores)
+                            {
+                                index++;
+                                valSheet.Cells[index, col.Orden].Value = valor;
+                                valSheet.Cells[index, col.Orden].Style.Locked = true;
+                            }
+
+                            var val = ws.DataValidations.AddListValidation(ColName + ":" + ColName);
+                            val.ShowErrorMessage = true;
+                            val.ErrorStyle = ExcelDataValidationWarningStyle.warning;
+                            val.ErrorTitle = "Valor Inválido";
+                            val.Error = "Seleccione un valor de la Lista";
+                            val.AllowBlank = false;
+                            val.Formula.ExcelFormula = "=" + "'Val'!$" + ColName + "$1:$" + ColName + "$" + index;
+                        }
+
+                        if (col.ETipoDato == Enums.ETipoDato.Fecha)
+                        {
+                            ws.Cells[1, col.Orden].Value = ws.Cells[1, col.Orden].Value + " (dd/mm/aaaa)";
+                            ws.Cells[ColumnName(c.Orden) + ":" + ColumnName(c.Orden)].Style.Numberformat.Format = "dd/MM/yyyy";
+                        }
+                        if (col.ETipoDato == Enums.ETipoDato.FechaHora)
+                        {
+                            ws.Cells[1, col.Orden].Value = ws.Cells[1, col.Orden].Value + " (dd/mm/yyyy HH:mm)";
+                            ws.Cells[ColumnName(c.Orden) + ":" + ColumnName(c.Orden)].Style.Numberformat.Format = "dd/MM/yyyy HH:mm";
+                        }
+                        if (col.ETipoDato == Enums.ETipoDato.Numero)
+                        {
+                            ws.Cells[ColumnName(c.Orden) + ":" + ColumnName(c.Orden)].Style.Numberformat.Format = "0";
+                        }
+                    }
+                    string path = Path.Combine(folder, "Temp", username);
+                    if (!Directory.Exists(path))
+                        Directory.CreateDirectory(path);
+
+                    path = Path.Combine(path, id.ToString() + ".xlsx");
+                    FileInfo fi = new FileInfo(path);
+                    excelPackage.SaveAs(fi);
+                    return File.ReadAllBytes(path);
+                }
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                return null;
+            }
+        }
+        private string ColumnName(int index)
+        {
+            int dividend = index;
+            string columnName = String.Empty;
+            int modulo;
+
+            while (dividend > 0)
+            {
+                modulo = (dividend - 1) % 26;
+                columnName = Convert.ToChar(65 + modulo).ToString() + columnName;
+                dividend = (dividend - modulo) / 26;
+            }
+
+            return columnName;
+        }
+        private bool ByteArrayToFile(string fileName, byte[] byteArray)
+        {
+            try
+            {
+                using (var fs = new FileStream(fileName, FileMode.Create, FileAccess.Write))
+                {
+                    fs.Write(byteArray, 0, byteArray.Length);
+                    return true;
+                }
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+
+    }
+}

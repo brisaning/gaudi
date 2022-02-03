@@ -1,0 +1,14 @@
+﻿@model SNS.AUD.WS.Model.ErrorModel
+
+<div class="row">
+    <section id="Error">
+        <div class="form-signin" role="form">
+            <h4 class="form-signin-heading">@Model.Title</h4>
+            <hr />
+            @foreach (string msg in Model.Message)
+            {
+                <p>@msg</p><br />
+            }
+        </div>
+    </section>
+</div>

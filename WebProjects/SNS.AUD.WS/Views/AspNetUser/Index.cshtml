@@ -1,0 +1,21 @@
+﻿@using NonFactors.Mvc.Grid
+<h3>Administración Usuarios</h3>
+<div class="col-md-12">
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="AspNetUserJS.add.open();">
+            <span class="glyphicon glyphicon-plus"></span>
+        </button>
+    </div>
+</div>
+<div class="col-md-12">
+    <hr />
+    @Html.AjaxGrid(Url.Action("AspNetUserGrid"), new { id = "AspNetUserGrid" })
+</div>
+<script src="~/Scripts/Views/AspNetUserJS.js"></script>
+<script>
+    AspNetUserJS.add.url = "@Url.Action("Add")";
+    AspNetUserJS.edit.url = "@Url.Action("Edit")";
+    AspNetUserJS.roles.url = "@Url.Action("Roles")";
+    AspNetUserJS.vigilados.url = "@Url.Action("Vigilados")";
+    AspNetUserJS.verifyEmail.url = "@Url.Action("VerifyEmail")";
+</script>

@@ -1,0 +1,69 @@
+﻿@using SNS.AUD.BLL.DataContracts
+
+@model IEnumerable<RegistroGrid>
+@(Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.Id).Css("hidden");
+        foreach (CfgColumnaDC c in ViewBag.Columns)
+        {
+            switch (c.Orden)
+            {
+                case 1:
+                    columns.Add(model => model.Col1).Titled(c.Nombre);
+                    break;
+                case 2:
+                    columns.Add(model => model.Col2).Titled(c.Nombre);
+                    break;
+                case 3:
+                    columns.Add(model => model.Col3).Titled(c.Nombre);
+                    break;
+                case 4:
+                    columns.Add(model => model.Col4).Titled(c.Nombre);
+                    break;
+                case 5:
+                    columns.Add(model => model.Col5).Titled(c.Nombre);
+                    break;
+                case 6:
+                    columns.Add(model => model.Col6).Titled(c.Nombre);
+                    break;
+                case 7:
+                    columns.Add(model => model.Col7).Titled(c.Nombre);
+                    break;
+                case 8:
+                    columns.Add(model => model.Col8).Titled(c.Nombre);
+                    break;
+                case 9:
+                    columns.Add(model => model.Col9).Titled(c.Nombre);
+                    break;
+                case 10:
+                    columns.Add(model => model.Col10).Titled(c.Nombre);
+                    break;
+                case 11:
+                    columns.Add(model => model.Col11).Titled(c.Nombre);
+                    break;
+                case 12:
+                    columns.Add(model => model.Col12).Titled(c.Nombre);
+                    break;
+                case 13:
+                    columns.Add(model => model.Col13).Titled(c.Nombre);
+                    break;
+                case 14:
+                    columns.Add(model => model.Col14).Titled(c.Nombre);
+                    break;
+                case 15:
+                    columns.Add(model => model.Col15).Titled(c.Nombre);
+                    break;
+            }
+        }
+
+        columns.Add(model =>
+        "<div class=\"btn-group optionsCol \" >"
+        + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Editar\" onclick=\"CfgPlantillaJS.edit.open('" + model.Id + "')\"><span class='glyphicon glyphicon-pencil'></span></button>"
+        + "</div>").Encoded(false).Css("text-center");
+    })
+    .Id("CfgPlantillaGrid")
+    .Empty("No se encontraton resultados")
+    .Sortable()
+)

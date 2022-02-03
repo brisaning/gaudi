@@ -1,0 +1,58 @@
+﻿@model SNS.AUD.BLL.DataContracts.CfgCriterioDC
+
+@using NonFactors.Mvc.Grid
+<h3>Configuración Conjunto de Datos</h3>
+<div class="col-md-12">
+    <h4>Criterio</h4>
+    <hr />
+    <div class="mvc-grid">
+        <table>
+            <thead>
+                <tr class="mvc-grid-headers">
+                    <th>Estandar</th>
+                    <th>Orden</th>
+                    <th>Criterio</th>
+                    <th>Modo Verificación</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@Html.DisplayFor(model => model.Estandar)</td>
+                    <td>@Html.DisplayFor(model => model.Orden)</td>
+                    <td>@Html.DisplayFor(model => model.Nombre)</td>
+                    <td>@Html.DisplayFor(model => model.Verificacion)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div class="col-md-12">
+    <hr />
+    <h4>Conjunto de Datos</h4>
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="CfgConjuntoDatosJS.add.open();">
+            <span class="glyphicon glyphicon-plus"></span>
+        </button>
+    </div>
+</div>
+<div class="col-md-12">
+    <hr />
+    @Html.AjaxGrid(Url.Action("CfgConjuntoDatosGrid", new { id = Model.Id }), new { id = "CfgConjuntoDatosGrid" })
+</div>
+<div class="col-md-12">
+    <hr />
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Volver" onclick="CfgConjuntoDatosJS.back.load();">
+            <span class="glyphicon glyphicon-chevron-left"></span> Volver
+        </button>
+    </div>
+</div>
+<script src="~/Scripts/Views/CfgConjuntoDatosJS.js"></script>
+<script>
+    CfgConjuntoDatosJS.add.url = "@Url.Action("Add", new { id = Model.Id})";
+    CfgConjuntoDatosJS.edit.url = "@Url.Action("Edit")";
+    CfgConjuntoDatosJS.back.url = "@Url.Action("Index","CfgCriterio")";
+    CfgConjuntoDatosJS.columnas.url = "@Url.Action("Details","CfgColumna")";
+    CfgConjuntoDatosJS.muestra.url = "@Url.Action("Details","CfgMuestra")";
+    CfgConjuntoDatosJS.plantilla.url = "@Url.Action("Details","CfgPlantilla")";
+</script>

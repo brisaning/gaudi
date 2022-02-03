@@ -1,0 +1,132 @@
+﻿@model SNS.AUD.BLL.DataContracts.AuditoriaDC
+<h3>Nueva Auditoría</h3>
+
+<div class="col-md-12">
+    <h3>Auditor</h3>
+    <hr />
+    <div class="mvc-grid">
+        <table>
+            <thead>
+                <tr class="mvc-grid-headers">
+                    <th>Nit</th>
+                    <th>Razón Social</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@ViewBag.Vigilado.Nit</td>
+                    <td>@ViewBag.Vigilado.RazonSocial</td>
+
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<form id="AddForm">
+    @Html.HiddenFor(model => model.IdAuditor)
+    <div class="col-md-6 form-horizontal">
+        <hr />
+        <div class="form-group">
+            @Html.LabelFor(model => model.IdTipoAuditoria, "Tipo Auditoria", htmlAttributes: new { @class = "control-label col-md-4" })
+            <div class="col-md-8">
+                @Html.DropDownListFor(model => model.IdTipoAuditoria, new SelectList(ViewBag.TiposAuditoria, "Id", "Descripcion"), new { @class = "form-control", @onchange = "AddAuditoriaJS.load(this);" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Periodo, "Periodo Vigencia", htmlAttributes: new { @class = "control-label col-md-4" })
+            <div class="col-md-8">
+                @Html.DropDownListFor(model => model.Periodo, new SelectList(ViewBag.Periodos, "Id", "Descripcion"), new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.FechaInicio, "Fecha Inicio Vigencia Auditoría", htmlAttributes: new { @class = "control-label col-md-4" })
+            <div class="col-md-8">
+                @Html.EditorFor(model => model.FechaInicio)
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 form-horizontal">
+        <hr />
+        <div class="form-group">
+            @Html.LabelFor(model => model.IdDepartamento, "Departamento", htmlAttributes: new { @class = "control-label col-md-4" })
+            <div class="col-md-8">
+                @Html.DropDownListFor(model => model.IdDepartamento, new SelectList(ViewBag.Departamentos, "Id", "Nombre"), new { @class = "form-control", @disabled = "disabled", @onchange = "AddAuditoriaJS.municipios.get(this);" })
+
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.IdMunicipio, "Municipio", htmlAttributes: new { @class = "control-label col-md-4" })
+            <div class="col-md-8">
+
+                @{
+                    var selectedTipoAud = Model.IdTipoAuditoria;
+                    if (selectedTipoAud.ToString().ToUpper() == "AC476B69-59CA-46DF-B6F7-C7A1074CA601")
+                    {
+
+                        @Html.DropDownListFor(model => model.IdMunicipio, new SelectList(ViewBag.Municipios, "Id", "Nombre"), new { @class = "form-control" })
+                    }
+
+                    else
+                    {
+                        @Html.DropDownListFor(model => model.IdMunicipio, new SelectList( ViewBag.Municipios, "Id", "Nombre"), new { @class = "form-control",  @readonly = "readonly" })
+                        //    @Html.TextBox("txtTitle", (string)ViewBag.Municipios)
+                    }
+                    
+                }
+
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-8 col-md-offset-4">
+                <button type="button" class="btn btn-primary" onclick="AddAuditoriaJS.add.submit()">Guardar</button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <hr />
+        @Html.AjaxGrid(Url.Action("EAuditadasGrid", new { id = Model.IdTipoAuditoria }), new { id = "EAuditadasGrid" })
+    </div>
+
+</form>
+
+<script src="~/Scripts/Views/AddAuditoriaJS.js"></script>
+
+
+<script>
+
+    $('#IdTipoAuditoria').on('change', function () {
+        if ($('#IdTipoAuditoria').val().toUpperCase() == 'AC476B69-59CA-46DF-B6F7-C7A1074CA601') {
+          //  alert('1');
+            //   document.getElementById('IdMunicipio').removeAttribute('readonly', true);
+           $('#IdMunicipio').attr('readonly', false);
+           // $('#IdMunicipio').prop('disabled', false);
+
+        } else {
+            //alert('2');
+            // document.getElementById('IdMunicipio').setAttribute('readonly', true);
+            $('#IdMunicipio').attr('readonly', true);
+           // $('#IdMunicipio').prop('disabled', true);
+                
+
+         
+        }
+
+    });
+
+
+    AddAuditoriaJS.auditorias.url = "@Url.Action("Index","Auditoria")";
+    AddAuditoriaJS.add.apiUrl = '@((string)ViewBag.ApiUrl)';
+    AddAuditoriaJS.add.apiToken = '@((string)ViewBag.ApiToken)';
+    AddAuditoriaJS.municipios.apiUrl = '@((string)ViewBag.munApiUrl)';
+    AddAuditoriaJS.municipios.apiToken = '@((string)ViewBag.munApiToken)';
+    jsUtils.initDatePicker(null);
+</script>
+<style>
+
+      select[readonly] {
+      pointer-events: none;
+      touch-action: none;
+        }
+</style>

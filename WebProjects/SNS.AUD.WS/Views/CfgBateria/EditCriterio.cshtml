@@ -1,0 +1,19 @@
+﻿@model SNS.AUD.BLL.DataContracts.CfgBateriaDC
+<div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">@Model.Descripcion</h4>
+    </div>
+    <div class="modal-body">
+        @Html.AjaxGrid(Url.Action("CfgCriteriosGrid", new { id = Model.Id }), new { id = "_CfgCriteriosGrid" })
+    </div>
+    <div class="modal-footer">
+    </div>
+</div>
+<script>
+    [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+        new MvcGrid(element);
+    });
+    CfgBateriaJS.editCriterio.apiUrl = '@((string)ViewBag.ApiUrl)';
+    CfgBateriaJS.editCriterio.apiToken = '@((string)ViewBag.ApiToken)';
+</script>

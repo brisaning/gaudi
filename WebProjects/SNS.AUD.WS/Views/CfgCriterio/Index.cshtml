@@ -1,0 +1,21 @@
+﻿
+@using NonFactors.Mvc.Grid
+<h3>Configuración Criterios</h3>
+<div class="col-md-12">
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="CfgCriterioJS.add.open();">
+            <span class="glyphicon glyphicon-plus"></span>
+        </button>
+    </div>
+</div>
+<div class="col-md-12">
+    <hr />
+    @Html.AjaxGrid(Url.Action("CfgCriterioGrid"), new { id = "CfgCriterioGrid" })
+</div>
+<script src="~/Scripts/Views/CfgCriterioJS.js"></script>
+<script>
+    CfgCriterioJS.add.url = "@Url.Action("Add", "CfgCriterio")";
+    CfgCriterioJS.edit.url = "@Url.Action("Edit", "CfgCriterio")";
+    CfgCriterioJS.conjuntoDatos.url = "@Url.Action("Details", "CfgConjuntoDatos")";
+    CfgCriterioJS.hallazgos.url = "@Url.Action("Details", "CfgHallazgo")";
+</script>

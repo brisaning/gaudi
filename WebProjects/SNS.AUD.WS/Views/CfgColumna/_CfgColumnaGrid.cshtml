@@ -1,0 +1,24 @@
+﻿@model IEnumerable<SNS.AUD.BLL.DataContracts.CfgColumnaDC>
+
+@(Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.Id).Css("hidden");
+        columns.Add(model => model.Orden).Titled("Orden");
+        columns.Add(model => model.Nombre).Titled("Nombre");
+        columns.Add(model => model.Ayuda).Titled("Ayuda");
+        columns.Add(model => model.TipoDato).Titled("Tipo Dato");
+        columns.Add(model => model.Editable).Titled("Editable").RenderedAs(foo => @MVCHelpers.RenderBool(foo.Editable));
+        columns.Add(model => model.Activo).Titled("Activo").RenderedAs(foo => @MVCHelpers.RenderBool(foo.Activo));
+        columns.Add(model =>
+        "<div class=\"btn-group optionsCol \" >"
+        + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Editar\" onclick=\"CfgColumnaJS.edit.open('" + model.Id + "')\"><span class='glyphicon glyphicon-pencil'></span></button>"
+        + "</div>").Encoded(false).Css("text-center");
+    })
+    .Id("CfgColumnaGrid")
+    .Empty("No se encontraton resultados")
+    .Pageable(pager => { pager.PagesToDisplay = 3; pager.RowsPerPage = 15; })
+    .Filterable()
+    .Sortable()
+)

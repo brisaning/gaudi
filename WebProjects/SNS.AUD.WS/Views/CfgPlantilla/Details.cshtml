@@ -1,0 +1,50 @@
+﻿@model SNS.AUD.BLL.DataContracts.CfgConjuntoDatosDC
+@using NonFactors.Mvc.Grid
+<h3>Configuración Plantilla</h3>
+<div class="col-md-12">
+    <h4>Conjunto de Datos</h4>
+    <div class="mvc-grid">
+        <table>
+            <thead>
+                <tr class="mvc-grid-headers">
+                    <th>Orden</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@Html.DisplayFor(model => model.Orden)</td>
+                    <td>@Html.DisplayFor(model => model.Nombre)</td>
+                    <td>@Html.DisplayFor(model => model.Descripcion)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <hr />
+</div>
+<div class="col-md-12">
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="CfgPlantillaJS.add.open();">
+            <span class="glyphicon glyphicon-plus"></span>
+        </button>
+    </div>
+</div>
+<div class="col-md-12">
+    <hr />
+    @Html.AjaxGrid(Url.Action("CfgPlantillaGrid", new { id = Model.Id }), new { id = "CfgPlantillaGrid" })
+</div>
+<div class="col-md-12">
+    <hr />
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Volver" onclick="CfgPlantillaJS.back.load();">
+            <span class="glyphicon glyphicon-chevron-left"></span> Volver
+        </button>
+    </div>
+</div>
+<script src="~/Scripts/Views/CfgPlantillaJS.js"></script>
+<script>
+    CfgPlantillaJS.add.url = "@Url.Action("Add", new { id = Model.Id })";
+    CfgPlantillaJS.edit.url = "@Url.Action("Edit")";
+    CfgPlantillaJS.back.url = "@Url.Action("Details", "CfgConjuntoDatos",new { id = Model.IdCfgCriterio})";
+</script>

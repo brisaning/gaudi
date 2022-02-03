@@ -1,0 +1,137 @@
+﻿@helper RenderBool(bool val)
+{
+    <span class="glyphicon @(val ? "glyphicon-ok" : "glyphicon-minus")"></span>
+}
+
+@helper RenderForm(SNS.AUD.BLL.DataContracts.ColumnaXML col, int index)
+{
+
+    <div class="form-group">
+        <label for="Columnas[@index][Valor]" class="control-label col-md-6">@col.Nombre</label>
+        <div class="col-md-6">
+            <input type="hidden" id="@col.Id-Id" name="Columnas[@index][Id]" value="@col.Id" />
+            <input type="hidden" id="@col.Id-readonly" name="Columnas[@index][ReadOnly]" value="@col.ReadOnly.ToString()" />
+            <input type="hidden" id="@col.Id-orden" name="Columnas[@index][Orden]" value="@col.Orden" />
+            @switch (col.Tipo)
+            {
+                case SNS.AUD.BLL.Enums.ETipoDato.Numero:
+                    <input id="@col.Id" name="Columnas[@index][Valor]" index="@col.Id" readonly="@col.ReadOnly" value="@col.Valor"
+                           tipo="Numero" type="number" class="form-control" onchange="CfgPlantillaJS.validation.submit(this)" />
+                    break;
+                case SNS.AUD.BLL.Enums.ETipoDato.Texto:
+                    <input id="@col.Id" name="Columnas[@index][Valor]" index="@col.Id" readonly="@col.ReadOnly" value="@col.Valor"
+                           tipo="Texto" type="text" class="form-control" onchange="CfgPlantillaJS.validation.submit(this)" />
+                    break;
+                case SNS.AUD.BLL.Enums.ETipoDato.TextBox:
+                    <textarea id="@col.Id" name="Columnas[@index][Valor]" index="@col.Id" onchange="CfgPlantillaJS.validation.submit(this)"
+                              tipo="TextBox" class="form-control" maxlength="999" rows="5" readonly="@col.ReadOnly">@col.Valor
+                    </textarea>
+                    break;
+                case SNS.AUD.BLL.Enums.ETipoDato.Formula:
+                    <input id="@col.Id" name="Columnas[@index][Valor]" index="@col.Id" readonly="@col.ReadOnly" value="@col.Valor"
+                           tipo="Texto" type="text" class="form-control" disabled />
+                    break;
+                case SNS.AUD.BLL.Enums.ETipoDato.Fecha:
+                case SNS.AUD.BLL.Enums.ETipoDato.FechaHora:
+        <div class="input-group" readonly="@col.ReadOnly">
+            <input id="@col.Id" name="Columnas[@index][Valor]" readonly="@col.ReadOnly" value="@col.Valor"
+                   tipo="Fecha" type="text" title="Fecha debe ser dentro del periodo auditado" class="form-control _dateFormatField" />
+            <div class="input-group-addon" for="Columnas[@index][Valor]"><i class="glyphicon glyphicon-calendar"></i></div>
+            
+        </div>
+                    break;
+                case SNS.AUD.BLL.Enums.ETipoDato.Lista:
+                    <input id="@col.Id" name="Columnas[@index][Valor]" value="@col.Valor" type="hidden" tipo="Lista" target="list@(index)" />
+                    <select target="@col.Id" index="list@(index)" @(col.ReadOnly ? "disabled" : "") tipo="Lista" class="form-control" onchange="CfgPlantillaJS.validation.submit(this)">
+                        @foreach (var v in col.Valores)
+                        {
+                            <option value="@v" selected="@(v == col.Valor)">@v</option>
+                        }
+                    </select>
+                    break;
+                case SNS.AUD.BLL.Enums.ETipoDato.MultiLista:
+                    <input id="@col.Id" name="Columnas[@index][Valor]" value="@col.Valor" type="hidden" tipo="MultiLista" target="check@(index)" />
+                    {
+                        string[] values = col.Valor.Split(',');
+                        foreach (var v in col.Valores)
+                        {
+                            <input target="@col.Id" index="check@(index)" readonly="@col.ReadOnly" value="@v" tipo="MultiLista" @(values.Contains(v) ? "checked" : "")
+                                   type="checkbox" onchange="CfgPlantillaJS.validation.submit(this)" /><span> @v </span><br />
+                            }
+                        }
+                        break;
+
+                }
+        </div>
+    </div>
+}
+
+@helper RenderRegistro(SNS.AUD.BLL.DataContracts.ColumnaXML col, int index)
+{
+
+    <div class="form-group">
+        <label for="@col.Nombre.Trim()" class="control-label col-md-6">@col.Nombre</label>
+        <div class="col-md-6">
+            <input type="hidden" id="@col.Id-Id" name="Columnas[@index][Id]" value="@col.Id" />
+            <input type="hidden" id="@col.Id-readonly" name="Columnas[@index][ReadOnly]" value="@col.ReadOnly.ToString()" />
+            <input type="hidden" id="@col.Id-orden" name="Columnas[@index][Orden]" value="@col.Orden" />
+            @if (!col.Editable)
+            {
+                <input type="hidden" id="@col.Id" name="Columnas[@index][Valor]" readonly="@col.ReadOnly" value="@col.Valor" target="p@(index)" />
+                <p index="p@(index)" class="bs-example">@col.Valor</p>
+            }
+            else
+            {
+                switch (col.Tipo)
+                {
+                    case SNS.AUD.BLL.Enums.ETipoDato.Numero:
+                        <input id="@col.Id" name="Columnas[@index][Valor]" index="@col.Id" readonly="@col.ReadOnly" value="@col.Valor"
+                               tipo="Numero" type="number" class="form-control" onchange="CriterioJS.validation.submit(this)" />
+                        break;
+                    case SNS.AUD.BLL.Enums.ETipoDato.Texto:
+                        <input id="@col.Id" name="Columnas[@index][Valor]" index="@col.Id" readonly="@col.ReadOnly" value="@col.Valor"
+                               tipo="Texto" type="text" class="form-control" onchange="CriterioJS.validation.submit(this)" />
+                        break;
+                    case SNS.AUD.BLL.Enums.ETipoDato.TextBox:
+                        <textarea id="@col.Id" name="Columnas[@index][Valor]" index="@col.Id" onchange="CriterioJS.validation.submit(this)"
+                                  tipo="TextBox" class="form-control" maxlength="999" rows="5" readonly="@col.ReadOnly">@col.Valor
+                    </textarea>
+                        break;
+                    case SNS.AUD.BLL.Enums.ETipoDato.Formula:
+                        <input id="@col.Id" name="Columnas[@index][Valor]" index="@col.Id" readonly="readonly" value="@col.Valor"
+                               tipo="Texto" type="text" class="form-control" disabled />
+                        break;
+                    case SNS.AUD.BLL.Enums.ETipoDato.Fecha:
+                    case SNS.AUD.BLL.Enums.ETipoDato.FechaHora:
+                        <div class="input-group" readonly="@col.ReadOnly">
+                            <input id="@col.Id" name="Columnas[@index][Valor]" readonly="@col.ReadOnly" value="@col.Valor"
+                                   tipo="Fecha" type="text" title="Fecha debe estar dentro del periodo auditado" class="form-control _dateFormatField" />
+                            <div class="input-group-addon" for="Columnas[@index][Valor]"><i class="glyphicon glyphicon-calendar"></i></div>
+                        </div>
+                        break;
+                    case SNS.AUD.BLL.Enums.ETipoDato.Lista:
+                        <input id="@col.Id" name="Columnas[@index][Valor]" value="@col.Valor" type="hidden" tipo="Lista" target="list@(index)" />
+                        <select target="@col.Id" index="list@(index)" @(col.ReadOnly ? "disabled" : "") tipo="Lista" class="form-control" onchange="CriterioJS.validation.submit(this)">
+                            @foreach (var v in col.Valores)
+                            {
+                                <option value="@v" selected="@(v == col.Valor)">@v</option>
+                            }
+                        </select>
+                        break;
+                    case SNS.AUD.BLL.Enums.ETipoDato.MultiLista:
+                        <input id="@col.Id" name="Columnas[@index][Valor]" value="@col.Valor" type="hidden" tipo="MultiLista" target="check@(index)" />
+                        {
+                            string[] values = col.Valor.Split(',');
+                            foreach (var v in col.Valores)
+                            {
+                                <input target="@col.Id" index="check@(index)" readonly="@col.ReadOnly" value="@v" tipo="MultiLista" @(values.Contains(v) ? "checked" : "")
+                                       type="checkbox" onchange="CriterioJS.validation.submit(this)" /><span> @v </span><br />
+                                }
+                            }
+                            break;
+                    }
+                }
+        </div>
+    </div>
+}
+

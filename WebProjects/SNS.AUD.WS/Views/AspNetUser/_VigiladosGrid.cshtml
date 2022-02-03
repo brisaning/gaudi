@@ -1,0 +1,20 @@
+﻿@model IEnumerable<SNS.RVCC.BLL.DataContracts.GnVigiladoDC>
+
+@(Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.Id).Css("hidden");
+        columns.Add(model => model.Nit).Titled("Nit");
+        columns.Add(model => model.RazonSocial).Titled("Razón Social");
+        columns.Add(model =>
+"<div class=\"btn-group \" >"
++ "<input type=\"checkbox\" onclick=\"AspNetUserJS.vigilados.submit('" + model.Id + "',this)\" >"
++ "</div>").Encoded(false).Titled("Activo");
+    })
+    .Id("VigiladosGrid")
+    .Empty("No se encontraton resultados")
+    .Pageable(pager => { pager.PagesToDisplay = 3; pager.RowsPerPage = 10; })
+    .Filterable()
+    .Sortable()
+)

@@ -1,0 +1,63 @@
+﻿@model SNS.AUD.BLL.DataContracts.CfgConjuntoDatosDC
+@using NonFactors.Mvc.Grid
+<h3>Configuración Muestra</h3>
+<h4>Columnas Muestras</h4>
+<div class="col-md-12">
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="CfgMuestraJS.columna.add.open();">
+            <span class="glyphicon glyphicon-plus"></span>
+        </button>
+    </div>
+</div>
+<div class="col-md-12">
+    <hr />
+    @Html.AjaxGrid(Url.Action("CfgColumnaMuestraGrid", "CfgColumnaMuestra", new { id = Model.Id }), new { id = "CfgColumnaMuestraGrid" })
+</div>
+<div class="col-md-12">
+    <hr />
+    <h4>Clasificación Muestras</h4>
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="CfgMuestraJS.add.open();">
+            <span class="glyphicon glyphicon-plus"></span>
+        </button>
+    </div>
+</div>
+<div class="col-md-12">
+    <hr />
+    @Html.AjaxGrid(Url.Action("CfgMuestraGrid", new { id = Model.Id }), new { id = "CfgMuestraGrid" })
+</div>
+<hr />
+
+<div class="col-md-12">
+    <hr />
+    <h4 id="h4Rango">Rangos</h4>
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="CfgMuestraJS.rango.add.open();">
+            <span class="glyphicon glyphicon-plus"></span>
+        </button>
+    </div>
+</div>
+<div class="col-md-12">
+    <hr />
+    @Html.AjaxGrid(Url.Action("CfgRangoMuestraGrid", "CfgRangoMuestra", new { id = "" }), new { id = "CfgRangoMuestraGrid" })
+</div>
+<div class="col-md-12">
+    <hr />
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Volver" onclick="CfgMuestraJS.loadBack();">
+            <span class="glyphicon glyphicon-chevron-left"></span> Volver
+        </button>
+    </div>
+</div>
+
+<script src="~/Scripts/Views/CfgMuestraJS.js"></script>
+<script>
+    CfgMuestraJS.id = "@Model.Id";
+    CfgMuestraJS.backUrl = "@Url.Action("Details", "CfgConjuntoDatos",new { id = Model.IdCfgCriterio})";
+    CfgMuestraJS.add.url = "@Url.Action("Add", new { id = Model.Id })";
+    CfgMuestraJS.edit.url = "@Url.Action("Edit")";
+    CfgMuestraJS.columna.add.url = "@Url.Action("Add", "CfgColumnaMuestra", new { id = Model.Id})";
+    CfgMuestraJS.columna.edit.url = "@Url.Action("Edit", "CfgColumnaMuestra", new { id = Model.Id })";
+    CfgMuestraJS.rango.add.url = "@Url.Action("Add", "CfgRangoMuestra")";
+    CfgMuestraJS.rango.edit.url = "@Url.Action("Edit", "CfgRangoMuestra")";
+</script>

@@ -1,0 +1,72 @@
+﻿@model SNS.RVCC.BLL.DataContracts.UserVigiladoDC
+
+<div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Entidad Usuario</h4>
+    </div>
+    <div class="modal-body row">
+        <div class="col-md-12">
+            <div class="mvc-grid">
+                <table>
+                    <thead>
+                        <tr class="mvc-grid-headers">
+                            <th>Nit</th>
+                            <th>Razón Social</th>
+                            <th>Activo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            @if (!string.IsNullOrEmpty(Model.Nit))
+                            {
+
+                                <td>@Html.DisplayFor(model => model.Nit)</td>
+                                <td>@Html.DisplayFor(model => model.RazonSocial)</td>
+                                <td>
+                                    <div class="btn-group">
+                                        <input type="checkbox" onclick="AspNetUserJS.vigilados.submit('@Model.VigiladoId',this)" checked />
+                                    </div>
+                                </td>
+
+                            }
+                            else
+                            {
+
+                                <td colspan="3">
+                                    No se encontraton resultados
+                                </td>
+                            }
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <hr />
+            <form class="form-inline pull-right ">
+                <div class="form-group">
+                    <input type="text" class="form-control" id="nit" name="nit" placeholder="Nit" value="">
+                </div>
+                <div class="form-group">
+                    <input type="text" class="form-control" id="razonSocial" name="razonSocial" placeholder="Razón Social" value="">
+                </div>
+                <button type="button" onclick="AspNetUserJS.vigilados.load()" class="btn btn-primary"><span class="glyphicon glyphicon-search"></span></button>
+            </form>
+        </div>
+        <div class="col-md-12">
+            <hr />
+            @Html.AjaxGrid(Url.Action("VigiladosGrid", new { nit = "", razonSocial = "" }), new { id = "VigiladosGrid" })
+        </div>
+    </div>
+    <div class="modal-footer">
+    </div>
+</div>
+<script>
+    [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+        new MvcGrid(element);
+    });
+    AspNetUserJS.userId = '@Model.UserId'
+    AspNetUserJS.vigilados.apiUrl = '@((string)ViewBag.ApiUrl)';
+    AspNetUserJS.vigilados.apiToken = '@((string)ViewBag.ApiToken)';
+</script>

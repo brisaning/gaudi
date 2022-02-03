@@ -1,0 +1,30 @@
+﻿@using Microsoft.AspNet.Identity;
+
+@{
+    Layout = "~/Views/Shared/_UserLayout.cshtml";
+}
+
+<h1>GAUDI</h1>
+<p>
+    Sistema Guía del ejercicio auditor para el cumplimiento de las funciones de inspección y vigilancia por parte de las entidades territoriales con relación a las Empresas Promotras de Salud, de manera estandarizada y articulada con la Superintendencia Nacional de Salud.
+
+</p>
+<hr />
+<h2>Módulos</h2>
+@foreach (var m in SNS.AUD.BLL.Adapters.ModuloAd.Instance.GetByUserID(User.Identity.GetUserId()))
+{
+    <div class="col-md-3">
+        <button class="btn-block " data-toggle="tooltip" data-placement="bottom" title="@m.Nombre" onclick="jsUtils.loadMenu('@m.Id')">
+            <h1><span class="glyphicon @m.Icono green-baseSNS "></span></h1>
+            <h4>@m.Nombre</h4>
+        </button>
+        <br />
+    </div>
+
+}
+
+<style>
+    .green-baseSNS {
+        color: darkolivegreen;
+    }
+</style>

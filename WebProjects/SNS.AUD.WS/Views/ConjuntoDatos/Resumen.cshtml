@@ -1,0 +1,31 @@
+﻿@model SNS.AUD.BLL.DataContracts.ConjuntoDatosDC
+@using NonFactors.Mvc.Grid
+<div class="col-md-12">
+    <hr />
+    <h4>@Model.Nombre</h4>
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Ajustar" onclick="CriterioJS.conjuntoDatos.fix.open();">
+            <span class="glyphicon glyphicon-repeat"> </span> Ajustar
+        </button>
+    </div>
+</div>
+<div class="col-md-12">
+    <hr />
+    <p>@Model.Descripcion</p>
+</div>
+<div class="col-md-12">
+    <h5>Resumen</h5>
+    <hr />
+    @Html.AjaxGrid(Url.Action("ResumenGrid", new { id = Model.Id }), new { id = "RegistroGrid" })
+</div>
+<script>
+    [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+        new MvcGrid(element);
+    });
+</script>
+<script>
+    CriterioJS.conjuntoDatos.fix.url = "@Url.Action("Fix", new {id = Model.Id })";
+    [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+        new MvcGrid(element);
+    });
+</script>
