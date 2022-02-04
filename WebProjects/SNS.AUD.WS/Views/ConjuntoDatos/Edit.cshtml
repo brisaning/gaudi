@@ -1,7 +1,10 @@
 ﻿@model SNS.AUD.BLL.DataContracts.RegistroXML
 @{
     int index = 0;
+    string ffin = ViewBag.FechaFin.ToString("MM/dd/yyyy");
+    string finicio = ViewBag.FechaInicio.ToString("MM/dd/yyyy");
 }
+
 <div class="modal-content">
     <div class="modal-header">
         @* <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>*@
@@ -54,17 +57,20 @@
     CriterioJS.municipios.apiToken = '@((string)ViewBag.munApiToken)';
     $("._dateFormatField").datetimepicker(
         {
-            format: "DD/MM/YYYY",
-            minDate: moment("01/01/2021"),
-           // maxDate: moment("01/01/2022"),
-            maxDate: moment("12/31/2021"),
+           // maxDate: moment(),
           //  maxDate: moment().add(2, 'days'),
-            //maxDate: moment("31/12/2021"),
+            //minDate: moment("12/01/2015"),
+            //maxDate: moment("12/30/2015"),
+            minDate: moment('@finicio'),
+            maxDate: moment('@ffin'),
+            format: 'DD/MM/YYYY',           
             showTodayButton: true,
             showClose: true,
             useStrict: true,
             locale: 'es'
         }).on('dp.change', function (event) {
-            CriterioJS.validation.submit(this); 
+            CriterioJS.validation.submit(this);
         });
+
+
 </script>

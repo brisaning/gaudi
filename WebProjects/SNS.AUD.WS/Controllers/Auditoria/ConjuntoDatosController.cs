@@ -122,6 +122,10 @@ namespace SNS.AUD.WS.Controllers
             ViewBag.munApiToken = GetToken(ViewBag.ApiUrl);
 
             RegistroXML model = await ConjuntoDatosAd.Instance.GetRegistroXML(id);
+            AuditoriaDC aud = await AuditoriaAd.Instance.GetByConjuntoDatosId(model.IdConjuntoDatos);
+            ViewBag.FechaInicio = aud.FechaInicio;
+            ViewBag.FechaFin = aud.FechaFin;
+
             foreach (ColumnaXML col in model.Columnas.Where(p => p.Tipo == BLL.Enums.ETipoDato.Municipio))
             {
                 byte idDpto = 0;
