@@ -105,7 +105,7 @@
                     case SNS.AUD.BLL.Enums.ETipoDato.FechaHora:
                         <div class="input-group" readonly="@col.ReadOnly">
                             <input id="@col.Id" name="Columnas[@index][Valor]" readonly="@col.ReadOnly" value="@col.Valor"
-                                   tipo="Fecha" type="text" title="Fecha debe estar dentro del periodo auditado" class="form-control _dateFormatField" />
+                                   tipo="Fecha" type="text" title="@col.Ayuda" class="form-control _dateFormatField" />
                             <div class="input-group-addon" for="Columnas[@index][Valor]"><i class="glyphicon glyphicon-calendar"></i></div>
                         </div>
                         break;

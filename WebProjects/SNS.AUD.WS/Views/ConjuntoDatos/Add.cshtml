@@ -2,6 +2,8 @@
 
 @{
     int index = 0;
+    string ffin = ViewBag.FechaFin.ToString("MM/dd/yyyy");
+    string finicio = ViewBag.FechaInicio.ToString("MM/dd/yyyy");
 }
 <div class="modal-content">
     <div class="modal-header">
@@ -56,10 +58,13 @@
     $("._dateFormatField").datetimepicker(
         {
 
-            format: "DD/MM/YYYY",
-            minDate: moment("01/01/2021"),
+            //format: "DD/MM/YYYY",
+            //minDate: moment("01/01/2021"),
             //maxDate: moment(),
-            maxDate: moment("12/31/2021"),
+           // maxDate: moment("12/31/2022"),
+            minDate: moment('@finicio'),
+            //maxDate: moment('@ffin'),
+            format: 'DD/MM/YYYY',
             showTodayButton: true,
             showClose: true,
             useStrict: true,
