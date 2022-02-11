@@ -10,30 +10,38 @@
 </div>
 <div class="col-md-12">
     <form id="AddForm" class="form-horizontal">
-        @Html.HiddenFor(model => model.IdConjuntoDatos)
         <div class="form-group">
-            @Html.LabelFor(model => model.IdCfgMuestra, "Categoria", htmlAttributes: new { @class = "control-label col-md-1" })
+            <label id="lblEPSSuministra" class="control-label col-md-3">Eps no suministra plantilla</label>
             <div class="col-md-8">
-                @Html.DropDownListFor(model => model.IdCfgMuestra, new SelectList(ViewBag.Muestra, "Id", "Nombre"), new { @class = "form-control" })
+                <input type="checkbox" id="cbSinPlantilla" name="cbSinPlantilla" class="checkbox" onchange="desHabilitarCargue(this);" />
             </div>
         </div>
-        <div class="form-group">
-            @Html.LabelFor(model => model.Base64, "Archivo", htmlAttributes: new { @class = "control-label col-md-1" })
-            <div class=" col-md-4 ">
-                <div class="input-group">
-                    <input type="file" class="form-control" id="Base64" name="Archivo" aria-describedby="Archivo" placeholder="Cargar Plantilla">
-                    <div class="input-group-addon" for="Archivo"><i class="glyphicon glyphicon-paperclip"></i></div>
+        <div id="divCargue">
+            @Html.HiddenFor(model => model.IdConjuntoDatos)
+            <div class="form-group">
+                @Html.LabelFor(model => model.IdCfgMuestra, "Categoria", htmlAttributes: new { @class = "control-label col-md-3" })
+                <div class="col-md-8">
+                    @Html.DropDownListFor(model => model.IdCfgMuestra, new SelectList(ViewBag.Muestra, "Id", "Nombre"), new { @class = "form-control" })
                 </div>
             </div>
-        </div>
-        <div class="form-group">
-            <div class="col-md-offset-1 col-md-8 btn-group">
-                <button type="button" class="btn btn-primary" data-toggle="tooltip" data-placement="top" title="Cargar Plantilla" onclick="CriterioJS.muestra.add.submit();">
-                    <span class="glyphicon glyphicon-upload"> </span> Cargar
-                </button>
-                <a target="_blank" class="btn btn-primary" href="@Url.Action("Get", "Muestra", new { id=Model.IdConjuntoDatos })" data-toggle="tooltip" data-placement="top" title="Descargar Plantilla">
-                    <span class="glyphicon glyphicon-download"> </span> Plantilla
-                </a>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Base64, "Archivo", htmlAttributes: new { @class = "control-label col-md-3" })
+                <div class=" col-md-8">
+                    <div class="input-group">
+                        <input type="file" class="form-control" id="Base64" name="Archivo" aria-describedby="Archivo" placeholder="Cargar Plantilla">
+                        <div class="input-group-addon" for="Archivo"><i class="glyphicon glyphicon-paperclip"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-md-offset-1 col-md-8 btn-group">
+                    <button type="button" class="btn btn-primary" data-toggle="tooltip" data-placement="top" title="Cargar Plantilla" onclick="CriterioJS.muestra.add.submit();">
+                        <span class="glyphicon glyphicon-upload"> </span> Cargar
+                    </button>
+                    <a target="_blank" class="btn btn-primary" href="@Url.Action("Get", "Muestra", new { id=Model.IdConjuntoDatos })" data-toggle="tooltip" data-placement="top" title="Descargar Plantilla">
+                        <span class="glyphicon glyphicon-download"> </span> Plantilla
+                    </a>
+                </div>
             </div>
         </div>
     </form>
@@ -41,4 +49,15 @@
 <script>
     CriterioJS.muestra.add.apiUrl = '@((string)ViewBag.ApiUrl)';
     CriterioJS.muestra.add.apiToken = '@((string)ViewBag.ApiToken)';
+
+    function desHabilitarCargue(check) {
+        if (check.checked) {
+            $('#divCargue *').attr("disabled", true);
+            $('#divCargue').fadeTo('slow', .3);
+        }
+        else {
+            $('#divCargue *').attr("disabled", false);
+            $('#divCargue').fadeTo('slow', 1);
+        }
+    }
 </script>
