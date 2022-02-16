@@ -45,10 +45,10 @@ namespace SNS.AUD.BLL.Enums
 
     public enum EPeriodicidad
     {
-        [Description("Mensual")]
-        Mensual = 1,
-        [Description("Trimestral")]
-        Trimestral = 3,
+        //[Description("Mensual")]
+        //Mensual = 1,
+        //[Description("Trimestral")]
+        //Trimestral = 3,
         [Description("Semestral")]
         Semestral = 6,
         [Description("Anual")]
