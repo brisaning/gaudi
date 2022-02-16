@@ -115,12 +115,12 @@ namespace SNS.AUD.BLL.Adapters
 
                 switch (model.EPeriodo)
                 {
-                    case Enums.EPeriodicidad.Mensual:
-                        model.FechaFin = model.FechaInicio.Value.AddMonths(1).AddDays(-1);
-                        break;
-                    case Enums.EPeriodicidad.Trimestral:
-                        model.FechaFin = model.FechaInicio.Value.AddMonths(3).AddDays(-1);
-                        break;
+                    //case Enums.EPeriodicidad.Mensual:
+                    //    model.FechaFin = model.FechaInicio.Value.AddMonths(1).AddDays(-1);
+                    //    break;
+                    //case Enums.EPeriodicidad.Trimestral:
+                    //    model.FechaFin = model.FechaInicio.Value.AddMonths(3).AddDays(-1);
+                    //    break;
                     case Enums.EPeriodicidad.Semestral:
                         model.FechaFin = model.FechaInicio.Value.AddMonths(6).AddDays(-1);
                         break;
