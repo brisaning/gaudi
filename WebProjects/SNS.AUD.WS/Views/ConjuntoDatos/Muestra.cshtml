@@ -10,14 +10,19 @@
 </div>
 <div class="col-md-12">
     <form id="AddForm" class="form-horizontal">
+        @Html.HiddenFor(model => model.IdConjuntoDatos)
+        <div id="divGuardar" class="btn-group pull-right hide" role="group">
+            <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Guardar" onclick="CriterioJS.muestra.add.submit();">
+                <span class="glyphicon glyphicon-floppy-disk"> </span> Guardar
+            </button>
+        </div>
         <div class="form-group">
             <label id="lblEPSSuministra" class="control-label col-md-3">Eps no suministra plantilla</label>
             <div class="col-md-8">
-                <input type="checkbox" id="cbSinPlantilla" name="cbSinPlantilla" class="checkbox" onchange="desHabilitarCargue(this);" />
+                @Html.CheckBoxFor(m => m.SinPlantilla, htmlAttributes: new { @class = "checkbox", onchange = "desHabilitarCargue(this);" })
             </div>
         </div>
         <div id="divCargue">
-            @Html.HiddenFor(model => model.IdConjuntoDatos)
             <div class="form-group">
                 @Html.LabelFor(model => model.IdCfgMuestra, "Categoria", htmlAttributes: new { @class = "control-label col-md-3" })
                 <div class="col-md-8">
@@ -49,15 +54,20 @@
 <script>
     CriterioJS.muestra.add.apiUrl = '@((string)ViewBag.ApiUrl)';
     CriterioJS.muestra.add.apiToken = '@((string)ViewBag.ApiToken)';
+    CriterioJS.conjuntoDatos.save.url = "@Url.Action("Save", new {id = Model.IdConjuntoDatos })";
 
     function desHabilitarCargue(check) {
+        //Si no carga plantilla
+        console.log(check);
         if (check.checked) {
-            $('#divCargue *').attr("disabled", true);
             $('#divCargue').fadeTo('slow', .3);
+            $('#divCargue *').attr("disabled", true);
+            $('#divGuardar').toggleClass('hide');
         }
         else {
-            $('#divCargue *').attr("disabled", false);
             $('#divCargue').fadeTo('slow', 1);
+            $('#divCargue *').attr("disabled", false);
+            $('#divGuardar').toggleClass('hide');
         }
     }
 </script>
