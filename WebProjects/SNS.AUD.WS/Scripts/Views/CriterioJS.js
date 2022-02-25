@@ -144,24 +144,38 @@ var CriterioJS = {
             apiToken: '',
             submit: function () {
                 var file = document.querySelector('#Base64').files[0];
-                if (file == null) {
-                    jsUtils.showAlert("error", "Por favor seleccione el archivo");
-                    return null;
-                }
-                var obj = $("#AddForm").serializeObject();
-                jsUtils.showProgress();
+                var sinPlantilla = $('#SinPlantilla');
 
-                obj.NombreArchivo = file.name;
-                var reader = new FileReader();
-                reader.readAsDataURL(file);
-                reader.onload = function () {
-                    console.log(reader.result);
-                    obj.Base64 = reader.result.split(',')[1]
+                var obj = $("#AddForm").serializeObject();
+                console.log(obj);
+                console.log(this);
+
+
+                if (sinPlantilla.prop('checked')) {
+                    jsUtils.showProgress();
+                    obj.Base64 = "EPS no suministra plantilla";
+                    obj.SinPlantilla = true;
                     CriterioJS.muestra.add.load(obj);
-                };
-                reader.onerror = function (error) {
-                    console.log('Error: ', error);
-                };
+                }
+                else {
+                    if (file == null) {
+                        jsUtils.showAlert("error", "Por favor seleccione el archivo");
+                        return null;
+                    }
+
+                    jsUtils.showProgress();
+                    obj.NombreArchivo = file.name;
+                    var reader = new FileReader();
+                    reader.readAsDataURL(file);
+                    reader.onload = function () {
+                        console.log(reader.result);
+                        obj.Base64 = reader.result.split(',')[1]
+                        CriterioJS.muestra.add.load(obj);
+                    };
+                    reader.onerror = function (error) {
+                        console.log('Error: ', error);
+                    };
+                }
             },
             load: function (obj) {
                 ApiClient.AjaxPost(JSON.stringify(obj), this);
@@ -174,7 +188,7 @@ var CriterioJS = {
             onError: function (data) {
                 jsUtils.showAlert("error", data.responseText); return null;
             }
-        },
+        }
     },
     soporte: {
         url: '',
