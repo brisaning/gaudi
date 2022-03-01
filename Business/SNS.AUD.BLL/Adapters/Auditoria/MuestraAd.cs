@@ -60,186 +60,238 @@ namespace SNS.AUD.BLL.Adapters
             try
             {
                 List<string> Errors = new List<string>();
-                path = Path.Combine(path, "Temp", username);
-                if (!Directory.Exists(path))
-                    Directory.CreateDirectory(path);
-
-                path = Path.Combine(path, model.IdCfgMuestra + ".xlsx");
-
-                ByteArrayToFile(path, Convert.FromBase64String(model.Base64));
 
                 ConjuntoDatosDC cd = await ConjuntoDatosAd.Instance.GetById(model.IdConjuntoDatos);
-                List<CfgColumnaMuestraDC> muestra = await CfgColumnaMuestraAd.Instance.GetList(cd.IdCfgConjuntoDatos);
                 RegistroXML registroXML = await ConjuntoDatosAd.Instance.GetEmpyRegistroXML(cd.Id);
-                List<RegistroXML> regList = new List<RegistroXML>();
-                List<string> stringList = new List<string>();
+                List<ColumnaDC> Columnas = await ColumnaAd.Instance.GetList(model.IdConjuntoDatos);
 
-                int totalRegistros = 0;
-                byte[] bin = File.ReadAllBytes(path);
-                using (MemoryStream stream = new MemoryStream(bin))
-                using (ExcelPackage excelPackage = new ExcelPackage(stream))
+                //Si la eps no suministra plantilla 
+                if (model.SinPlantilla)
                 {
-                    ExcelWorksheet ws = excelPackage.Workbook.Worksheets["Información"];
-                    if (ws == null)
-                        throw new InvalidOperationException("Hoja Información no existe");
-
-                    totalRegistros = ws.Dimension.End.Row - 1;
-                    if (totalRegistros == 0)
-                        throw new InvalidOperationException("Información vacía");
-
-                    //loop all rows
-                    for (int i = ws.Dimension.Start.Row + 1; i <= ws.Dimension.End.Row; i++)
+                    using (AUDEntities db = new AUDEntities())
                     {
-                        RegistroXML reg = Generics.Clone<RegistroXML>(registroXML);
-                        string sReg = "";
-                        for (int j = ws.Dimension.Start.Column; j <= ws.Dimension.End.Column; j++)
+                        ConjuntoDatos conjuntoDatos = await db.ConjuntoDatos.FindAsync(model.IdConjuntoDatos);
+                        conjuntoDatos.Estado = (int)Enums.EEstadoConjuntoDatos.Verificacion;
+                        conjuntoDatos.UsuarioMod = username;
+                        conjuntoDatos.FechaMod = DateTime.Now;
+
+                        //Tipo de datos que se evaluan Cumple/No Cumple y Cumple/No Aplica
+                        List<Guid> TipoDato = new List<Guid>() { new Guid("0DB051F7-DB5D-4213-8F9D-41C79D2C36CC"),
+                        new Guid("02BE90CF-BF31-4826-ADA3-EB95072B7B4C"),
+                        new Guid("D77AD9A8-5635-4644-B762-D9C039D2304B") };
+
+                        foreach (ColumnaDC col in Columnas.Where(p => TipoDato.Contains(p.IdCfgTipoDato)))
                         {
-                            ColumnaXML col = reg.Columnas.FirstOrDefault(p => p.Orden == j);
-                            if (ws.Cells[i, j].Value != null)
+                            EvalConjunto Current = new EvalConjunto()
                             {
-                                if (col.Tipo == Enums.ETipoDato.Lista && !col.Valores.Contains(ws.Cells[i, j].Value))
-                                {
-                                    Errors.Add(string.Format("Valor inválido {0} registro {1}{2}", ws.Cells[i, j].Text, ColumnName(j), i));
-                                }
-                                else if (col.Tipo == Enums.ETipoDato.Fecha)
-                                {
-                                    DateTime dt = DateTime.MinValue;
+                                IdConjuntoDatos = model.IdConjuntoDatos,
+                                IdColumna = col.Id,
+                                Cumple = 0,
+                                NoCumple = 1,
+                                UsuarioReg = username,
+                                FechaReg = DateTime.Now,
+                                UsuarioMod = username,
+                                FechaMod = DateTime.Now
+                            };
 
-                                    if (ws.Cells[i, j].Value.GetType() == typeof(DateTime))
-                                    {
-                                        dt = (DateTime)ws.Cells[i, j].Value;
-                                    }
-                                    else if (ws.Cells[i, j].Value.GetType() == typeof(double))
-                                    {
-                                        dt = DateTime.FromOADate((double)ws.Cells[i, j].Value);
-                                    }
-                                    else
-                                    {
-                                        if (!DateTime.TryParseExact(ws.Cells[i, j].Text, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out dt))
-                                            DateTime.TryParseExact(ws.Cells[i, j].Text, ws.Cells[i, j].Style.Numberformat.Format, CultureInfo.InvariantCulture, DateTimeStyles.None, out dt);
+                            EvalConjunto e = await db.EvalConjunto.FindAsync(Current.IdConjuntoDatos, Current.IdColumna);
 
-                                    }
-
-                                    if (dt == DateTime.MinValue)
-                                        Errors.Add(string.Format("Formato inválido {0} registro {1}{2} {3}", ws.Cells[i, j].Text, ColumnName(j), i, "dd/mm/aaaa"));
-                                    else
-                                        col.Valor = dt.ToString("dd/MM/yyyy");
-                                }
-                                else if (col.Tipo == Enums.ETipoDato.FechaHora)
-                                {
-                                    DateTime dt = DateTime.MinValue;
-
-                                    if (ws.Cells[i, j].Value.GetType() == typeof(DateTime))
-                                    {
-                                        dt = (DateTime)ws.Cells[i, j].Value;
-                                    }
-                                    else if (ws.Cells[i, j].Value.GetType() == typeof(double))
-                                    {
-                                        dt = DateTime.FromOADate((double)ws.Cells[i, j].Value);
-                                    }
-                                    else
-                                    {
-                                        if (!DateTime.TryParseExact(ws.Cells[i, j].Text, "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out dt))
-                                            DateTime.TryParseExact(ws.Cells[i, j].Text, ws.Cells[i, j].Style.Numberformat.Format, CultureInfo.InvariantCulture, DateTimeStyles.None, out dt);
-
-                                    }
-
-                                    if (dt == DateTime.MinValue)
-                                        Errors.Add(string.Format("Formato inválido {0} registro {1}{2} {3}", ws.Cells[i, j].Text, ColumnName(j), i, "dd/mm/aaaa HH:mm"));
-                                    else
-                                        col.Valor = dt.ToString("dd/MM/yyyy HH:mm");
-                                }
-                                else
-                                {
-                                    col.Valor = ws.Cells[i, j].Text;
-                                }
-
-                                sReg += "[" + ws.Cells[i, j].Text + "]";
+                            if (e == null)
+                            {
+                                db.EvalConjunto.Add(Current);
                             }
                             else
-                                Errors.Add(string.Format("Valor requerido registro {0}{1}", ColumnName(j), i));
+                            {
+                                e.Cumple = Current.Cumple;
+                                e.NoCumple = Current.NoCumple;
+                                e.UsuarioMod = username;
+                                e.FechaMod = DateTime.Now;
+                            }
                         }
-                        regList.Add(reg);
-                        stringList.Add(sReg);
+
+                        await db.SaveChangesAsync(username);
                     }
                 }
+                else
+                {
+                    List<CfgColumnaMuestraDC> muestra = await CfgColumnaMuestraAd.Instance.GetList(cd.IdCfgConjuntoDatos);
 
-                var duplicateKeys = stringList.GroupBy(x => x)
+                    path = Path.Combine(path, "Temp", username);
+                    if (!Directory.Exists(path))
+                        Directory.CreateDirectory(path);
+
+                    path = Path.Combine(path, model.IdCfgMuestra + ".xlsx");
+                    ByteArrayToFile(path, Convert.FromBase64String(model.Base64));
+
+                    List<RegistroXML> regList = new List<RegistroXML>();
+                    List<string> stringList = new List<string>();
+
+                    int totalRegistros = 0;
+                    byte[] bin = File.ReadAllBytes(path);
+                    using (MemoryStream stream = new MemoryStream(bin))
+                    using (ExcelPackage excelPackage = new ExcelPackage(stream))
+                    {
+                        ExcelWorksheet ws = excelPackage.Workbook.Worksheets["Información"];
+                        if (ws == null)
+                            throw new InvalidOperationException("Hoja Información no existe");
+
+                        totalRegistros = ws.Dimension.End.Row - 1;
+                        if (totalRegistros == 0)
+                            throw new InvalidOperationException("Información vacía");
+
+                        //loop all rows
+                        for (int i = ws.Dimension.Start.Row + 1; i <= ws.Dimension.End.Row; i++)
+                        {
+                            RegistroXML reg = Generics.Clone<RegistroXML>(registroXML);
+                            string sReg = "";
+                            for (int j = ws.Dimension.Start.Column; j <= ws.Dimension.End.Column; j++)
+                            {
+                                ColumnaXML col = reg.Columnas.FirstOrDefault(p => p.Orden == j);
+                                if (ws.Cells[i, j].Value != null)
+                                {
+                                    if (col.Tipo == Enums.ETipoDato.Lista && !col.Valores.Contains(ws.Cells[i, j].Value))
+                                    {
+                                        Errors.Add(string.Format("Valor inválido {0} registro {1}{2}", ws.Cells[i, j].Text, ColumnName(j), i));
+                                    }
+                                    else if (col.Tipo == Enums.ETipoDato.Fecha)
+                                    {
+                                        DateTime dt = DateTime.MinValue;
+
+                                        if (ws.Cells[i, j].Value.GetType() == typeof(DateTime))
+                                        {
+                                            dt = (DateTime)ws.Cells[i, j].Value;
+                                        }
+                                        else if (ws.Cells[i, j].Value.GetType() == typeof(double))
+                                        {
+                                            dt = DateTime.FromOADate((double)ws.Cells[i, j].Value);
+                                        }
+                                        else
+                                        {
+                                            if (!DateTime.TryParseExact(ws.Cells[i, j].Text, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out dt))
+                                                DateTime.TryParseExact(ws.Cells[i, j].Text, ws.Cells[i, j].Style.Numberformat.Format, CultureInfo.InvariantCulture, DateTimeStyles.None, out dt);
+                                        }
+
+                                        if (dt == DateTime.MinValue)
+                                            Errors.Add(string.Format("Formato inválido {0} registro {1}{2} {3}", ws.Cells[i, j].Text, ColumnName(j), i, "dd/mm/aaaa"));
+                                        else
+                                            col.Valor = dt.ToString("dd/MM/yyyy");
+                                    }
+                                    else if (col.Tipo == Enums.ETipoDato.FechaHora)
+                                    {
+                                        DateTime dt = DateTime.MinValue;
+
+                                        if (ws.Cells[i, j].Value.GetType() == typeof(DateTime))
+                                        {
+                                            dt = (DateTime)ws.Cells[i, j].Value;
+                                        }
+                                        else if (ws.Cells[i, j].Value.GetType() == typeof(double))
+                                        {
+                                            dt = DateTime.FromOADate((double)ws.Cells[i, j].Value);
+                                        }
+                                        else
+                                        {
+                                            if (!DateTime.TryParseExact(ws.Cells[i, j].Text, "dd/MM/yyyy HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out dt))
+                                                DateTime.TryParseExact(ws.Cells[i, j].Text, ws.Cells[i, j].Style.Numberformat.Format, CultureInfo.InvariantCulture, DateTimeStyles.None, out dt);
+
+                                        }
+
+                                        if (dt == DateTime.MinValue)
+                                            Errors.Add(string.Format("Formato inválido {0} registro {1}{2} {3}", ws.Cells[i, j].Text, ColumnName(j), i, "dd/mm/aaaa HH:mm"));
+                                        else
+                                            col.Valor = dt.ToString("dd/MM/yyyy HH:mm");
+                                    }
+                                    else
+                                    {
+                                        col.Valor = ws.Cells[i, j].Text;
+                                    }
+
+                                    sReg += "[" + ws.Cells[i, j].Text + "]";
+                                }
+                                else
+                                    Errors.Add(string.Format("Valor requerido registro {0}{1}", ColumnName(j), i));
+                            }
+                            regList.Add(reg);
+                            stringList.Add(sReg);
+                        }
+                    }
+
+                    var duplicateKeys = stringList.GroupBy(x => x)
                         .Where(group => group.Count() > 1)
                         .Select(group => group.Key);
 
-                foreach (string d in duplicateKeys.ToList())
-                    Errors.Add(string.Format("Registro duplicado {0}", d));
+                    foreach (string d in duplicateKeys.ToList())
+                        Errors.Add(string.Format("Registro duplicado {0}", d));
 
-                if (0 < Errors.Count)
-                    throw new InvalidOperationException(string.Join("<br/>", Errors.ToArray()));
+                    if (0 < Errors.Count)
+                        throw new InvalidOperationException(string.Join("<br/>", Errors.ToArray()));
 
-                CfgRangoMuestraDC rango = await CfgRangoMuestraAd.Instance.GetById(model.IdCfgMuestra, totalRegistros);
-                if (rango == null)
-                    throw new InvalidOperationException(string.Format("No se encontro rango para el total de registros {0}", totalRegistros));
+                    CfgRangoMuestraDC rango = await CfgRangoMuestraAd.Instance.GetById(model.IdCfgMuestra, totalRegistros);
+                    if (rango == null)
+                        throw new InvalidOperationException(string.Format("No se encontro rango para el total de registros {0}", totalRegistros));
 
-                Generics.Shuffle<RegistroXML>(regList);
+                    Generics.Shuffle<RegistroXML>(regList);
 
-                int TotalAuditar = (int)Math.Sqrt(Convert.ToDouble(totalRegistros)) + 1;
-                TotalAuditar = (int)(TotalAuditar * (rango.Porcentaje / 100D));
-                regList = regList.Skip(0).Take(TotalAuditar).ToList();
-                regList = await ConjuntoDatosAd.Instance.ValidatePlantilla(model.IdConjuntoDatos, regList, username);
+                    int TotalAuditar = (int)Math.Sqrt(Convert.ToDouble(totalRegistros)) + 1;
+                    TotalAuditar = (int)(TotalAuditar * (rango.Porcentaje / 100D));
+                    regList = regList.Skip(0).Take(TotalAuditar).ToList();
+                    regList = await ConjuntoDatosAd.Instance.ValidatePlantilla(model.IdConjuntoDatos, regList, username);
 
-                List<Registro> ToAdd = new List<Registro>();
-                int orden = 0;
-                regList.ForEach(p =>
-                {
-                    p.Id = Guid.NewGuid();
-                    p.IdConjuntoDatos = model.IdConjuntoDatos;
-                    p.Orden = orden++;
-                    Registro r = new Registro()
+                    List<Registro> ToAdd = new List<Registro>();
+                    int orden = 0;
+                    regList.ForEach(p =>
                     {
-                        Id = p.Id,
-                        IdConjuntoDatos = p.IdConjuntoDatos,
-                        Orden = p.Orden,
-                        RegistroXML = Serializer.SerializeToXml(p),
-                        Activo = true,
-                        UsuarioReg = username,
-                        FechaReg = DateTime.Now,
-                        UsuarioMod = username,
-                        FechaMod = DateTime.Now
-                    };
-                    ToAdd.Add(r);
-                });
-
-
-                using (AUDEntities db = new AUDEntities())
-                {
-                    ConjuntoDatos conjuntoDatos = await db.ConjuntoDatos.FindAsync(model.IdConjuntoDatos);
-                    conjuntoDatos.Estado = (int)Enums.EEstadoConjuntoDatos.Muestreo;
-                    conjuntoDatos.UsuarioMod = username;
-                    conjuntoDatos.FechaMod = DateTime.Now;
-
-
-                    Muestra m = await db.Muestra.FindAsync(model.IdConjuntoDatos, model.IdCfgMuestra);
-
-                    if (m == null)
-                    {
-                        m = new Muestra()
+                        p.Id = Guid.NewGuid();
+                        p.IdConjuntoDatos = model.IdConjuntoDatos;
+                        p.Orden = orden++;
+                        Registro r = new Registro()
                         {
-                            IdConjuntoDatos = model.IdConjuntoDatos,
-                            IdCfgMuestra = model.IdCfgMuestra,
-                            TotalRegistros = totalRegistros,
+                            Id = p.Id,
+                            IdConjuntoDatos = p.IdConjuntoDatos,
+                            Orden = p.Orden,
+                            RegistroXML = Serializer.SerializeToXml(p),
+                            Activo = true,
                             UsuarioReg = username,
                             FechaReg = DateTime.Now,
                             UsuarioMod = username,
                             FechaMod = DateTime.Now
                         };
-                        db.Muestra.Add(m);
-                    }
-                    else
-                    {
-                        throw new InvalidOperationException("Ya se encuentra cargada la informción solicitada");
-                    }
+                        ToAdd.Add(r);
+                    });
 
-                    db.Registro.AddRange(ToAdd);
-                    await db.SaveChangesAsync(username);
+                    using (AUDEntities db = new AUDEntities())
+                    {
+                        ConjuntoDatos conjuntoDatos = await db.ConjuntoDatos.FindAsync(model.IdConjuntoDatos);
+                        conjuntoDatos.Estado = (int)Enums.EEstadoConjuntoDatos.Muestreo;
+                        conjuntoDatos.UsuarioMod = username;
+                        conjuntoDatos.FechaMod = DateTime.Now;
+
+
+                        Muestra m = await db.Muestra.FindAsync(model.IdConjuntoDatos, model.IdCfgMuestra);
+
+                        if (m == null)
+                        {
+                            m = new Muestra()
+                            {
+                                IdConjuntoDatos = model.IdConjuntoDatos,
+                                IdCfgMuestra = model.IdCfgMuestra,
+                                TotalRegistros = totalRegistros,
+                                UsuarioReg = username,
+                                FechaReg = DateTime.Now,
+                                UsuarioMod = username,
+                                FechaMod = DateTime.Now
+                            };
+                            db.Muestra.Add(m);
+                        }
+                        else
+                        {
+                            throw new InvalidOperationException("Ya se encuentra cargada la informción solicitada");
+                        }
+
+                        db.Registro.AddRange(ToAdd);
+                        await db.SaveChangesAsync(username);
+                    }
                 }
+
                 return model;
             }
             catch (Exception ex)
