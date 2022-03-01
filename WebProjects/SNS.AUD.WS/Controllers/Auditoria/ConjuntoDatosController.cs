@@ -23,6 +23,16 @@ namespace SNS.AUD.WS.Controllers
             if (model.EEstado == BLL.Enums.EEstadoConjuntoDatos.Desarrollo && model.Muestra)
                 return await _Muestra(model);
 
+            //Cuando se va a corregir una muestra que no fué suministrada por la EPS
+            if (model.EEstado == BLL.Enums.EEstadoConjuntoDatos.Correccion && model.Muestra)
+            {
+                var Muestra = await MuestraAd.Instance.GetById(model.Id);
+                var Registros = await RegistroAd.Instance.GetList(model.Id);
+
+                if (Muestra == null && (Registros == null || Registros.Count == 0))
+                    return await _Muestra(model);
+            }
+
             if ((model.EEstado == BLL.Enums.EEstadoConjuntoDatos.Muestreo || model.EEstado == BLL.Enums.EEstadoConjuntoDatos.Correccion) && model.Muestra)
                 return PartialView(model);
 
@@ -38,10 +48,10 @@ namespace SNS.AUD.WS.Controllers
         public async Task<ActionResult> _Muestra(ConjuntoDatosDC model)
         {
             ViewBag.ApiUrl = GetApiUrl("/Api/Muestra/Add/");
-            ViewBag.ApiToken = GetToken(ViewBag.ApiUrl); 
+            ViewBag.ApiToken = GetToken(ViewBag.ApiUrl);
             ViewBag.ConjuntoDatos = model;
             ViewBag.Muestra = await CfgMuestraAd.Instance.GetList(model.IdCfgConjuntoDatos);
-            return PartialView("Muestra", new MuestraDC() { IdConjuntoDatos = model.Id });
+            return PartialView("Muestra", new MuestraDC() { IdConjuntoDatos = model.Id, SinPlantilla = false });
         }
         public async Task<ActionResult> RegistroGrid(Guid id)
         {
@@ -51,7 +61,7 @@ namespace SNS.AUD.WS.Controllers
             ViewBag.FechaInicial = aud.FechaInicio.Value.ToString("dd/MM/yyyy");
             ViewBag.Columns = await ColumnaAd.Instance.GetList(id);
             return PartialView("_RegistroGrid", await ConjuntoDatosAd.Instance.GetGrid(id));
-                 
+
         }
         public async Task<ActionResult> ResumenGrid(Guid id)
         {
