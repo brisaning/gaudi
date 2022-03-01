@@ -482,6 +482,8 @@ namespace SNS.AUD.BLL.DataContracts
         [DataMember]
         [Required(AllowEmptyStrings = false, ErrorMessage = "El archivo no puede ser vacio")]
         public string Base64 { get; set; }
+        [DataMember]
+        public bool SinPlantilla { get; set; }
     }
     [DataContract]
     public partial class HallazgoDC
