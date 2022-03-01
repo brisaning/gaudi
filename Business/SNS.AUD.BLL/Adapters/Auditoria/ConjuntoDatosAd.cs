@@ -118,9 +118,6 @@ namespace SNS.AUD.BLL.Adapters
                 {
                     if ((cd.EEstado == EEstadoConjuntoDatos.Muestreo || cd.EEstado == EEstadoConjuntoDatos.Correccion) && model.EEstado != EEstadoConjuntoDatos.Verificacion)
                         throw new InvalidOperationException("Actualización no permitida");
-
-                    if (cd.Muestra && 0 == await RegistroAd.Instance.Count(cd.Id))
-                        throw new InvalidOperationException("Debe cargar la información solicitada");
                 }
 
                 if ((cd.EEstado == EEstadoConjuntoDatos.Desarrollo || cd.EEstado == EEstadoConjuntoDatos.Correccion) && !cd.Muestra)
@@ -558,7 +555,7 @@ namespace SNS.AUD.BLL.Adapters
         {
             switch (type)
             {
-             
+
                 case ETipoDato.Fecha:
                     DateTime? dt = null;
                     if (string.IsNullOrEmpty(value))
@@ -615,7 +612,7 @@ namespace SNS.AUD.BLL.Adapters
                     //if (!colXML.ReadOnly && string.IsNullOrEmpty(colXML.Valor) && col.ETipoDato != ETipoDato.Formula
                     //    && col.ETipoDato != ETipoDato.Fecha && col.ETipoDato != ETipoDato.FechaHora && valEmpty)
 
-                        if (!colXML.ReadOnly && string.IsNullOrEmpty(colXML.Valor) && valEmpty)
+                    if (!colXML.ReadOnly && string.IsNullOrEmpty(colXML.Valor) && valEmpty)
                     {
                         Errors.Add("Valor Requerido: " + col.Nombre);
                         continue;
