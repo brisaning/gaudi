@@ -166,7 +166,7 @@ namespace SNS.SSO.BLL.Adapters
             try
             {
                 AspNetUsersDC retValue = new AspNetUsersDC();
-                using (ApplicationUserManager UserManager = new ApplicationUserManager(new UserStore<ApplicationUser>(new ApplicationDbContext())))
+                using (ApplicationUserManager UserManager = ApplicationUserManager.GetDefault(path))
                 {
                     ADMethods ActiveDirectory = new ADMethods();
                     UserPrincipal User = ActiveDirectory.GetUser(model.UserName);
@@ -182,11 +182,9 @@ namespace SNS.SSO.BLL.Adapters
 
                         if (result.Succeeded)
                         {
-                            //Se genera correo de validación de usuario para completar el registro
-                            string code = await UserManager.GenerateEmailConfirmationTokenAsync(appUser.Id);
-                            var callbackUrl = "";
-                            await UserManager.SendEmailAsync(appUser.Id, "Confirmar registro", "Por favor confirmar su registro en el siguiente Link: <a href=\"" + callbackUrl + "\">Confirmar Email</a>");
-                            var CreatedUser = await UserManager.FindByEmailAsync(model.Email);
+                            var CreatedUser = await UserManager.FindByEmailAsync(appUser.Email);
+                            await VerifyEmail(new VerifyEmailDC() { Id = CreatedUser.Id, CallBackUrl = model.CallBackUrl }, path, username);
+
                             return Map.Map(CreatedUser, retValue);
                         }
 
