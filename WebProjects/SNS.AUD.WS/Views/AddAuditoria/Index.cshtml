@@ -1,6 +1,11 @@
 ﻿@model SNS.AUD.BLL.DataContracts.AuditoriaDC
 <h3>Nueva Auditoría</h3>
 
+@{
+    string rInicio = ViewBag.RangoInicio.ToString("MM/dd/yyyy");
+    string rFin = ViewBag.RangoFin.ToString("MM/dd/yyyy");
+}
+
 <div class="col-md-12">
     <h3>Auditor</h3>
     <hr />
@@ -69,10 +74,10 @@
 
                     else
                     {
-                        @Html.DropDownListFor(model => model.IdMunicipio, new SelectList( ViewBag.Municipios, "Id", "Nombre"), new { @class = "form-control",  @readonly = "readonly" })
+                        @Html.DropDownListFor(model => model.IdMunicipio, new SelectList(ViewBag.Municipios, "Id", "Nombre"), new { @class = "form-control", @readonly = "readonly" })
                         //    @Html.TextBox("txtTitle", (string)ViewBag.Municipios)
                     }
-                    
+
                 }
 
             </div>
@@ -108,12 +113,28 @@
             // document.getElementById('IdMunicipio').setAttribute('readonly', true);
             $('#IdMunicipio').attr('readonly', true);
            // $('#IdMunicipio').prop('disabled', true);
-                
 
-         
+
+
         }
 
     });
+
+    $("._dateFormatField").datetimepicker(
+        {
+
+            //format: "DD/MM/YYYY",
+            //minDate: moment("01/01/2021"),
+            //maxDate: moment(),
+            // maxDate: moment("12/31/2022"),
+            minDate: moment('@rInicio'),
+            maxDate: moment('@rFin'),
+            format: 'DD/MM/YYYY',
+            showTodayButton: true,
+            showClose: true,
+            useStrict: true,
+            locale: 'es'
+        });
 
 
     AddAuditoriaJS.auditorias.url = "@Url.Action("Index","Auditoria")";
@@ -125,8 +146,8 @@
 </script>
 <style>
 
-      select[readonly] {
-      pointer-events: none;
-      touch-action: none;
-        }
+    select[readonly] {
+        pointer-events: none;
+        touch-action: none;
+    }
 </style>
