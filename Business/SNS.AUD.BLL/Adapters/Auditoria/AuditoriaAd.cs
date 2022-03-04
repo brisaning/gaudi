@@ -89,7 +89,7 @@ namespace SNS.AUD.BLL.Adapters
                     result = await db.Auditoria.FindAsync(e.IdAuditoria);
                 }
 
-                return  Map.Map<Auditoria, AuditoriaDC>(result);
+                return Map.Map<Auditoria, AuditoriaDC>(result);
             }
             catch (Exception ex)
             {
@@ -106,10 +106,12 @@ namespace SNS.AUD.BLL.Adapters
 
                 DateTime Fechahoy = DateTime.Now;
 
-                if(model.FechaInicio>Fechahoy)
-                {
+                if (model.FechaInicio > Fechahoy)
                     throw new InvalidOperationException("La fecha inicio de la auditoría no puede ser mayor a la fecha actual.");
-                }
+
+                var RangoInicio = new DateTime(DateTime.Now.Year - 1, 1, 1).ToString("dd/MM/yyyy");
+                if (model.FechaInicio < new DateTime(DateTime.Now.Year - 1, 1, 1))
+                    throw new InvalidOperationException($"La fecha inicio de la auditoría no puede ser menor a {RangoInicio}.");
 
                 model.FechaInicio = new DateTime(model.FechaInicio.Value.Year, model.FechaInicio.Value.Month, 1);
 
