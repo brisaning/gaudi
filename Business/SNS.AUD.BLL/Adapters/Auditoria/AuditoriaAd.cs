@@ -223,12 +223,14 @@ namespace SNS.AUD.BLL.Adapters
                     throw new InvalidOperationException("Actualización no permitida");
 
                 List<CriterioDC> criterios = await CriterioAd.Instance.GetList(model.Id);
-                if (model.EEstado == Enums.EEstadoAuditoria.Verificacion && 0 < criterios.Count(p => p.EEstado != Enums.EEstadoCriterio.Verificacion))
+                if (model.EEstado == Enums.EEstadoAuditoria.Verificacion && 0 < criterios.Count(p => p.EEstado != Enums.EEstadoCriterio.Verificacion && p.EEstado != Enums.EEstadoCriterio.Finalizado))
                     throw new InvalidOperationException("Por favor guarde todos los criterios de la auditoria");
+
+                if (0 < criterios.Count(p => p.EEstado == Enums.EEstadoCriterio.Correccion))
+                    model.EEstado = Enums.EEstadoAuditoria.Correccion;
 
                 if (model.EEstado == Enums.EEstadoAuditoria.Finalizada && 0 < criterios.Count(p => p.EEstado != Enums.EEstadoCriterio.Finalizado))
                     throw new InvalidOperationException("Por favor verifique todos los criterios de la auditoria");
-
 
                 Auditoria toUpdate = null;
                 using (AUDEntities db = new AUDEntities())
