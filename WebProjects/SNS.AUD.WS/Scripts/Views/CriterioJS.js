@@ -43,7 +43,7 @@ var CriterioJS = {
             this.id = id;
         },
         reload: function () {
-            //debugger;
+            debugger;
             this.load(this.id);
         },
         save: {
@@ -54,7 +54,7 @@ var CriterioJS = {
                 jsUtils.openModal('', this.url);
             },
             submit: function () {
-                //debugger;
+                debugger;
                 var obj = $("#SaveForm").serializeObject();
                 ApiClient.AjaxPost(JSON.stringify(obj), this);
             },
@@ -99,7 +99,7 @@ var CriterioJS = {
                 jsUtils.openModal('', this.url + '/' + id);
             },
             submit: function () {
-                //debugger
+                debugger
                 var obj = $("#RegistroForm").serializeObject();
                 ApiClient.AjaxPost(JSON.stringify(obj), this);
             },
@@ -120,8 +120,7 @@ var CriterioJS = {
                 jsUtils.openModal('', this.url + '/' + id);
             },
             submit: function () {
-                //debugger
-                alert(this.apiUrl);
+                debugger
                 var obj = $("#RegistroForm").serializeObject();
                 ApiClient.AjaxPost(JSON.stringify(obj), this);
             },
@@ -260,7 +259,7 @@ var CriterioJS = {
         apiUrl: '',
         apiToken: '',
         submit: function (inp) {
-            //debugger
+            debugger
             var tipo = $(inp).attr("tipo");
             if (tipo == "Lista") {
                 $("#" + $(inp).attr("target")).val($(inp).children("option:selected").val());
@@ -305,7 +304,7 @@ var CriterioJS = {
         $("#" + id + "-readonly").val("True");
     },
     enable: function (id, val) {
-        //debugger;
+        debugger;
         obj = $("#" + id);
         if ($(obj).attr("tipo") == "Lista") {
             $("select[index='" + obj.attr("target") + "']").prop('disabled', false);
