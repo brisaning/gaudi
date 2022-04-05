@@ -30,5 +30,11 @@ namespace SNS.AUD.WS.Controllers
             ViewBag.ApiToken = GetToken(ViewBag.ApiUrl);
             return PartialView(await AuditoriaAd.Instance.GetById(id));
         }
+
+        public async Task<ActionResult> RptAuditoria(Guid id)
+        {
+            ViewBag.IdAuditoria = id.ToString();
+            return PartialView();
+        }
     }
 }

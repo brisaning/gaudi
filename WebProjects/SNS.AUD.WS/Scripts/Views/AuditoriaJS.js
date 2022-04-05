@@ -41,5 +41,11 @@ var AuditoriaJS = {
         load: function (id) {
             jsUtils.loadContent(this.url + '/' + id);
         }
+    },
+    rptAuditoria: {
+        url: '',
+        load: function (id) {
+            jsUtils.loadContent(this.url + '/' + id);
+        }
     }
 }

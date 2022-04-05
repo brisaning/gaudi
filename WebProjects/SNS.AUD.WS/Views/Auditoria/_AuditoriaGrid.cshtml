@@ -36,6 +36,10 @@
         "<div class=\"btn-group optionsCol\" >"
         + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Detalle\" onclick=\"AuditoriaJS.details.load('" + model.Id + "')\"><span class='glyphicon glyphicon-pencil'></span></button>"
         + "</div>").Encoded(false).Css("text-center");
+        columns.Add(model =>
+        "<div class=\"btn-group optionsCol\" >"
+        + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Informe Auditoria\" onclick=\"AuditoriaJS.rptAuditoria.load('" + model.Id + "')\"><span class='glyphicon glyphicon-book'></span></button>"
+        + "</div>").Encoded(false).Css("text-center");
     })
     .Id("AuditoriaGrid")
     .Empty("No se encontraton resultados")
@@ -85,3 +89,25 @@
         border-left-style: none !important;
     }
 </style>
+
+<script>
+    $(function () {
+        $('#btnSearch').click(function () {
+
+            var searchText = $("#searchText").val();
+
+            //ASPX page URL to load report
+            var src = '../Reports/RptBase.aspx?';
+            //We can add parameters here
+            srcsrc = src + "searchText=" + searchText
+
+            //We can append more than one parameter like below
+            //var companyId = 1
+            //srcsrc = src + "compnayID=" + companyId
+
+            //Create a dynamic iframe here and append this to div tag
+            var iframe = '<iframe id="reportFrame" width="100%" height="800px" scrolling="no" frameborder="0" src="' + src + '" allowfullscreen></iframe>';
+            $("#divReport").html(iframe);
+        });
+    });
+</script>
