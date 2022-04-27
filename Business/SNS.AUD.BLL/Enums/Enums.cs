@@ -97,4 +97,8 @@ namespace SNS.AUD.BLL.Enums
         Mes12 = 12,
     }
 
+    public enum ETipoArchivo
+    {
+        RptAuditoria = 1
+    }
 }

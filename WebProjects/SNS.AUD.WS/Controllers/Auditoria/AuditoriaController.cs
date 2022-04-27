@@ -1,5 +1,8 @@
-﻿using SNS.AUD.BLL.Adapters;
+﻿using Newtonsoft.Json;
+using SNS.AUD.BLL.Adapters;
+using SNS.AUD.BLL.DataContracts;
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Web.Mvc;
 
@@ -31,10 +34,42 @@ namespace SNS.AUD.WS.Controllers
             return PartialView(await AuditoriaAd.Instance.GetById(id));
         }
 
-        public async Task<ActionResult> RptAuditoria(Guid id)
+        public async Task<ActionResult> RptAuditoria(string id)
         {
-            ViewBag.IdAuditoria = id.ToString();
-            return PartialView();
+            RptDC rpt = new RptDC();
+
+            rpt.Rdlc = "RptAuditoria";
+            rpt.TituloReporte = "Reporte de Auditoría";
+            rpt.Param.Add("Id", id);
+            var srpt = JsonConvert.SerializeObject(rpt);
+
+            return RedirectToAction("RptBase", "Reports", new { srpt = srpt });
+        }
+
+        public async Task<ActionResult> AuditoriaFirmado(Guid id)
+        {
+            ViewBag.ApiUrl = GetApiUrl("/Api/Auditoria/AuditoriaFirmadoAdd/");
+            ViewBag.ApiToken = GetToken(ViewBag.ApiUrl);
+
+            AuditoriaArchivosDC model = new AuditoriaArchivosDC()
+            {
+                IdAuditoria = id
+            };
+            return PartialView(model);
+        }
+
+        public async Task<ActionResult> AuditoriaFirmadoGrid(Guid id)
+        {
+            List<AuditoriaArchivosDC> model = await AuditoriaAd.Instance.AuditoriaArchivosGetById(id);
+            return PartialView("_AuditoriaFirmadoGrid", model);
+        }
+
+        public async Task<FileResult> AuditoriaDownload(Guid id)
+        {
+            var model = await AuditoriaAd.Instance.AuditoriaDownload(id);
+            var Contenido = Convert.FromBase64String(model.ContenidoArchivo);
+
+            return File(Contenido, System.Net.Mime.MediaTypeNames.Application.Octet, model.Nombre);
         }
     }
 }

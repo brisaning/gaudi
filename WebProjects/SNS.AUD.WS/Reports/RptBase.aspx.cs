@@ -5,6 +5,10 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using SNS.AUD.BLL.Adapters;
+using SNS.AUD.WS.Controllers;
+using SNS.AUD.BLL.DataContracts;
+using Newtonsoft.Json;
 
 namespace SNS.AUD.WS.Reports
 {
@@ -16,32 +20,58 @@ namespace SNS.AUD.WS.Reports
             {
                 try
                 {
-                    var par = Request.QueryString;
+                    CustomReport.ShowToolBar = false;
 
-                    CustomReport.LocalReport.ReportPath = Server.MapPath("~/Reports/RDLC/RptAuditoria.rdlc");
-                    CustomReport.LocalReport.SetParameters(new ReportParameter("IdAuditoria", "C18C34EF-A17E-4F9D-9FB7-5A8E61398A86"));
-                    CustomReport.LocalReport.Refresh();
-                    CustomReport.DataBind();
+                    var par = Request.QueryString;
+                    var srpt = par["srpt"];
+
+                    RptDC rpt = new RptDC();
+                    rpt = JsonConvert.DeserializeObject<RptDC>(srpt);
+
+                    rpt = ReportsAdd.Instance.GetRpt(rpt);
+
+                    hfTitle.Value = rpt.TituloReporte;
+
+                    GetRpt(rpt);
                 }
                 catch (Exception ex)
                 {
                     var eq = ex;
                 }
-
             }
+        }
+
+        protected void btnExportar_ServerClick(object sender, EventArgs e)
+        {
+            ExportRptToPDF();
+        }
+
+        public void GetRpt(RptDC rpt)
+        {
+            CustomReport.LocalReport.ReportPath = Server.MapPath($"~/Reports/RDLC/{rpt.Rdlc}.rdlc");
+            CustomReport.LocalReport.DataSources.Clear();
+
+            foreach (var dataset in rpt.Data)
+            {
+                ReportDataSource rdc = new ReportDataSource(dataset.Key, dataset.Value);
+                CustomReport.LocalReport.DataSources.Add(rdc);
+            }
+
+            CustomReport.LocalReport.Refresh();
+            CustomReport.DataBind();
+        }
+
+        public void ExportRptToPDF()
+        {
+            byte[] bytes = CustomReport.LocalReport.Render("PDF");
+
+            Response.Buffer = true;
+            Response.Clear();
+            Response.ContentType = "application/pdf";
+            Response.AddHeader("content-disposition", $"attachment; filename=ReporteAuditoria_{DateTime.Today.ToString("yyyy_MM_dd")}.pdf");
+            Response.BinaryWrite(bytes);
+            Response.Flush();
+            Response.End();
         }
     }
 }
-
-
-//List<Customer> customers = null;
-//using (var _context = new EmployeeManagementEntities())
-//{
-//    customers = _context.Customers.Where(t => t.FirstName.Contains(searchText) || t.LastName.Contains(searchText)).OrderBy(a => a.CustomerID).ToList();
-//    CustomerListReportViewer.LocalReport.ReportPath = Server.MapPath("~/Reports/RDLC/Report1.rdlc");
-//    CustomerListReportViewer.LocalReport.DataSources.Clear();
-//    ReportDataSource rdc = new ReportDataSource("CustomerDataSet", customers);
-//    CustomerListReportViewer.LocalReport.DataSources.Add(rdc);
-//    CustomerListReportViewer.LocalReport.Refresh();
-//    CustomerListReportViewer.DataBind();
-//}
