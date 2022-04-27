@@ -114,7 +114,7 @@
       <Name>SNS.Utils</Name>
     </ProjectReference>
     <ProjectReference Include="..\SNS.AUD.BLL\SNS.AUD.BLL.csproj">
-      <Project>{AFAFFE9D-9C83-43DF-9B05-37578F92CDCA}</Project>
+      <Project>{afaffe9d-9c83-43df-9b05-37578f92cdca}</Project>
       <Name>SNS.AUD.BLL</Name>
     </ProjectReference>
   </ItemGroup>
