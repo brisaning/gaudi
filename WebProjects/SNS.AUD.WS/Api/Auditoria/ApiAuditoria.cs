@@ -132,5 +132,28 @@ namespace SNS.AUD.WS.Api
 
             return null;
         }
+
+        [HttpPost]
+        [Route("Api/Auditoria/AuditoriaFirmadoAdd")]
+        [AuthorizationFilter]
+        public async Task<AuditoriaArchivosDC> AuditoriaFirmadoAdd(AuditoriaArchivosDC model)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    return await AuditoriaAd.Instance.AuditoriaArchivosAdd(model, UserName);
+                }
+                catch (Exception ex)
+                {
+                    log.Error(ex);
+                    await ThrowExceptionAsync("No se pudo completar la operación", ex);
+                }
+            }
+            else
+                await ShowErrors();
+
+            return null;
+        }
     }
 }

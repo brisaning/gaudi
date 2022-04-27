@@ -40,7 +40,8 @@ namespace SNS.AUD.WS.Controllers
         {
             if (Request.RequestType.ToUpper() == "GET")
             {
-                if (filterContext.Controller.GetType().Name == "AccountController" || filterContext.Controller.GetType().Name == "SoporteController" || filterContext.Controller.GetType().Name == "MuestraController")
+                if (filterContext.Controller.GetType().Name == "AccountController" || filterContext.Controller.GetType().Name == "SoporteController"
+                    || filterContext.Controller.GetType().Name == "MuestraController" || filterContext.Controller.GetType().Name == "AuditoriaController")
                     return;
 
                 if (!Request.IsAjaxRequest() && Request.Url.AbsolutePath != "/")
