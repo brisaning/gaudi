@@ -283,6 +283,8 @@ namespace SNS.AUD.WS.Reports.DataSets {
             
             private global::System.Data.DataColumn columnNitAuditor;
             
+            private global::System.Data.DataColumn columnEquipoAuditor;
+            
             private global::System.Data.DataColumn columnAuditado;
             
             private global::System.Data.DataColumn columnNitAuditado;
@@ -290,6 +292,8 @@ namespace SNS.AUD.WS.Reports.DataSets {
             private global::System.Data.DataColumn columnDireccion;
             
             private global::System.Data.DataColumn columnEmail;
+            
+            private global::System.Data.DataColumn columnResponsable;
             
             private global::System.Data.DataColumn columnPeriodoAuditado;
             
@@ -305,9 +309,11 @@ namespace SNS.AUD.WS.Reports.DataSets {
             
             private global::System.Data.DataColumn columnHallazgos;
             
-            private global::System.Data.DataColumn columnPru;
+            private global::System.Data.DataColumn columnFila;
             
-            private global::System.Data.DataColumn columnPru1;
+            private global::System.Data.DataColumn columnOrden;
+            
+            private global::System.Data.DataColumn columnTipoEntidad;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
@@ -360,6 +366,14 @@ namespace SNS.AUD.WS.Reports.DataSets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn EquipoAuditorColumn {
+                get {
+                    return this.columnEquipoAuditor;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public global::System.Data.DataColumn AuditadoColumn {
                 get {
                     return this.columnAuditado;
@@ -387,6 +401,14 @@ namespace SNS.AUD.WS.Reports.DataSets {
             public global::System.Data.DataColumn EmailColumn {
                 get {
                     return this.columnEmail;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn ResponsableColumn {
+                get {
+                    return this.columnResponsable;
                 }
             }
             
@@ -448,17 +470,25 @@ namespace SNS.AUD.WS.Reports.DataSets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn PruColumn {
+            public global::System.Data.DataColumn FilaColumn {
                 get {
-                    return this.columnPru;
+                    return this.columnFila;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public global::System.Data.DataColumn Pru1Column {
+            public global::System.Data.DataColumn OrdenColumn {
                 get {
-                    return this.columnPru1;
+                    return this.columnOrden;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public global::System.Data.DataColumn TipoEntidadColumn {
+                get {
+                    return this.columnTipoEntidad;
                 }
             }
             
@@ -499,15 +529,35 @@ namespace SNS.AUD.WS.Reports.DataSets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public RptAuditoriaRow AddRptAuditoriaRow(string Auditor, string NitAuditor, string Auditado, string NitAuditado, string Direccion, string Email, string PeriodoAuditado, string FechaAuditoria, string Estandar, string Criterio, string Comentarios, bool Cumple, string Hallazgos, string Pru, string Pru1) {
+            public RptAuditoriaRow AddRptAuditoriaRow(
+                        string Auditor, 
+                        string NitAuditor, 
+                        string EquipoAuditor, 
+                        string Auditado, 
+                        string NitAuditado, 
+                        string Direccion, 
+                        string Email, 
+                        string Responsable, 
+                        string PeriodoAuditado, 
+                        string FechaAuditoria, 
+                        string Estandar, 
+                        string Criterio, 
+                        string Comentarios, 
+                        bool Cumple, 
+                        string Hallazgos, 
+                        long Fila, 
+                        int Orden, 
+                        string TipoEntidad) {
                 RptAuditoriaRow rowRptAuditoriaRow = ((RptAuditoriaRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Auditor,
                         NitAuditor,
+                        EquipoAuditor,
                         Auditado,
                         NitAuditado,
                         Direccion,
                         Email,
+                        Responsable,
                         PeriodoAuditado,
                         FechaAuditoria,
                         Estandar,
@@ -515,8 +565,9 @@ namespace SNS.AUD.WS.Reports.DataSets {
                         Comentarios,
                         Cumple,
                         Hallazgos,
-                        Pru,
-                        Pru1};
+                        Fila,
+                        Orden,
+                        TipoEntidad};
                 rowRptAuditoriaRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowRptAuditoriaRow);
                 return rowRptAuditoriaRow;
@@ -541,10 +592,12 @@ namespace SNS.AUD.WS.Reports.DataSets {
             internal void InitVars() {
                 this.columnAuditor = base.Columns["Auditor"];
                 this.columnNitAuditor = base.Columns["NitAuditor"];
+                this.columnEquipoAuditor = base.Columns["EquipoAuditor"];
                 this.columnAuditado = base.Columns["Auditado"];
                 this.columnNitAuditado = base.Columns["NitAuditado"];
                 this.columnDireccion = base.Columns["Direccion"];
                 this.columnEmail = base.Columns["Email"];
+                this.columnResponsable = base.Columns["Responsable"];
                 this.columnPeriodoAuditado = base.Columns["PeriodoAuditado"];
                 this.columnFechaAuditoria = base.Columns["FechaAuditoria"];
                 this.columnEstandar = base.Columns["Estandar"];
@@ -552,8 +605,9 @@ namespace SNS.AUD.WS.Reports.DataSets {
                 this.columnComentarios = base.Columns["Comentarios"];
                 this.columnCumple = base.Columns["Cumple"];
                 this.columnHallazgos = base.Columns["Hallazgos"];
-                this.columnPru = base.Columns["Pru"];
-                this.columnPru1 = base.Columns["Pru1"];
+                this.columnFila = base.Columns["Fila"];
+                this.columnOrden = base.Columns["Orden"];
+                this.columnTipoEntidad = base.Columns["TipoEntidad"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -563,6 +617,8 @@ namespace SNS.AUD.WS.Reports.DataSets {
                 base.Columns.Add(this.columnAuditor);
                 this.columnNitAuditor = new global::System.Data.DataColumn("NitAuditor", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnNitAuditor);
+                this.columnEquipoAuditor = new global::System.Data.DataColumn("EquipoAuditor", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnEquipoAuditor);
                 this.columnAuditado = new global::System.Data.DataColumn("Auditado", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnAuditado);
                 this.columnNitAuditado = new global::System.Data.DataColumn("NitAuditado", typeof(string), null, global::System.Data.MappingType.Element);
@@ -571,6 +627,8 @@ namespace SNS.AUD.WS.Reports.DataSets {
                 base.Columns.Add(this.columnDireccion);
                 this.columnEmail = new global::System.Data.DataColumn("Email", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEmail);
+                this.columnResponsable = new global::System.Data.DataColumn("Responsable", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnResponsable);
                 this.columnPeriodoAuditado = new global::System.Data.DataColumn("PeriodoAuditado", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnPeriodoAuditado);
                 this.columnFechaAuditoria = new global::System.Data.DataColumn("FechaAuditoria", typeof(string), null, global::System.Data.MappingType.Element);
@@ -585,14 +643,18 @@ namespace SNS.AUD.WS.Reports.DataSets {
                 base.Columns.Add(this.columnCumple);
                 this.columnHallazgos = new global::System.Data.DataColumn("Hallazgos", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnHallazgos);
-                this.columnPru = new global::System.Data.DataColumn("Pru", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnPru);
-                this.columnPru1 = new global::System.Data.DataColumn("Pru1", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnPru1);
+                this.columnFila = new global::System.Data.DataColumn("Fila", typeof(long), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFila);
+                this.columnOrden = new global::System.Data.DataColumn("Orden", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnOrden);
+                this.columnTipoEntidad = new global::System.Data.DataColumn("TipoEntidad", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTipoEntidad);
                 this.columnAuditor.AllowDBNull = false;
                 this.columnAuditor.MaxLength = 200;
                 this.columnNitAuditor.ReadOnly = true;
                 this.columnNitAuditor.MaxLength = 17;
+                this.columnEquipoAuditor.AllowDBNull = false;
+                this.columnEquipoAuditor.MaxLength = 500;
                 this.columnAuditado.AllowDBNull = false;
                 this.columnAuditado.MaxLength = 200;
                 this.columnNitAuditado.ReadOnly = true;
@@ -600,6 +662,8 @@ namespace SNS.AUD.WS.Reports.DataSets {
                 this.columnDireccion.AllowDBNull = false;
                 this.columnDireccion.MaxLength = 200;
                 this.columnEmail.MaxLength = 100;
+                this.columnResponsable.AllowDBNull = false;
+                this.columnResponsable.MaxLength = 500;
                 this.columnPeriodoAuditado.ReadOnly = true;
                 this.columnPeriodoAuditado.MaxLength = 23;
                 this.columnFechaAuditoria.ReadOnly = true;
@@ -611,10 +675,10 @@ namespace SNS.AUD.WS.Reports.DataSets {
                 this.columnComentarios.MaxLength = 1000;
                 this.columnCumple.AllowDBNull = false;
                 this.columnHallazgos.MaxLength = 1000;
-                this.columnPru.ReadOnly = true;
-                this.columnPru.MaxLength = 6;
-                this.columnPru1.ReadOnly = true;
-                this.columnPru1.MaxLength = 6;
+                this.columnFila.ReadOnly = true;
+                this.columnOrden.AllowDBNull = false;
+                this.columnTipoEntidad.ReadOnly = true;
+                this.columnTipoEntidad.MaxLength = 13;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -784,6 +848,17 @@ namespace SNS.AUD.WS.Reports.DataSets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string EquipoAuditor {
+                get {
+                    return ((string)(this[this.tableRptAuditoria.EquipoAuditorColumn]));
+                }
+                set {
+                    this[this.tableRptAuditoria.EquipoAuditorColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
             public string Auditado {
                 get {
                     return ((string)(this[this.tableRptAuditoria.AuditadoColumn]));
@@ -833,6 +908,17 @@ namespace SNS.AUD.WS.Reports.DataSets {
                 }
                 set {
                     this[this.tableRptAuditoria.EmailColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string Responsable {
+                get {
+                    return ((string)(this[this.tableRptAuditoria.ResponsableColumn]));
+                }
+                set {
+                    this[this.tableRptAuditoria.ResponsableColumn] = value;
                 }
             }
             
@@ -935,33 +1021,44 @@ namespace SNS.AUD.WS.Reports.DataSets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public string Pru {
+            public long Fila {
                 get {
                     try {
-                        return ((string)(this[this.tableRptAuditoria.PruColumn]));
+                        return ((long)(this[this.tableRptAuditoria.FilaColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Pru\' in table \'RptAuditoria\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'Fila\' in table \'RptAuditoria\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableRptAuditoria.PruColumn] = value;
+                    this[this.tableRptAuditoria.FilaColumn] = value;
                 }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public string Pru1 {
+            public int Orden {
+                get {
+                    return ((int)(this[this.tableRptAuditoria.OrdenColumn]));
+                }
+                set {
+                    this[this.tableRptAuditoria.OrdenColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
+            public string TipoEntidad {
                 get {
                     try {
-                        return ((string)(this[this.tableRptAuditoria.Pru1Column]));
+                        return ((string)(this[this.tableRptAuditoria.TipoEntidadColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Pru1\' in table \'RptAuditoria\' is DBNull.", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'TipoEntidad\' in table \'RptAuditoria\' is DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tableRptAuditoria.Pru1Column] = value;
+                    this[this.tableRptAuditoria.TipoEntidadColumn] = value;
                 }
             }
             
@@ -1051,26 +1148,26 @@ namespace SNS.AUD.WS.Reports.DataSets {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsPruNull() {
-                return this.IsNull(this.tableRptAuditoria.PruColumn);
+            public bool IsFilaNull() {
+                return this.IsNull(this.tableRptAuditoria.FilaColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetPruNull() {
-                this[this.tableRptAuditoria.PruColumn] = global::System.Convert.DBNull;
+            public void SetFilaNull() {
+                this[this.tableRptAuditoria.FilaColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public bool IsPru1Null() {
-                return this.IsNull(this.tableRptAuditoria.Pru1Column);
+            public bool IsTipoEntidadNull() {
+                return this.IsNull(this.tableRptAuditoria.TipoEntidadColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")]
-            public void SetPru1Null() {
-                this[this.tableRptAuditoria.Pru1Column] = global::System.Convert.DBNull;
+            public void SetTipoEntidadNull() {
+                this[this.tableRptAuditoria.TipoEntidadColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -1235,10 +1332,12 @@ namespace SNS.AUD.WS.Reports.DataSets.DsAuditoriaTableAdapters {
             tableMapping.DataSetTable = "RptAuditoria";
             tableMapping.ColumnMappings.Add("Auditor", "Auditor");
             tableMapping.ColumnMappings.Add("NitAuditor", "NitAuditor");
+            tableMapping.ColumnMappings.Add("EquipoAuditor", "EquipoAuditor");
             tableMapping.ColumnMappings.Add("Auditado", "Auditado");
             tableMapping.ColumnMappings.Add("NitAuditado", "NitAuditado");
             tableMapping.ColumnMappings.Add("Direccion", "Direccion");
             tableMapping.ColumnMappings.Add("Email", "Email");
+            tableMapping.ColumnMappings.Add("Responsable", "Responsable");
             tableMapping.ColumnMappings.Add("PeriodoAuditado", "PeriodoAuditado");
             tableMapping.ColumnMappings.Add("FechaAuditoria", "FechaAuditoria");
             tableMapping.ColumnMappings.Add("Estandar", "Estandar");
@@ -1246,8 +1345,9 @@ namespace SNS.AUD.WS.Reports.DataSets.DsAuditoriaTableAdapters {
             tableMapping.ColumnMappings.Add("Comentarios", "Comentarios");
             tableMapping.ColumnMappings.Add("Cumple", "Cumple");
             tableMapping.ColumnMappings.Add("Hallazgos", "Hallazgos");
-            tableMapping.ColumnMappings.Add("Pru", "Pru");
-            tableMapping.ColumnMappings.Add("Pru1", "Pru1");
+            tableMapping.ColumnMappings.Add("Fila", "Fila");
+            tableMapping.ColumnMappings.Add("Orden", "Orden");
+            tableMapping.ColumnMappings.Add("TipoEntidad", "TipoEntidad");
             this._adapter.TableMappings.Add(tableMapping);
         }
         

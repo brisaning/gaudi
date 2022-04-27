@@ -24,10 +24,12 @@
             <Mappings>
               <Mapping SourceColumn="Auditor" DataSetColumn="Auditor" />
               <Mapping SourceColumn="NitAuditor" DataSetColumn="NitAuditor" />
+              <Mapping SourceColumn="EquipoAuditor" DataSetColumn="EquipoAuditor" />
               <Mapping SourceColumn="Auditado" DataSetColumn="Auditado" />
               <Mapping SourceColumn="NitAuditado" DataSetColumn="NitAuditado" />
               <Mapping SourceColumn="Direccion" DataSetColumn="Direccion" />
               <Mapping SourceColumn="Email" DataSetColumn="Email" />
+              <Mapping SourceColumn="Responsable" DataSetColumn="Responsable" />
               <Mapping SourceColumn="PeriodoAuditado" DataSetColumn="PeriodoAuditado" />
               <Mapping SourceColumn="FechaAuditoria" DataSetColumn="FechaAuditoria" />
               <Mapping SourceColumn="Estandar" DataSetColumn="Estandar" />
@@ -35,8 +37,9 @@
               <Mapping SourceColumn="Comentarios" DataSetColumn="Comentarios" />
               <Mapping SourceColumn="Cumple" DataSetColumn="Cumple" />
               <Mapping SourceColumn="Hallazgos" DataSetColumn="Hallazgos" />
-              <Mapping SourceColumn="Pru" DataSetColumn="Pru" />
-              <Mapping SourceColumn="Pru1" DataSetColumn="Pru1" />
+              <Mapping SourceColumn="Fila" DataSetColumn="Fila" />
+              <Mapping SourceColumn="Orden" DataSetColumn="Orden" />
+              <Mapping SourceColumn="TipoEntidad" DataSetColumn="TipoEntidad" />
             </Mappings>
             <Sources />
           </TableAdapter>
@@ -48,105 +51,114 @@
   <xs:element name="DsAuditoria" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="DsAuditoria" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="DsAuditoria">
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element name="RptAuditoria" msprop:Generator_RowEvHandlerName="RptAuditoriaRowChangeEventHandler" msprop:Generator_RowDeletedName="RptAuditoriaRowDeleted" msprop:Generator_RowDeletingName="RptAuditoriaRowDeleting" msprop:Generator_RowEvArgName="RptAuditoriaRowChangeEvent" msprop:Generator_TablePropName="RptAuditoria" msprop:Generator_RowChangedName="RptAuditoriaRowChanged" msprop:Generator_UserTableName="RptAuditoria" msprop:Generator_RowChangingName="RptAuditoriaRowChanging" msprop:Generator_RowClassName="RptAuditoriaRow" msprop:Generator_TableClassName="RptAuditoriaDataTable" msprop:Generator_TableVarName="tableRptAuditoria">
+        <xs:element name="RptAuditoria" msprop:Generator_RowClassName="RptAuditoriaRow" msprop:Generator_RowEvHandlerName="RptAuditoriaRowChangeEventHandler" msprop:Generator_RowDeletedName="RptAuditoriaRowDeleted" msprop:Generator_RowDeletingName="RptAuditoriaRowDeleting" msprop:Generator_RowEvArgName="RptAuditoriaRowChangeEvent" msprop:Generator_TablePropName="RptAuditoria" msprop:Generator_RowChangedName="RptAuditoriaRowChanged" msprop:Generator_UserTableName="RptAuditoria" msprop:Generator_RowChangingName="RptAuditoriaRowChanging" msprop:Generator_TableClassName="RptAuditoriaDataTable" msprop:Generator_TableVarName="tableRptAuditoria">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="Auditor" msprop:Generator_ColumnPropNameInTable="AuditorColumn" msprop:Generator_ColumnPropNameInRow="Auditor" msprop:Generator_UserColumnName="Auditor" msprop:Generator_ColumnVarNameInTable="columnAuditor">
+              <xs:element name="Auditor" msprop:Generator_UserColumnName="Auditor" msprop:Generator_ColumnPropNameInTable="AuditorColumn" msprop:Generator_ColumnPropNameInRow="Auditor" msprop:Generator_ColumnVarNameInTable="columnAuditor">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="200" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="NitAuditor" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInTable="NitAuditorColumn" msprop:Generator_ColumnPropNameInRow="NitAuditor" msprop:Generator_UserColumnName="NitAuditor" msprop:Generator_ColumnVarNameInTable="columnNitAuditor" minOccurs="0">
+              <xs:element name="NitAuditor" msdata:ReadOnly="true" msprop:Generator_UserColumnName="NitAuditor" msprop:Generator_ColumnPropNameInTable="NitAuditorColumn" msprop:Generator_ColumnPropNameInRow="NitAuditor" msprop:Generator_ColumnVarNameInTable="columnNitAuditor" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="17" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="Auditado" msprop:Generator_ColumnPropNameInTable="AuditadoColumn" msprop:Generator_ColumnPropNameInRow="Auditado" msprop:Generator_UserColumnName="Auditado" msprop:Generator_ColumnVarNameInTable="columnAuditado">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="200" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-              <xs:element name="NitAuditado" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInTable="NitAuditadoColumn" msprop:Generator_ColumnPropNameInRow="NitAuditado" msprop:Generator_UserColumnName="NitAuditado" msprop:Generator_ColumnVarNameInTable="columnNitAuditado" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="17" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-              <xs:element name="Direccion" msprop:Generator_ColumnPropNameInTable="DireccionColumn" msprop:Generator_ColumnPropNameInRow="Direccion" msprop:Generator_UserColumnName="Direccion" msprop:Generator_ColumnVarNameInTable="columnDireccion">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="200" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-              <xs:element name="Email" msprop:Generator_ColumnPropNameInTable="EmailColumn" msprop:Generator_ColumnPropNameInRow="Email" msprop:Generator_UserColumnName="Email" msprop:Generator_ColumnVarNameInTable="columnEmail" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="100" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-              <xs:element name="PeriodoAuditado" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInTable="PeriodoAuditadoColumn" msprop:Generator_ColumnPropNameInRow="PeriodoAuditado" msprop:Generator_UserColumnName="PeriodoAuditado" msprop:Generator_ColumnVarNameInTable="columnPeriodoAuditado" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="23" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-              <xs:element name="FechaAuditoria" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInTable="FechaAuditoriaColumn" msprop:Generator_ColumnPropNameInRow="FechaAuditoria" msprop:Generator_UserColumnName="FechaAuditoria" msprop:Generator_ColumnVarNameInTable="columnFechaAuditoria" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="10" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-              <xs:element name="Estandar" msprop:Generator_ColumnPropNameInTable="EstandarColumn" msprop:Generator_ColumnPropNameInRow="Estandar" msprop:Generator_UserColumnName="Estandar" msprop:Generator_ColumnVarNameInTable="columnEstandar">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="100" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-              <xs:element name="Criterio" msprop:Generator_ColumnPropNameInTable="CriterioColumn" msprop:Generator_ColumnPropNameInRow="Criterio" msprop:Generator_UserColumnName="Criterio" msprop:Generator_ColumnVarNameInTable="columnCriterio">
+              <xs:element name="EquipoAuditor" msprop:Generator_UserColumnName="EquipoAuditor" msprop:Generator_ColumnPropNameInTable="EquipoAuditorColumn" msprop:Generator_ColumnPropNameInRow="EquipoAuditor" msprop:Generator_ColumnVarNameInTable="columnEquipoAuditor">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="500" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="Comentarios" msprop:Generator_ColumnPropNameInTable="ComentariosColumn" msprop:Generator_ColumnPropNameInRow="Comentarios" msprop:Generator_UserColumnName="Comentarios" msprop:Generator_ColumnVarNameInTable="columnComentarios" minOccurs="0">
+              <xs:element name="Auditado" msprop:Generator_UserColumnName="Auditado" msprop:Generator_ColumnPropNameInTable="AuditadoColumn" msprop:Generator_ColumnPropNameInRow="Auditado" msprop:Generator_ColumnVarNameInTable="columnAuditado">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="NitAuditado" msdata:ReadOnly="true" msprop:Generator_UserColumnName="NitAuditado" msprop:Generator_ColumnPropNameInTable="NitAuditadoColumn" msprop:Generator_ColumnPropNameInRow="NitAuditado" msprop:Generator_ColumnVarNameInTable="columnNitAuditado" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="17" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Direccion" msprop:Generator_UserColumnName="Direccion" msprop:Generator_ColumnPropNameInTable="DireccionColumn" msprop:Generator_ColumnPropNameInRow="Direccion" msprop:Generator_ColumnVarNameInTable="columnDireccion">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Email" msprop:Generator_UserColumnName="Email" msprop:Generator_ColumnPropNameInTable="EmailColumn" msprop:Generator_ColumnPropNameInRow="Email" msprop:Generator_ColumnVarNameInTable="columnEmail" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Responsable" msprop:Generator_UserColumnName="Responsable" msprop:Generator_ColumnPropNameInTable="ResponsableColumn" msprop:Generator_ColumnPropNameInRow="Responsable" msprop:Generator_ColumnVarNameInTable="columnResponsable">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="500" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="PeriodoAuditado" msdata:ReadOnly="true" msprop:Generator_UserColumnName="PeriodoAuditado" msprop:Generator_ColumnPropNameInTable="PeriodoAuditadoColumn" msprop:Generator_ColumnPropNameInRow="PeriodoAuditado" msprop:Generator_ColumnVarNameInTable="columnPeriodoAuditado" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="23" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="FechaAuditoria" msdata:ReadOnly="true" msprop:Generator_UserColumnName="FechaAuditoria" msprop:Generator_ColumnPropNameInTable="FechaAuditoriaColumn" msprop:Generator_ColumnPropNameInRow="FechaAuditoria" msprop:Generator_ColumnVarNameInTable="columnFechaAuditoria" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Estandar" msprop:Generator_UserColumnName="Estandar" msprop:Generator_ColumnPropNameInTable="EstandarColumn" msprop:Generator_ColumnPropNameInRow="Estandar" msprop:Generator_ColumnVarNameInTable="columnEstandar">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="100" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Criterio" msprop:Generator_UserColumnName="Criterio" msprop:Generator_ColumnPropNameInTable="CriterioColumn" msprop:Generator_ColumnPropNameInRow="Criterio" msprop:Generator_ColumnVarNameInTable="columnCriterio">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="500" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Comentarios" msprop:Generator_UserColumnName="Comentarios" msprop:Generator_ColumnPropNameInTable="ComentariosColumn" msprop:Generator_ColumnPropNameInRow="Comentarios" msprop:Generator_ColumnVarNameInTable="columnComentarios" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="1000" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="Cumple" msprop:Generator_ColumnPropNameInTable="CumpleColumn" msprop:Generator_ColumnPropNameInRow="Cumple" msprop:Generator_UserColumnName="Cumple" msprop:Generator_ColumnVarNameInTable="columnCumple" type="xs:boolean" />
-              <xs:element name="Hallazgos" msprop:Generator_ColumnPropNameInTable="HallazgosColumn" msprop:Generator_ColumnPropNameInRow="Hallazgos" msprop:Generator_UserColumnName="Hallazgos" msprop:Generator_ColumnVarNameInTable="columnHallazgos" minOccurs="0">
+              <xs:element name="Cumple" msprop:Generator_UserColumnName="Cumple" msprop:Generator_ColumnPropNameInTable="CumpleColumn" msprop:Generator_ColumnPropNameInRow="Cumple" msprop:Generator_ColumnVarNameInTable="columnCumple" type="xs:boolean" />
+              <xs:element name="Hallazgos" msprop:Generator_UserColumnName="Hallazgos" msprop:Generator_ColumnPropNameInTable="HallazgosColumn" msprop:Generator_ColumnPropNameInRow="Hallazgos" msprop:Generator_ColumnVarNameInTable="columnHallazgos" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="1000" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="Pru" msdata:ReadOnly="true" msprop:Generator_UserColumnName="Pru" msprop:Generator_ColumnPropNameInTable="PruColumn" msprop:Generator_ColumnPropNameInRow="Pru" msprop:Generator_ColumnVarNameInTable="columnPru" minOccurs="0">
+              <xs:element name="Fila" msdata:ReadOnly="true" msprop:Generator_UserColumnName="Fila" msprop:Generator_ColumnPropNameInTable="FilaColumn" msprop:Generator_ColumnPropNameInRow="Fila" msprop:Generator_ColumnVarNameInTable="columnFila" type="xs:long" minOccurs="0" />
+              <xs:element name="Orden" msprop:Generator_UserColumnName="Orden" msprop:Generator_ColumnPropNameInTable="OrdenColumn" msprop:Generator_ColumnPropNameInRow="Orden" msprop:Generator_ColumnVarNameInTable="columnOrden" type="xs:int" />
+              <xs:element name="TipoEntidad" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="TipoEntidad" msprop:Generator_ColumnPropNameInTable="TipoEntidadColumn" msprop:Generator_ColumnVarNameInTable="columnTipoEntidad" msprop:Generator_UserColumnName="TipoEntidad" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
-                    <xs:maxLength value="6" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-              <xs:element name="Pru1" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="Pru1" msprop:Generator_ColumnPropNameInTable="Pru1Column" msprop:Generator_ColumnVarNameInTable="columnPru1" msprop:Generator_UserColumnName="Pru1" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="6" />
+                    <xs:maxLength value="13" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
