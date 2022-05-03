@@ -594,8 +594,25 @@ namespace SNS.AUD.BLL.DataContracts
         public string UsuarioMod { get; set; }
 
         [DataMember]
+        public string sTipoArchivo { get; set; }
+
+        [DataMember]
         [Required(AllowEmptyStrings = false, ErrorMessage = "El archivo no puede ser vacio")]
         public string ContenidoArchivo { get; set; }
+    }
 
+    [DataContract]
+    public class TipoArchivoDC
+    {
+        [DataMember]
+        public System.Guid Id { get; set; }
+        [DataMember]
+        public string Codigo { get; set; }
+        [DataMember]
+        public string Nombre { get; set; }
+        [DataMember]
+        public string Descripcion { get; set; }
+        [DataMember]
+        public bool Activo { get; set; }
     }
 }
