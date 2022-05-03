@@ -1,11 +1,13 @@
 ﻿using AutoMapper;
 using log4net;
 using SNS.AUD.BLL.DataContracts;
+using SNS.AUD.BLL.Enums;
 using SNS.AUD.DAL.Model;
 using SNS.Utils;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -18,6 +20,9 @@ namespace SNS.AUD.BLL.Adapters
         protected static IMapper Map = null;
         protected static IMapper ItemMap = null;
         protected static IMapper VerMap = null;
+        protected static IMapper ArchivosMap = null;
+        protected static IMapper TipoArchivoMap = null;
+
         public AuditoriaAd()
         {
             MapperConfiguration AuditoriaConfig = new MapperConfiguration(cfg => cfg.CreateMap<Auditoria, AuditoriaDC>());
@@ -26,6 +31,10 @@ namespace SNS.AUD.BLL.Adapters
             ItemMap = ItemAuditoriaConfig.CreateMapper();
             MapperConfiguration VerAuditoriaConfig = new MapperConfiguration(cfg => cfg.CreateMap<AuditoriasVer, AuditoriasVerDC>());
             VerMap = VerAuditoriaConfig.CreateMapper();
+            MapperConfiguration AuditoriaArchivosConfig = new MapperConfiguration(cfg => cfg.CreateMap<AuditoriaArchivos, AuditoriaArchivosDC>());
+            ArchivosMap = AuditoriaArchivosConfig.CreateMapper();
+            MapperConfiguration TipoArchivoConfig = new MapperConfiguration(cfg => cfg.CreateMap<TipoArchivo, TipoArchivoDC>());
+            TipoArchivoMap = TipoArchivoConfig.CreateMapper();
         }
         public static AuditoriaAd Instance
         {
@@ -63,11 +72,11 @@ namespace SNS.AUD.BLL.Adapters
                 Auditoria result = null;
                 using (AUDEntities db = new AUDEntities())
                 {
-                    result = await db.Auditoria.Include(p => p.Auditado).FirstOrDefaultAsync(p => p.Id == id);
+                    result = await db.Auditoria.Include(p => p.GnVigilado/*Auditado*/).FirstOrDefaultAsync(p => p.Id == id);
                 }
 
                 AuditoriaDC model = Map.Map<Auditoria, AuditoriaDC>(result);
-                model.Auditado = result.Auditado.Nit + "-" + result.Auditado.RazonSocial;
+                model.Auditado = result.GnVigilado/*Auditado*/.Nit + "-" + result.GnVigilado/*Auditado*/.RazonSocial;
                 return model;
             }
             catch (Exception ex)
@@ -89,7 +98,7 @@ namespace SNS.AUD.BLL.Adapters
                     result = await db.Auditoria.FindAsync(e.IdAuditoria);
                 }
 
-                return  Map.Map<Auditoria, AuditoriaDC>(result);
+                return Map.Map<Auditoria, AuditoriaDC>(result);
             }
             catch (Exception ex)
             {
@@ -106,10 +115,12 @@ namespace SNS.AUD.BLL.Adapters
 
                 DateTime Fechahoy = DateTime.Now;
 
-                if(model.FechaInicio>Fechahoy)
-                {
+                if (model.FechaInicio > Fechahoy)
                     throw new InvalidOperationException("La fecha inicio de la auditoría no puede ser mayor a la fecha actual.");
-                }
+
+                var RangoInicio = new DateTime(DateTime.Now.Year - 1, 1, 1).ToString("dd/MM/yyyy");
+                if (model.FechaInicio < new DateTime(DateTime.Now.Year - 1, 1, 1))
+                    throw new InvalidOperationException($"La fecha inicio de la auditoría no puede ser menor a {RangoInicio}.");
 
                 model.FechaInicio = new DateTime(model.FechaInicio.Value.Year, model.FechaInicio.Value.Month, 1);
 
@@ -221,12 +232,14 @@ namespace SNS.AUD.BLL.Adapters
                     throw new InvalidOperationException("Actualización no permitida");
 
                 List<CriterioDC> criterios = await CriterioAd.Instance.GetList(model.Id);
-                if (model.EEstado == Enums.EEstadoAuditoria.Verificacion && 0 < criterios.Count(p => p.EEstado != Enums.EEstadoCriterio.Verificacion))
+                if (model.EEstado == Enums.EEstadoAuditoria.Verificacion && 0 < criterios.Count(p => p.EEstado != Enums.EEstadoCriterio.Verificacion && p.EEstado != Enums.EEstadoCriterio.Finalizado))
                     throw new InvalidOperationException("Por favor guarde todos los criterios de la auditoria");
+
+                if (0 < criterios.Count(p => p.EEstado == Enums.EEstadoCriterio.Correccion))
+                    model.EEstado = Enums.EEstadoAuditoria.Correccion;
 
                 if (model.EEstado == Enums.EEstadoAuditoria.Finalizada && 0 < criterios.Count(p => p.EEstado != Enums.EEstadoCriterio.Finalizado))
                     throw new InvalidOperationException("Por favor verifique todos los criterios de la auditoria");
-
 
                 Auditoria toUpdate = null;
                 using (AUDEntities db = new AUDEntities())
@@ -241,6 +254,305 @@ namespace SNS.AUD.BLL.Adapters
                     await db.SaveChangesAsync(username);
                 }
                 return Map.Map<Auditoria, AuditoriaDC>(toUpdate);
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+
+        public async Task<List<TipoArchivoDC>> GetTipoArchivos()
+        {
+            try
+            {
+                List<TipoArchivo> result = null;
+                List<TipoArchivoDC> model = new List<TipoArchivoDC>();
+
+                using (AUDEntities db = new AUDEntities())
+                {
+                    result = await db.TipoArchivo.ToListAsync();
+                }
+
+                foreach (var reg in result)
+                {
+                    var toAdd = TipoArchivoMap.Map<TipoArchivo, TipoArchivoDC>(reg);
+                    model.Add(toAdd);
+                }
+
+                return model;
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+
+        public async Task<List<AuditoriaArchivosDC>> AuditoriaFirmadoGetById(Guid id)
+        {
+            try
+            {
+                List<AuditoriaArchivos> result = null;
+                List<AuditoriaArchivosDC> model = new List<AuditoriaArchivosDC>();
+                using (AUDEntities db = new AUDEntities())
+                {
+                    result = await db.AuditoriaArchivos.Include(y => y.TipoArchivo).Where(x => x.IdAuditoria == id && x.TipoArchivo.Codigo == ETipoArchivo.RptAuditoria.ToString()).ToListAsync();
+                }
+
+                foreach (var reg in result)
+                {
+                    var toAdd = ArchivosMap.Map<AuditoriaArchivos, AuditoriaArchivosDC>(reg);
+                    toAdd.sTipoArchivo = reg.TipoArchivo.Codigo.ToString();
+
+                    model.Add(toAdd);
+                }
+
+                return model;
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+
+        public async Task<AuditoriaArchivosDC> AuditoriaFirmadoAdd(AuditoriaArchivosDC model, string username)
+        {
+            try
+            {
+                var hoy = DateTime.Now;
+                var folder = System.Configuration.ConfigurationManager.AppSettings["Repositorio"];
+                var path = @"Auditoria\RptAuditoria\";
+
+                //Actualizo los campos faltantes
+                var Contenido = Convert.FromBase64String(model.ContenidoArchivo);
+
+                model.Id = Guid.NewGuid();
+                model.Extension = Path.GetExtension(model.Nombre);
+                model.NombreHomologado = $"ReporteAuditoria.{model.IdAuditoria}.{hoy.Year}.{hoy.Month}.{hoy.Day}.{hoy.Hour}.{hoy.Minute}.{hoy.Second}{model.Extension}";
+
+                using (AUDEntities db = new AUDEntities())
+                {
+                    model.IdTipoArchivo = (await db.TipoArchivo.FirstOrDefaultAsync(x => x.Codigo == ETipoArchivo.RptAuditoria.ToString())).Id;
+                }
+
+                model.Activo = true;
+                model.Tamano = Contenido.Length;
+
+                var filePath = Path.Combine(folder + path + model.NombreHomologado);
+                model.RutaDestino = filePath;
+
+                model.FechaReg = hoy;
+                model.UsuarioReg = username;
+                model.FechaMod = hoy;
+                model.UsuarioMod = username;
+
+                //Si no existe el directorio, lo intenta crear
+                if (!Directory.Exists(folder + path))
+                    Directory.CreateDirectory(folder + path);
+
+                AuditoriaArchivos AA;
+                using (AUDEntities db = new AUDEntities())
+                {
+                    AA = await db.AuditoriaArchivos.FirstOrDefaultAsync(x => x.IdAuditoria == model.IdAuditoria);
+
+                    //Si no existe, crea un nuevo registro
+                    if (AA == null)
+                    {
+                        //Guarda el Archivo en el repositorio
+                        File.WriteAllBytes(filePath, Contenido);
+
+                        //Crea registro en BD
+                        AA = new AuditoriaArchivos()
+                        {
+                            Id = model.Id,
+                            IdAuditoria = model.IdAuditoria,
+                            Nombre = model.Nombre,
+                            NombreHomologado = model.NombreHomologado,
+                            IdTipoArchivo = model.IdTipoArchivo,
+                            Extension = model.Extension,
+                            Activo = model.Activo,
+                            Tamano = model.Tamano,
+                            RutaDestino = model.RutaDestino,
+                            FechaReg = model.FechaReg,
+                            UsuarioReg = model.UsuarioReg
+                        };
+                        db.AuditoriaArchivos.Add(AA);
+                    }
+                    else
+                    {
+                        //Buscar archivo en repositorio y lo elimina
+                        if (File.Exists(AA.RutaDestino))
+                            File.Delete(AA.RutaDestino);
+
+                        //Guarda el Archivo en el repositorio
+                        File.WriteAllBytes(filePath, Contenido);
+
+                        AA.Nombre = model.Nombre;
+                        AA.NombreHomologado = model.NombreHomologado;
+                        AA.IdTipoArchivo = model.IdTipoArchivo;
+                        AA.Extension = model.Extension;
+                        AA.Activo = model.Activo;
+                        AA.Tamano = model.Tamano;
+                        AA.RutaDestino = model.RutaDestino;
+                        AA.UsuarioMod = model.UsuarioMod;
+                        AA.FechaMod = model.FechaMod;
+                    }
+                    await db.SaveChangesAsync(username);
+                }
+
+                return ArchivosMap.Map<AuditoriaArchivos, AuditoriaArchivosDC>(AA);
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+
+        public async Task<AuditoriaArchivosDC> AuditoriaDownload(Guid id)
+        {
+            try
+            {
+                AuditoriaArchivos result = null;
+                using (AUDEntities db = new AUDEntities())
+                {
+                    result = await db.AuditoriaArchivos.FirstOrDefaultAsync(x => x.Id == id);
+                }
+
+                var model = ArchivosMap.Map<AuditoriaArchivos, AuditoriaArchivosDC>(result);
+
+                var Byte = File.ReadAllBytes(model.RutaDestino);
+
+                model.ContenidoArchivo = Convert.ToBase64String(Byte);
+
+                return model;
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+
+        public async Task<List<AuditoriaArchivosDC>> AuditoriaArchivosGetById(Guid id)
+        {
+            try
+            {
+                List<AuditoriaArchivos> result = null;
+                List<AuditoriaArchivosDC> model = new List<AuditoriaArchivosDC>();
+                using (AUDEntities db = new AUDEntities())
+                {
+                    result = await db.AuditoriaArchivos.Include(y => y.TipoArchivo).Where(x => x.IdAuditoria == id
+                                                                                                && (x.TipoArchivo.Codigo == ETipoArchivo.Acto.ToString()
+                                                                                                || x.TipoArchivo.Codigo == ETipoArchivo.Resolucion.ToString())).ToListAsync();
+                }
+
+                foreach (var reg in result)
+                {
+                    var toAdd = ArchivosMap.Map<AuditoriaArchivos, AuditoriaArchivosDC>(reg);
+                    toAdd.sTipoArchivo = (reg.TipoArchivo.Codigo.ToString() == ETipoArchivo.Resolucion.ToString()) ? "Resolución" : reg.TipoArchivo.Codigo.ToString();
+
+                    model.Add(toAdd);
+                }
+
+                return model;
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+
+        public async Task<AuditoriaArchivosDC> AuditoriaArchivosAdd(AuditoriaArchivosDC model, string username)
+        {
+            try
+            {
+                var hoy = DateTime.Now;
+                var folder = System.Configuration.ConfigurationManager.AppSettings["Repositorio"];
+                var path = @"Auditoria\Archivos\";
+
+                //Actualizo los campos faltantes
+                var Contenido = Convert.FromBase64String(model.ContenidoArchivo);
+
+                model.Id = Guid.NewGuid();
+                model.Extension = Path.GetExtension(model.Nombre);
+
+                using (AUDEntities db = new AUDEntities())
+                {
+                    var TipoArchivo = await db.TipoArchivo.FirstOrDefaultAsync(x => x.Id == model.IdTipoArchivo);
+                    model.IdTipoArchivo = TipoArchivo.Id;
+                    model.NombreHomologado = $"{TipoArchivo.Codigo}.{model.IdAuditoria}.{hoy.Year}.{hoy.Month}.{hoy.Day}.{hoy.Hour}.{hoy.Minute}.{hoy.Second}{model.Extension}";
+                }
+
+                model.Activo = true;
+                model.Tamano = Contenido.Length;
+
+                var filePath = Path.Combine(folder + path + model.NombreHomologado);
+                model.RutaDestino = filePath;
+
+                model.FechaReg = hoy;
+                model.UsuarioReg = username;
+                model.FechaMod = hoy;
+                model.UsuarioMod = username;
+
+                //Si no existe el directorio, lo intenta crear
+                if (!Directory.Exists(folder + path))
+                    Directory.CreateDirectory(folder + path);
+
+                AuditoriaArchivos AA;
+                using (AUDEntities db = new AUDEntities())
+                {
+                    AA = await db.AuditoriaArchivos.FirstOrDefaultAsync(x => x.IdAuditoria == model.IdAuditoria && x.IdTipoArchivo == model.IdTipoArchivo);
+
+                    //Si no existe, crea un nuevo registro
+                    if (AA == null)
+                    {
+                        //Guarda el Archivo en el repositorio
+                        File.WriteAllBytes(filePath, Contenido);
+
+                        //Crea registro en BD
+                        AA = new AuditoriaArchivos()
+                        {
+                            Id = model.Id,
+                            IdAuditoria = model.IdAuditoria,
+                            Nombre = model.Nombre,
+                            NombreHomologado = model.NombreHomologado,
+                            IdTipoArchivo = model.IdTipoArchivo,
+                            Extension = model.Extension,
+                            Activo = model.Activo,
+                            Tamano = model.Tamano,
+                            RutaDestino = model.RutaDestino,
+                            FechaReg = model.FechaReg,
+                            UsuarioReg = model.UsuarioReg
+                        };
+                        db.AuditoriaArchivos.Add(AA);
+                    }
+                    else
+                    {
+                        //Buscar archivo en repositorio y lo elimina
+                        if (File.Exists(AA.RutaDestino))
+                            File.Delete(AA.RutaDestino);
+
+                        //Guarda el Archivo en el repositorio
+                        File.WriteAllBytes(filePath, Contenido);
+
+                        AA.Nombre = model.Nombre;
+                        AA.NombreHomologado = model.NombreHomologado;
+                        AA.IdTipoArchivo = model.IdTipoArchivo;
+                        AA.Extension = model.Extension;
+                        AA.Activo = model.Activo;
+                        AA.Tamano = model.Tamano;
+                        AA.RutaDestino = model.RutaDestino;
+                        AA.UsuarioMod = model.UsuarioMod;
+                        AA.FechaMod = model.FechaMod;
+                    }
+                    await db.SaveChangesAsync(username);
+                }
+
+                return ArchivosMap.Map<AuditoriaArchivos, AuditoriaArchivosDC>(AA);
             }
             catch (Exception ex)
             {

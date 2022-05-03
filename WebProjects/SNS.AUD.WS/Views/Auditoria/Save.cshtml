@@ -1,31 +1,33 @@
 ﻿@model SNS.AUD.BLL.DataContracts.AuditoriaDC
 
-    <div class="modal-content">
-        <div class="modal-header">
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-            <h4 class="modal-title">Guardar Auditoría</h4>
-        </div>
-        <div class="modal-body">
-            <form id="SaveForm" class="form-horizontal">
-                @Html.HiddenFor(model => model.Id)
-                @Html.HiddenFor(model => model.IdAuditor)
-                @Html.HiddenFor(model => model.IdTipoAuditoria)
-                @Html.HiddenFor(model => model.IdAuditado)
-                @Html.HiddenFor(model => model.IdDepartamento)
-                @Html.HiddenFor(model => model.IdMunicipio)
-                @Html.HiddenFor(model => model.FechaInicio)
-                @Html.HiddenFor(model => model.Periodo)
-            </form>
-            <p>
-                ¿Esta seguro de guardar la auditoria?
-            </p>
-        </div>
-        <div class="modal-footer">
-            <button type="button" class="btn btn-primary" onclick="AuditoriaJS.save.submit()">Guardar</button>
-            <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-        </div>
+<div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Guardar Auditoría</h4>
     </div>
-    <script>
+    <div class="modal-body">
+        <form id="SaveForm" class="form-horizontal">
+            @Html.HiddenFor(model => model.Id)
+            @Html.HiddenFor(model => model.IdAuditor)
+            @Html.HiddenFor(model => model.IdTipoAuditoria)
+            @Html.HiddenFor(model => model.IdAuditado)
+            @Html.HiddenFor(model => model.IdDepartamento)
+            @Html.HiddenFor(model => model.IdMunicipio)
+            @Html.HiddenFor(model => model.FechaInicio)
+            @Html.HiddenFor(model => model.Periodo)
+            @Html.HiddenFor(model => model.EquipoAuditor)
+            @Html.HiddenFor(model => model.Responsable)
+        </form>
+        <p>
+            ¿Esta seguro de guardar la auditoria?
+        </p>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="AuditoriaJS.save.submit()">Guardar</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+    </div>
+</div>
+<script>
     AuditoriaJS.save.apiUrl = '@((string)ViewBag.ApiUrl)';
     AuditoriaJS.save.apiToken = '@((string)ViewBag.ApiToken)';
-    </script>
+</script>

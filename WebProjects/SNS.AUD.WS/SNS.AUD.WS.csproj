@@ -75,6 +75,18 @@
       <HintPath>..\..\packages\Microsoft.ApplicationInsights.Log4NetAppender.2.9.1\lib\net45\Microsoft.ApplicationInsights.Log4NetAppender.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.ReportViewer.Common, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.ReportViewer.Common.10.0.40219.1\lib\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.ReportViewer.Common.10.0.40219.1\lib\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.ReportViewer.Common.10.0.40219.1\lib\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WebForms, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.ReportViewer.WebForms.10.0.40219.1\lib\Microsoft.ReportViewer.WebForms.dll</HintPath>
+    </Reference>
     <Reference Include="Mvc.Grid.Core, Version=6.1.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\packages\NonFactors.Grid.Core.Mvc5.6.1.0\lib\net45\Mvc.Grid.Core.dll</HintPath>
     </Reference>
@@ -276,6 +288,7 @@
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\Admin\AspNetUserController.cs" />
     <Compile Include="Controllers\Auditoria\AddAuditoriaController.cs" />
+    <Compile Include="Controllers\Auditoria\ReportsController.cs" />
     <Compile Include="Controllers\Auditoria\VerificacionController.cs" />
     <Compile Include="Controllers\Auditoria\ConjuntoDatosController.cs" />
     <Compile Include="Controllers\Auditoria\ComentarioController.cs" />
@@ -308,6 +321,18 @@
     <Compile Include="Model\ErrorModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Providers\ApplicationOAuthProvider.cs" />
+    <Compile Include="Reports\DataSets\DsAuditoria.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DsAuditoria.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\RptBase.aspx.cs">
+      <DependentUpon>RptBase.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Reports\RptBase.aspx.designer.cs">
+      <DependentUpon>RptBase.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Results\ChallengeResult.cs" />
     <Compile Include="Startup.cs" />
   </ItemGroup>
@@ -338,6 +363,7 @@
     <Content Include="favicon.ico" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
+    <Content Include="Reports\RptBase.aspx" />
     <Content Include="Scripts\ApiClient.js" />
     <Content Include="Scripts\bootstrap-datetimepicker.js" />
     <Content Include="Scripts\bootstrap-datetimepicker.min.js" />
@@ -369,6 +395,17 @@
     </Content>
     <Content Include="Connected Services\Application Insights\ConnectedService.json" />
     <None Include="Properties\PublishProfiles\GaudiQA.pubxml" />
+    <Content Include="Reports\DataSets\DsAuditoria.xsc">
+      <DependentUpon>DsAuditoria.xsd</DependentUpon>
+    </Content>
+    <None Include="Reports\DataSets\DsAuditoria.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>DsAuditoria.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="Reports\DataSets\DsAuditoria.xss">
+      <DependentUpon>DsAuditoria.xsd</DependentUpon>
+    </Content>
     <None Include="Scripts\jquery-3.3.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.3.1.js" />
     <Content Include="Scripts\jquery-3.3.1.min.js" />
@@ -566,6 +603,11 @@
     <Content Include="Views\Account\EmailValidation.cshtml" />
     <Content Include="Views\Home\Plantillas.cshtml" />
     <Content Include="Views\Home\_PlantillasGrid.cshtml" />
+    <Content Include="Views\Reports\RptBase.cshtml" />
+    <Content Include="Views\Auditoria\AuditoriaFirmado.cshtml" />
+    <Content Include="Views\Auditoria\_AuditoriaFirmadoGrid.cshtml" />
+    <Content Include="Views\Auditoria\AuditoriaArchivos.cshtml" />
+    <Content Include="Views\Auditoria\_AuditoriaArchivosGrid.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -605,16 +647,12 @@
       <Name>SNS.AUD.BLL</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\Business\SNS.RVCC.BLL\SNS.RVCC.BLL.csproj">
-      <Project>{A0067465-AFD7-4FB8-B931-6E84F1FF1888}</Project>
+      <Project>{a0067465-afd7-4fb8-b931-6e84f1ff1888}</Project>
       <Name>SNS.RVCC.BLL</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\Business\SNS.SSO.BLL\SNS.SSO.BLL.csproj">
       <Project>{ddad2190-38ee-4bbc-b0cc-8139c9f5080c}</Project>
       <Name>SNS.SSO.BLL</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\Data\SNS.SSO.DAL\SNS.SSO.DAL.csproj">
-      <Project>{95FBD608-5DF7-4C16-B4B1-3BAB8E5F1C81}</Project>
-      <Name>SNS.SSO.DAL</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\Libraries\SNS.Utils\SNS.Utils.csproj">
       <Project>{0C2FE6D6-1830-423C-9798-30B84757DF9B}</Project>
@@ -623,6 +661,9 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Reports\RDLC\RptAuditoria.rdlc" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

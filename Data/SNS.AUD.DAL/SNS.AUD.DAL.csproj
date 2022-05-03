@@ -70,6 +70,9 @@
     <Compile Include="Model\Auditoria.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
+    <Compile Include="Model\AuditoriaArchivos.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
     <Compile Include="Model\AuditoriaItem.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
@@ -131,6 +134,9 @@
     <Compile Include="Model\ConjuntoDatos.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
+    <Compile Include="Model\CreateAuditoria_Result.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
     <Compile Include="Model\Criterio.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
@@ -167,7 +173,13 @@
     <Compile Include="Model\Muestra.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
+    <Compile Include="Model\RptAuditoria_Result.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
     <Compile Include="Model\Soporte.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\TipoArchivo.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
     <Compile Include="Model\TrSubTipoVigilado.cs">
@@ -234,6 +246,5 @@
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
-  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

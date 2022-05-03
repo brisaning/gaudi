@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 
 namespace SNS.AUD.BLL.Enums
 {
@@ -97,4 +98,11 @@ namespace SNS.AUD.BLL.Enums
         Mes12 = 12,
     }
 
+    public enum ETipoArchivo
+    {
+        RptAuditoria = 1,
+        [Display(Name = "Resolución", ResourceType = typeof(ETipoArchivo))]
+        Resolucion = 2,
+        Acto = 3
+    }
 }

@@ -53,7 +53,7 @@ namespace SNS.AUD.WS.Controllers
         {
             List<ConjuntoDatosDC> cd = await ConjuntoDatosAd.Instance.GetList(id);
 
-            if (0 < cd.Count(p => p.EEstado != BLL.Enums.EEstadoConjuntoDatos.Finalizado))
+            if (0 < cd.Count(p => p.EEstado != BLL.Enums.EEstadoConjuntoDatos.Finalizado && p.EEstado != BLL.Enums.EEstadoConjuntoDatos.Correccion))
                 return PartialView("_SaveError", new ErrorModel() { Title = "Inforación Incompleta", Message = new List<string>() { "Por favor verifique toda la información solicitada" } });
 
             CriterioDC model = await CriterioAd.Instance.GetById(id);

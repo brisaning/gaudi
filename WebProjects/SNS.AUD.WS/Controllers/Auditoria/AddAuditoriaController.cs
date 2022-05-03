@@ -6,6 +6,7 @@ using SNS.RVCC.BLL.DataContracts;
 using SNS.Utils;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Web.Mvc;
@@ -22,16 +23,19 @@ namespace SNS.AUD.WS.Controllers
             ViewBag.munApiUrl = GetApiUrl("Api/Municipio/List/");
             ViewBag.munApiToken = GetToken(ViewBag.ApiUrl);
             ViewBag.Vigilado = UserVigilado;
+            ViewBag.RangoInicio = (new DateTime(DateTime.Now.Year - 1, 1, 1));
+            ViewBag.RangoFin = DateTime.Now;
             List<TrSubTipoVigiladoDC> trSubs = TrSubTipoVigiladoAd.Instance.GetListByVigiladoId(UserVigilado.VigiladoId);
             ViewBag.TiposAuditoria = trSubs;
             ViewBag.Periodos = EnumHelper.GetEnumList<EPeriodicidad>();
-            
+
             GnVigiladoDC Auditor = await GnVigiladoAd.Instance.GetById(UserVigilado.VigiladoId);
             TrMunicipioDC m = await TrMunicipioAd.Instance.GetById(Auditor.IdTrMunicipio);
             ViewBag.Departamentos = await TrDepartamentoAd.Instance.GetList();
             ViewBag.Municipios = await TrMunicipioAd.Instance.GetList(m.IdTRDepartamento);
 
-            return PartialView(new AuditoriaDC() {
+            return PartialView(new AuditoriaDC()
+            {
                 IdAuditor = UserVigilado.VigiladoId,
                 IdTipoAuditoria = trSubs.FirstOrDefault().Id,
                 IdDepartamento = m.IdTRDepartamento,

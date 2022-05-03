@@ -106,7 +106,7 @@ namespace SNS.AUD.BLL.Adapters
                 if (cd.EEstado == model.EEstado)
                     throw new InvalidOperationException("Actualización no permitida");
 
-                if (criterio.EEstado == EEstadoCriterio.Verificacion && model.EEstado != EEstadoConjuntoDatos.Finalizado)
+                if (criterio.EEstado == EEstadoCriterio.Verificacion && model.EEstado != EEstadoConjuntoDatos.Finalizado && model.EEstado != EEstadoConjuntoDatos.Correccion)
                     throw new InvalidOperationException("Actualización no permitida");
 
                 if (!cd.Muestra)

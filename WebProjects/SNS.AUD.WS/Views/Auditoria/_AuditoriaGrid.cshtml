@@ -1,4 +1,5 @@
 ﻿@model IEnumerable<SNS.AUD.BLL.DataContracts.AuditoriaItemDC>
+@using SNS.AUD.BLL.Enums
 
 @(Html
     .Grid(Model)
@@ -35,7 +36,13 @@
         columns.Add(model =>
         "<div class=\"btn-group optionsCol\" >"
         + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Detalle\" onclick=\"AuditoriaJS.details.load('" + model.Id + "')\"><span class='glyphicon glyphicon-pencil'></span></button>"
-        + "</div>").Encoded(false).Css("text-center");
+        + "</div>").Encoded(false).Css("text-center").Titled("Detalle");
+        columns.Add(model =>
+        "<div class=\"btn-group optionsCol\" >"
+            + "<button " + (model.EEstado.ToString() != EEstadoAuditoria.Finalizada.ToString() ? "disabled" : "") + " type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Generar Informe de Auditoria\" onclick=\"AuditoriaJS.RptAuditoria.load('" + model.Id + "')\"><span class='glyphicon glyphicon-book'></span></button>"
+            + "<button " + (model.EEstado.ToString() != EEstadoAuditoria.Finalizada.ToString() ? "disabled" : "") + " type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Cargar/Descargar Informe Firmado\" onclick=\"AuditoriaJS.RptAuditoria.AuditoriaFirmado.open('" + model.Id + "')\"><span class='glyphicon glyphicon-paperclip'></span></button>"
+            + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Archivos Auditoría\" onclick=\"AuditoriaJS.AuditoriaArchivos.open('" + model.Id + "')\"><span class='glyphicon glyphicon-file'></span></button>"
+        + "</div>").Encoded(false).Css("text-center").Titled("Informe de Auditoria");
     })
     .Id("AuditoriaGrid")
     .Empty("No se encontraton resultados")

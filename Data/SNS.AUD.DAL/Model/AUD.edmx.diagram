@@ -57,13 +57,8 @@
         <EntityTypeShape EntityType="Model.Muestra" Width="1.5" PointX="18" PointY="34.625" />
         <AssociationConnector Association="Model.FK_Muestra_CfgMuestra" />
         <AssociationConnector Association="Model.FK_Muestra_ConjuntoDatos" />
-        <EntityTypeShape EntityType="Model.Auditoria" Width="1.5" PointX="3" PointY="18.875" />
         <EntityTypeShape EntityType="Model.CfgColumna" Width="1.5" PointX="9.75" PointY="31.875" />
         <EntityTypeShape EntityType="Model.Columna" Width="1.5" PointX="15" PointY="31.875" />
-        <AssociationConnector Association="Model.FK_Auditoria_Auditado" />
-        <AssociationConnector Association="Model.FK_Auditoria_Auditor" />
-        <AssociationConnector Association="Model.FK_Auditoria_TrSubTipoVigilado" />
-        <AssociationConnector Association="Model.FK_Estandar_Auditoria" />
         <AssociationConnector Association="Model.FK_CfgColumna_CfgConjuntoDatos" />
         <AssociationConnector Association="Model.FK_CfgColumna_CfgTipoDato" />
         <AssociationConnector Association="Model.FK_CfgColumnaMuestra_CfgColumna" />
@@ -91,6 +86,15 @@
         <AssociationConnector Association="Model.FK_ConjuntoDatos_Criterio" />
         <AssociationConnector Association="Model.FK_Criterio_Estandar" />
         <AssociationConnector Association="Model.FK_Hallazgo_Criterio" />
+        <EntityTypeShape EntityType="Model.Auditoria" Width="1.5" PointX="3" PointY="18.875" />
+        <AssociationConnector Association="Model.FK_Auditoria_Auditado" />
+        <AssociationConnector Association="Model.FK_Auditoria_Auditor" />
+        <AssociationConnector Association="Model.FK_Auditoria_TrSubTipoVigilado" />
+        <AssociationConnector Association="Model.FK_Estandar_Auditoria" />
+        <EntityTypeShape EntityType="Model.TipoArchivo" Width="1.5" PointX="3" PointY="15.375" />
+        <EntityTypeShape EntityType="Model.AuditoriaArchivos" Width="1.5" PointX="5.25" PointY="15.75" />
+        <AssociationConnector Association="Model.FK_AuditoriaArchivos_IdAuditoria" />
+        <AssociationConnector Association="Model.FK_AuditoriaArchivos_IdTipoArchivo" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

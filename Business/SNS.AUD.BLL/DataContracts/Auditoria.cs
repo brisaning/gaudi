@@ -52,6 +52,14 @@ namespace SNS.AUD.BLL.DataContracts
         public System.DateTime FechaMod { get; set; }
         [DataMember]
         public string UsuarioMod { get; set; }
+        [DataMember]
+        [Required]
+        [DataType(DataType.Text)]
+        public string EquipoAuditor { get; set; }
+        [DataMember]
+        [Required]
+        [DataType(DataType.Text)]
+        public string Responsable { get; set; }
         //Extension
         public string Auditor { get; set; }
         public string TipoAuditoria { get; set; }
@@ -553,5 +561,58 @@ namespace SNS.AUD.BLL.DataContracts
         public string Municipio { get; set; }
         public EEstadoAuditoria EEstado { get { return (EEstadoAuditoria)Estado; } }
         public string FEstado { get { return EEstado.ToString(); } }
+    }
+
+    [DataContract]
+    public class AuditoriaArchivosDC
+    {
+        [DataMember]
+        public System.Guid Id { get; set; }
+        [DataMember]
+        public System.Guid IdAuditoria { get; set; }
+        [DataMember]
+        public System.Guid IdTipoArchivo { get; set; }
+        [DataMember]
+        public string Nombre { get; set; }
+        [DataMember]
+        public string NombreHomologado { get; set; }
+        [DataMember]
+        public string RutaDestino { get; set; }
+        [DataMember]
+        public int Tamano { get; set; }
+        [DataMember]
+        public string Extension { get; set; }
+        [DataMember]
+        public bool Activo { get; set; }
+        [DataMember]
+        public System.DateTime FechaReg { get; set; }
+        [DataMember]
+        public string UsuarioReg { get; set; }
+        [DataMember]
+        public System.DateTime FechaMod { get; set; }
+        [DataMember]
+        public string UsuarioMod { get; set; }
+
+        [DataMember]
+        public string sTipoArchivo { get; set; }
+
+        [DataMember]
+        [Required(AllowEmptyStrings = false, ErrorMessage = "El archivo no puede ser vacio")]
+        public string ContenidoArchivo { get; set; }
+    }
+
+    [DataContract]
+    public class TipoArchivoDC
+    {
+        [DataMember]
+        public System.Guid Id { get; set; }
+        [DataMember]
+        public string Codigo { get; set; }
+        [DataMember]
+        public string Nombre { get; set; }
+        [DataMember]
+        public string Descripcion { get; set; }
+        [DataMember]
+        public bool Activo { get; set; }
     }
 }

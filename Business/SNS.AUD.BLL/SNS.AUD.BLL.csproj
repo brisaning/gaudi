@@ -66,6 +66,7 @@
   <ItemGroup>
     <Compile Include="Adapters\Auditoria\ComentarioAd.cs" />
     <Compile Include="Adapters\Auditoria\MuestraAd.cs" />
+    <Compile Include="Adapters\Auditoria\ReportsAdd.cs" />
     <Compile Include="Adapters\Auditoria\SoporteAd.cs" />
     <Compile Include="Adapters\Auditoria\ValidacionAd.cs" />
     <Compile Include="Adapters\Auditoria\RegistroAd.cs" />
@@ -98,6 +99,7 @@
     <Compile Include="Adapters\Config\CfgCriteriosAd.cs" />
     <Compile Include="Adapters\Config\CfgEstandarAd.cs" />
     <Compile Include="DataContracts\General.cs" />
+    <Compile Include="DataContracts\Reports.cs" />
     <Compile Include="DataContracts\TemplateDC.cs" />
     <Compile Include="Enums\Enums.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
