@@ -606,6 +606,8 @@
     <Content Include="Views\Reports\RptBase.cshtml" />
     <Content Include="Views\Auditoria\AuditoriaFirmado.cshtml" />
     <Content Include="Views\Auditoria\_AuditoriaFirmadoGrid.cshtml" />
+    <Content Include="Views\Auditoria\AuditoriaArchivos.cshtml" />
+    <Content Include="Views\Auditoria\_AuditoriaArchivosGrid.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
