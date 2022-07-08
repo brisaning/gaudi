@@ -140,7 +140,7 @@ var CriterioJS = {
             jsUtils.openModal('', this.url + '/' + id);
         },
         add: {
-            apiUrl: '',
+             apiUrl: '',
             apiToken: '',
             submit: function () {
                 var file = document.querySelector('#Base64').files[0];

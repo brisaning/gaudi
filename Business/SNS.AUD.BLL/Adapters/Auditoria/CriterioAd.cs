@@ -103,6 +103,7 @@ namespace SNS.AUD.BLL.Adapters
         {
             try
             {
+                bool tienehallazgo = false;
                 CriterioDC criterio = await GetById(model.Id);
                 if (model.Hallazgos == null)
                     model.Hallazgos = new List<HallazgoDC>();
@@ -116,7 +117,13 @@ namespace SNS.AUD.BLL.Adapters
                 if (criterio.EEstado == EEstadoCriterio.Desarrollo && model.EEstado != EEstadoCriterio.Verificacion)
                     throw new InvalidOperationException("Actualización no permitida");
 
+                //if (criterio.EEstado == EEstadoCriterio.Finalizado && model.EEstado != EEstadoCriterio.Correccion)
+                //    throw new InvalidOperationException("Actualización no permitida agonia");
+
+
+
                 List<ConjuntoDatosDC> cd = await ConjuntoDatosAd.Instance.GetList(model.Id);
+
 
                 if (model.EEstado == EEstadoCriterio.Verificacion && 0 < cd.Count(p => p.EEstado != EEstadoConjuntoDatos.Verificacion))
                     throw new InvalidOperationException("Por favor diligencie y guarde toda la información solicitada");
@@ -146,13 +153,26 @@ namespace SNS.AUD.BLL.Adapters
                     toUpdate.Estado = model.Estado;
                     toUpdate.Activo = model.Activo;
                     toUpdate.UsuarioMod = username;
-                    toUpdate.FechaMod = DateTime.Now;
+                     toUpdate.FechaMod = DateTime.Now;
                     foreach (Hallazgo h in toUpdate.Hallazgo)
                     {
                         HallazgoDC hDC = model.Hallazgos.FirstOrDefault(p => p.Id == h.Id);
                         if (hDC != null)
+                        {
                             h.Activo = hDC.Activo;
+                            
+                        }
+                     }
+
+                    tienehallazgo = !(toUpdate.Hallazgo.Where(h => h.Activo == true).FirstOrDefault() is null);
+                
+
+
+                    if (model.EEstado == EEstadoCriterio.Verificacion || model.EEstado == EEstadoCriterio.Correccion)
+                    { 
+                        toUpdate.Cumple = tienehallazgo != true; 
                     }
+
                     await db.SaveChangesAsync(username);
                 }
                 return model;

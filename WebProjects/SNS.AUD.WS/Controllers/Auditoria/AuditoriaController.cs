@@ -66,6 +66,7 @@ namespace SNS.AUD.WS.Controllers
             return PartialView("_AuditoriaFirmadoGrid", model);
         }
 
+
         public async Task<FileResult> AuditoriaDownload(Guid id)
         {
             var model = await AuditoriaAd.Instance.AuditoriaDownload(id);
@@ -73,6 +74,7 @@ namespace SNS.AUD.WS.Controllers
 
             return File(Contenido, System.Net.Mime.MediaTypeNames.Application.Octet, model.Nombre);
         }
+
 
         public async Task<ActionResult> AuditoriaArchivos(Guid id)
         {

@@ -1,0 +1,46 @@
+﻿@model SNS.AUD.BLL.DataContracts.AuditoriaArchivosDC
+
+<div class="modal-content">
+    <div class="modal-header">
+        <h4 class="modal-title">Archivos de Auditoría</h4>
+    </div>
+    <div class="modal-body">
+        @Html.AjaxGrid(Url.Action("VeriAuditoriaArchivosGrid", new { id = Model.IdAuditoria }))
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+
+    </div>
+    @*<div class="modal-footer">
+        <p>Cargue de Archivos de Auditoría</p>
+        <form id="AddForm" class="form-horizontal">
+            @Html.HiddenFor(model => model.IdAuditoria)
+            <div class="form-group">
+                <div class="input-group col-md-12">
+                    <div class="col-md-4">
+                        @Html.LabelFor(model => model.sTipoArchivo, "Tipo Archivo", htmlAttributes: new { @class = "control-label" })
+                    </div>
+                    <div class="col-md-8">
+                        @Html.DropDownListFor(model => model.IdTipoArchivo, new SelectList(ViewBag.TipoArchivo, "Id", "Nombre"), new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-md-12">
+                    <div class="input-group">
+                        <input type="file" class="form-control" id="Archivo" name="Archivo" aria-describedby="Archivo" accept="application/pdf">
+                        <div class="input-group-addon" for="Archivo"><i class="glyphicon glyphicon-paperclip"></i></div>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="VerificacionJS.AuditoriaArchivos.add.submit()">Guardar</button>
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+        </form>
+    </div>*@
+</div>
+<script>
+    [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+        new MvcGrid(element);
+    });
+
+    VerificacionJS.AuditoriaArchivos.add.apiUrl = '@((string)ViewBag.ApiUrl)';
+    VerificacionJS.AuditoriaArchivos.add.apiToken = '@((string)ViewBag.ApiToken)';
+</script>
