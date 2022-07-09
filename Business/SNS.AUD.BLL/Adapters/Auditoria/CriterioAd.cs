@@ -112,13 +112,10 @@ namespace SNS.AUD.BLL.Adapters
                     throw new InvalidOperationException("Actualización no permitida");
 
                 if (criterio.EEstado == EEstadoCriterio.Verificacion && model.EEstado != EEstadoCriterio.Finalizado)
-                    throw new InvalidOperationException("Actualización no permitida");
+                    throw new InvalidOperationException("Actualización no permitida ");
 
                 if (criterio.EEstado == EEstadoCriterio.Desarrollo && model.EEstado != EEstadoCriterio.Verificacion)
                     throw new InvalidOperationException("Actualización no permitida");
-
-                //if (criterio.EEstado == EEstadoCriterio.Finalizado && model.EEstado != EEstadoCriterio.Correccion)
-                //    throw new InvalidOperationException("Actualización no permitida agonia");
 
 
 
