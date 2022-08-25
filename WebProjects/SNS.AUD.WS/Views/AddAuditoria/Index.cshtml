@@ -39,17 +39,21 @@
             </div>
         </div>
         <div class="form-group">
-            @Html.LabelFor(model => model.Periodo, "Periodo Vigencia", htmlAttributes: new { @class = "control-label col-md-4" })
+        @Html.LabelFor(model => model.Periodo, "Periodo Vigencia", htmlAttributes: new { @class = "control-label col-md-4" })
             <div class="col-md-8">
-                @Html.DropDownListFor(model => model.Periodo, new SelectList(ViewBag.Periodos, "Id", "Descripcion"), new { @class = "form-control" })
+                <!--@Html.DropDownListFor(model => model.Periodo, new SelectList(ViewBag.Periodos, "Id", "Descripcion"), new { @class = "form-control" })-->
+                @Html.Label(" Semestral ")
             </div>
+    </div>
+ 
+    <div class="form-group">
+        @Html.LabelFor(model => model.FechaInicio, "Periodo Auditar", htmlAttributes: new { @class = "control-label col-md-4" })
+        <div class="col-md-8">
+            <!-- @Html.EditorFor(model => model.FechaInicio)-->
+            @Html.Label(" 01/01/2022 - 30/06/2022 ")
+
         </div>
-        <div class="form-group">
-            @Html.LabelFor(model => model.FechaInicio, "Fecha Inicio Periodo Auditar", htmlAttributes: new { @class = "control-label col-md-4" })
-            <div class="col-md-8">
-                @Html.EditorFor(model => model.FechaInicio)
-            </div>
-        </div>
+    </div
         <div class="form-group">
             <div class="col-md-8 col-md-offset-4">
                 <button type="button" class="btn btn-primary" onclick="AddAuditoriaJS.add.submit()">Guardar</button>
