@@ -29,7 +29,7 @@ namespace SNS.AUD.BLL.DataContracts
         [Required]
         public int IdMunicipio { get; set; }
         [DataMember]
-        [Required]
+        //[Required]
         [DataType(DataType.Date)]
         [DisplayFormat(ApplyFormatInEditMode = true, DataFormatString = "{0:dd/MM/yyyy}")]
         public System.DateTime? FechaInicio { get; set; }
@@ -38,7 +38,7 @@ namespace SNS.AUD.BLL.DataContracts
         [DisplayFormat(ApplyFormatInEditMode = true, DataFormatString = "{0:dd/MM/yyyy}")]
         public System.DateTime FechaFin { get; set; }
         [DataMember]
-        [Required]
+        //[Required]
         public int Periodo { get; set; }
         [DataMember]
         public byte Estado { get; set; }
