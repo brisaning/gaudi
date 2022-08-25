@@ -450,8 +450,11 @@ namespace SNS.AUD.BLL.Adapters
                 model.ForEach(p =>
                 {
                     RegistroXML m = Serializer.DeserializeXml<RegistroXML>(p.RegistroXML);
-                    m.Id = p.Id;
-                    registrosXML.Add(m);
+                    if (p.Activo)
+                    {
+                        m.Id = p.Id;
+                        registrosXML.Add(m);
+                    }
                 });
 
                 List<RegistroGrid> retValue = new List<RegistroGrid>();
