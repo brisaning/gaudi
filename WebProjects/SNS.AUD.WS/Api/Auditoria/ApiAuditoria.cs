@@ -51,12 +51,12 @@ namespace SNS.AUD.WS.Api
             {
                 try
                 {
-                    return AuditoriaAd.Instance.Add(model, UserName);
+                    return AuditoriaAd.Instance.Add(model, UserName);   
                 }
                 catch (Exception ex)
                 {
                     log.Error(ex);
-                    await ThrowExceptionAsync("No se pudo completar la operación", ex);
+                    await ThrowExceptionAsync("Por favor verificar, ya existe una auditoria con la selección actual", ex);
                 }
             }
             else

@@ -116,12 +116,12 @@ namespace SNS.AUD.BLL.Adapters
                 }
                 if (!cd.Muestra)
                 {
-                    if ((cd.EEstado == EEstadoConjuntoDatos.Finalizado || cd.EEstado == EEstadoConjuntoDatos.Correccion || cd.EEstado == EEstadoConjuntoDatos.Muestreo) && model.EEstado != EEstadoConjuntoDatos.Finalizado)
+                    if (((cd.EEstado == EEstadoConjuntoDatos.Finalizado || cd.EEstado == EEstadoConjuntoDatos.Correccion || cd.EEstado == EEstadoConjuntoDatos.Muestreo) && model.EEstado != EEstadoConjuntoDatos.Finalizado)
                         throw new InvalidOperationException("Actualización no permitida");
                 }
                 else
                 {
-                    if ((cd.EEstado == EEstadoConjuntoDatos.Muestreo || cd.EEstado == EEstadoConjuntoDatos.Correccion) && model.EEstado != EEstadoConjuntoDatos.Verificacion)
+                    if ((cd.EEstado == EEstadoConjuntoDatos.Finalizado || cd.EEstado == EEstadoConjuntoDatos.Muestreo || cd.EEstado == EEstadoConjuntoDatos.Correccion) && model.EEstado != EEstadoConjuntoDatos.Verificacion)
                         throw new InvalidOperationException("Actualización no permitida");
                 }
 

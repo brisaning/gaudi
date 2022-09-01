@@ -1,18 +1,20 @@
 ﻿@model IEnumerable<SNS.AUD.BLL.DataContracts.AuditoriaItemDC>
 @using SNS.AUD.BLL.Enums
 
-@(Html
+
+    @(Html
     .Grid(Model)
     .Build(columns =>
     {
         columns.Add(model => model.Id).Css("hidden");
+        columns.Add(model => model.UsuarioReg).Titled("Código");
         columns.Add(model => model.Nit).Titled("Nit");
         columns.Add(model => model.RazonSocial).Titled("RazonSocial");
         columns.Add(model => model.Departamento).Titled("Departamento");
         columns.Add(model => model.Municipio).Titled("Municipio");
+        columns.Add(model => model.FechaReg).Titled("FechaCreacion").Formatted("{0: dd/MM/yyyy}");
         columns.Add(model => model.FechaInicio).Titled("FechaInicio").Formatted("{0: dd/MM/yyyy}");
         columns.Add(model => model.FechaFin).Titled("FechaFin").Formatted("{0: dd/MM/yyyy}");
-        columns.Add(model => model.FechaReg).Titled("FechaCreacion").Formatted("{0: dd/MM/yyyy}");
         columns.Add(model => "<div class=\'" + model.FEstado + "'>&nbsp;</div>").Encoded(false).Css("tight");
         columns.Add(model => model.FEstado).Titled("Estado").Encoded(false).RenderedAs(x =>
         {
@@ -51,44 +53,44 @@
     .Sortable()
 )
 
-<style>
+    <style>
 
-    .Desarrollo {
-        background-color: #0F52BA;
-        min-width: 15px;
-        border-radius: 50%;
-    }
+        .Desarrollo {
+            background-color: #0F52BA;
+            min-width: 15px;
+            border-radius: 50%;
+        }
 
-    .Verificacion {
-        background-color: #FEDC56;
-        min-width: 15px;
-        border-radius: 50%;
-    }
+        .Verificacion {
+            background-color: #FEDC56;
+            min-width: 15px;
+            border-radius: 50%;
+        }
 
-    .Correccion {
-        background-color: #FA8128;
-        min-width: 15px;
-        border-radius: 50%;
-    }
+        .Correccion {
+            background-color: #FA8128;
+            min-width: 15px;
+            border-radius: 50%;
+        }
 
-    .Cancelada {
-        background-color: #FF2800;
-        min-width: 15px;
-        border-radius: 50%;
-    }
+        .Cancelada {
+            background-color: #FF2800;
+            min-width: 15px;
+            border-radius: 50%;
+        }
 
-    .Finalizada {
-        background-color: forestgreen;
-        min-width: 15px;
-        border-radius: 50%;
-    }
+        .Finalizada {
+            background-color: forestgreen;
+            min-width: 15px;
+            border-radius: 50%;
+        }
 
-    .tight {
-        max-width: 25px;
-        border-right-style: none !important;
-    }
+        .tight {
+            max-width: 25px;
+            border-right-style: none !important;
+        }
 
-    .tightleft {
-        border-left-style: none !important;
-    }
-</style>
+        .tightleft {
+            border-left-style: none !important;
+        }
+    </style>
