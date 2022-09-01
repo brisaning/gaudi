@@ -26,6 +26,7 @@
           <Property Name="UsuarioMod" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="EquipoAuditor" Type="nvarchar" MaxLength="500" Nullable="false" />
           <Property Name="Responsable" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="CodigoAuditoria" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
         </EntityType>
         <EntityType Name="AuditoriaArchivos">
           <Key>
@@ -150,7 +151,7 @@
           <Property Name="UsuarioReg" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="FechaMod" Type="datetime" Nullable="false" />
           <Property Name="UsuarioMod" Type="varchar" MaxLength="100" Nullable="false" />
-        </EntityType>
+        </EntityType>       
         <EntityType Name="CfgEstandar">
           <Key>
             <PropertyRef Name="Id" />
@@ -178,7 +179,7 @@
           <Property Name="UsuarioReg" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="FechaMod" Type="datetime" Nullable="false" />
           <Property Name="UsuarioMod" Type="varchar" MaxLength="100" Nullable="false" />
-        </EntityType>
+        </EntityType>        
         <EntityType Name="CfgMuestra">
           <Key>
             <PropertyRef Name="Id" />
@@ -191,6 +192,23 @@
           <Property Name="UsuarioReg" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="FechaMod" Type="datetime" Nullable="false" />
           <Property Name="UsuarioMod" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CfgPeriodo">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="Codigo" Type="int" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="FechaInicialCorte" Type="datetime" Nullable="false" />
+          <Property Name="FechaFinalCorte" Type="datetime" Nullable="false" />
+          <Property Name="Vigencia" Type="int" Nullable="false" />
+          <Property Name="Activo" Type="bit" Nullable="false" />
+          <Property Name="Periodicidad" Type="int" Nullable="false" />
+          <Property Name="UsuarioCreacion" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="FechaCreacion" Type="datetime" Nullable="false" />
+          <Property Name="UsuarioModificacion" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="FechaModificacion" Type="datetime" Nullable="false" />
         </EntityType>
         <EntityType Name="CfgPlantilla">
           <Key>
@@ -1232,6 +1250,7 @@
           <EntitySet Name="CfgEstandar" EntityType="Self.CfgEstandar" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="CfgHallazgo" EntityType="Self.CfgHallazgo" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="CfgMuestra" EntityType="Self.CfgMuestra" Schema="AUD" store:Type="Tables" />
+          <EntitySet Name="CfgPeriodo" EntityType="Self.CfgPeriodo" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="CfgPlantilla" EntityType="Self.CfgPlantilla" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="CfgRangoMuestra" EntityType="Self.CfgRangoMuestra" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="CfgTipoDato" EntityType="Self.CfgTipoDato" Schema="AUD" store:Type="Tables" />
@@ -1261,7 +1280,7 @@
           <EntitySet Name="Validacion" EntityType="Self.Validacion" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="GnVigilado" EntityType="Self.GnVigilado" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TrSubTipoVigilado" EntityType="Self.TrSubTipoVigilado" Schema="dbo" store:Type="Tables" />
-          <AssociationSet Name="FK_Auditoria_Auditado" Association="Self.FK_Auditoria_Auditado">
+            <AssociationSet Name="FK_Auditoria_Auditado" Association="Self.FK_Auditoria_Auditado">
             <End Role="GnVigilado" EntitySet="GnVigilado" />
             <End Role="Auditoria" EntitySet="Auditoria" />
           </AssociationSet>
@@ -1735,6 +1754,7 @@
             <End Role="TipoArchivo" EntitySet="TipoArchivo" />
             <End Role="AuditoriaArchivos" EntitySet="AuditoriaArchivos" />
           </AssociationSet>
+          <EntitySet Name="CfgPeriodo" EntityType="Model.CfgPeriodo" />
           </EntityContainer>
         <ComplexType Name="Vigilado">
           <Property Type="String" Name="UserId" Nullable="false" MaxLength="128" />
@@ -2999,6 +3019,7 @@
           <Property Name="EquipoAuditor" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="Responsable" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="AuditoriaArchivos" Relationship="Model.FK_AuditoriaArchivos_IdAuditoria" FromRole="Auditoria" ToRole="AuditoriaArchivos" />
+          <Property Name="CodigoAuditoria" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
         </EntityType>
         <Association Name="FK_Auditoria_Auditado">
           <End Type="Model.GnVigilado" Role="GnVigilado" Multiplicity="1" />
@@ -3140,7 +3161,24 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        </Schema>
+        <EntityType Name="CfgPeriodo">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Guid" Nullable="false" />
+          <Property Name="Codigo" Type="Int32" Nullable="false" />
+          <Property Name="Nombre" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="FechaInicialCorte" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="FechaFinalCorte" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Vigencia" Type="Int32" Nullable="false" />
+          <Property Name="Activo" Type="Boolean" Nullable="false" />
+          <Property Name="Periodicidad" Type="Int32" Nullable="false" />
+          <Property Name="UsuarioCreacion" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="FechaCreacion" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UsuarioModificacion" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="FechaModificacion" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+     </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
@@ -3831,6 +3869,7 @@
           <EntitySetMapping Name="Auditoria">
             <EntityTypeMapping TypeName="Model.Auditoria">
               <MappingFragment StoreEntitySet="Auditoria">
+                <ScalarProperty Name="CodigoAuditoria" ColumnName="CodigoAuditoria" />
                 <ScalarProperty Name="Responsable" ColumnName="Responsable" />
                 <ScalarProperty Name="EquipoAuditor" ColumnName="EquipoAuditor" />
                 <ScalarProperty Name="UsuarioMod" ColumnName="UsuarioMod" />
@@ -3903,6 +3942,24 @@
                 <ScalarProperty Name="Nombre" ColumnName="Nombre" />
                 <ScalarProperty Name="IdTipoArchivo" ColumnName="IdTipoArchivo" />
                 <ScalarProperty Name="IdAuditoria" ColumnName="IdAuditoria" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CfgPeriodo">
+            <EntityTypeMapping TypeName="Model.CfgPeriodo">
+              <MappingFragment StoreEntitySet="CfgPeriodo">
+                <ScalarProperty Name="FechaModificacion" ColumnName="FechaModificacion" />
+                <ScalarProperty Name="UsuarioModificacion" ColumnName="UsuarioModificacion" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+                <ScalarProperty Name="UsuarioCreacion" ColumnName="UsuarioCreacion" />
+                <ScalarProperty Name="Periodicidad" ColumnName="Periodicidad" />
+                <ScalarProperty Name="Activo" ColumnName="Activo" />
+                <ScalarProperty Name="Vigencia" ColumnName="Vigencia" />
+                <ScalarProperty Name="FechaFinalCorte" ColumnName="FechaFinalCorte" />
+                <ScalarProperty Name="FechaInicialCorte" ColumnName="FechaInicialCorte" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
