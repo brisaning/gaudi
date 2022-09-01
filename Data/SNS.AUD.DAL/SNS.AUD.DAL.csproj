@@ -110,6 +110,9 @@
     <Compile Include="Model\CfgMuestra.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
+    <Compile Include="Model\CfgPeriodo.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
     <Compile Include="Model\CfgPlantilla.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
