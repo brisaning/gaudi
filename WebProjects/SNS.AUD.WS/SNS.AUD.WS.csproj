@@ -236,6 +236,7 @@
     <Compile Include="Api\Config\ApiCfgHallazgo.cs" />
     <Compile Include="Api\Config\ApiCfgMuestra.cs" />
     <Compile Include="Api\Auditoria\ApiConjuntoDatos.cs" />
+    <Compile Include="Api\Config\ApiCfgPeriodo.cs" />
     <Compile Include="Api\Config\ApiCfgRangoMuestra.cs" />
     <Compile Include="Api\Config\ApiCfgColumnaMuestra.cs" />
     <Compile Include="Api\General\ApiMunicipio.cs" />
@@ -301,6 +302,7 @@
     <Compile Include="Controllers\Config\CfgBateriaController.cs" />
     <Compile Include="Controllers\Config\CfgComponenteController.cs" />
     <Compile Include="Controllers\Config\CfgHallazgoController.cs" />
+    <Compile Include="Controllers\Config\CfgPeriodoController.cs" />
     <Compile Include="Controllers\Config\CfgRangoMuestraController.cs" />
     <Compile Include="Controllers\Config\CfgColumnaMuestraController.cs" />
     <Compile Include="Controllers\Config\CfgMuestraController.cs" />
@@ -611,6 +613,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Views\CfgPeriodo\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff2" />

@@ -444,4 +444,18 @@ namespace SNS.AUD.BLL.DataContracts
         // Extension
         [DataMember] public string Columna { get; set; }
     }
+    [DataContract]
+    public class CfgPeriodoDC
+    {
+        [DataMember] public System.Guid Id { get; set; }
+        [DataMember] public int Codigo { get; set; }
+        [DataMember] public string Nombre { get; set; }
+        [DataMember] public System.DateTime FechaInicialCorte { get; set; }
+        [DataMember] public System.DateTime FechaFinalCorte { get; set; }
+        [DataMember] public int Vigencia { get; set; }
+        [DataMember] public bool Activo { get; set; }
+        [DataMember] public int Periodicidad { get; set; }
+        [DataMember] public string UsuarioModificacion { get; set; }
+        [DataMember] public System.DateTime FechaModificacion { get; set; }
+    }
 }
