@@ -14,6 +14,7 @@ namespace SNS.AUD.DAL.Model
     
     public partial class CfgPeriodo
     {
+
         public System.Guid Id { get; set; }
         public int Codigo { get; set; }
         public string Nombre { get; set; }

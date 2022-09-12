@@ -8,7 +8,7 @@ using System.Web.Http;
 namespace SNS.AUD.WS.Api.Config
 {
     [Route("Api/CfgPeriodo")]
-    public class ApiCfgPeriodo : MasterApi
+    public class ApiCfgPeriodoController : MasterApi
     {
         [HttpGet]
         public async Task<List<CfgPeriodoDC>> GetList()
@@ -65,7 +65,7 @@ namespace SNS.AUD.WS.Api.Config
             return null;
         }
         [HttpPost]
-        [Route("Api/CfgPeriodo/Edit")]
+        [Route("Api/CfgPeriodo/Edit")]        
         [AuthorizationFilter]
         public async Task<CfgPeriodoDC> Edit(CfgPeriodoDC model)
         {

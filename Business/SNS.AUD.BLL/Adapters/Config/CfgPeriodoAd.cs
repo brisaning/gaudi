@@ -78,12 +78,13 @@ namespace SNS.AUD.BLL.Adapters
                 CfgPeriodo toAdd = new CfgPeriodo()
                 {
                     Id = CfgPeriodo.Id = Guid.NewGuid(),
+                    Codigo= (int)CfgPeriodo.Codigo,
                     Nombre = CfgPeriodo.Nombre,
                     FechaInicialCorte= CfgPeriodo.FechaInicialCorte,
                     FechaFinalCorte= CfgPeriodo.FechaFinalCorte,
                     Vigencia= CfgPeriodo.Vigencia,                    
                     Activo = true,
-                    Periodicidad = CfgPeriodo.Periodicidad,
+                    Periodicidad = (int)CfgPeriodo.Periodicidad,
                     UsuarioCreacion = username,
                     FechaCreacion = DateTime.Now,
                     UsuarioModificacion = username,
@@ -104,24 +105,25 @@ namespace SNS.AUD.BLL.Adapters
                 throw;
             }
         }
-        public async Task<CfgPeriodoDC> Update(CfgPeriodoDC CfgPeriodo, string username)
+        public async Task<CfgPeriodoDC> Update(CfgPeriodoDC model, string username)
         {
             try
             {
                 CfgPeriodo toUpdate = null;
                 using (AUDEntities db = new AUDEntities())
                 {
-                    toUpdate = await db.CfgPeriodo.FindAsync(CfgPeriodo.Id);
+                    toUpdate = await db.CfgPeriodo.FindAsync(model.Id);
 
                     if (toUpdate == null)
                         throw new InvalidOperationException();
 
-                        toUpdate.Nombre = CfgPeriodo.Nombre;
-                        toUpdate.FechaInicialCorte = CfgPeriodo.FechaInicialCorte;
-                        toUpdate.FechaFinalCorte = CfgPeriodo.FechaFinalCorte;
-                        toUpdate.Vigencia = CfgPeriodo.Vigencia;
-                        toUpdate.Activo = true;
-                        toUpdate.Periodicidad = CfgPeriodo.Periodicidad;
+                        toUpdate.Codigo = (int)model.Codigo;
+                        toUpdate.Nombre = model.Nombre;
+                        toUpdate.FechaInicialCorte = model.FechaInicialCorte;
+                        toUpdate.FechaFinalCorte = model.FechaFinalCorte;
+                        toUpdate.Vigencia = model.Vigencia;
+                        toUpdate.Activo = model.Activo;
+                        toUpdate.Periodicidad =(int)model.Periodicidad;
                         toUpdate.UsuarioModificacion = username;
                         toUpdate.FechaModificacion = DateTime.Now;
 

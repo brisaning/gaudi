@@ -428,6 +428,7 @@
     <Content Include="Scripts\MvcGrid\mvc-grid.js" />
     <Content Include="Scripts\site.js" />
     <Content Include="Scripts\Views\CfgComponenteJS.js" />
+    <Content Include="Scripts\Views\CfgPeriodoJS.js" />
     <Content Include="Scripts\Views\VerificacionJS.js" />
     <Content Include="Scripts\Views\AuditoriaJS.js" />
     <Content Include="Scripts\Views\ConjuntoDatos.js" />
@@ -610,10 +611,13 @@
     <Content Include="Views\Auditoria\_AuditoriaFirmadoGrid.cshtml" />
     <Content Include="Views\Auditoria\AuditoriaArchivos.cshtml" />
     <Content Include="Views\Auditoria\_AuditoriaArchivosGrid.cshtml" />
+    <Content Include="Views\CfgPeriodo\Add.cshtml" />
+    <Content Include="Views\CfgPeriodo\Index.cshtml" />
+    <Content Include="Views\CfgPeriodo\_CfgPeriodoGrid.cshtml" />
+    <Content Include="Views\CfgPeriodo\Edit.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Views\CfgPeriodo\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff2" />
