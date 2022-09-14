@@ -2281,6 +2281,7 @@
           <Property Type="String" Name="RazonSocial" Nullable="false" MaxLength="200" />
           <Property Type="DateTime" Name="FechaInicio" Nullable="false" Precision="23" />
           <Property Type="DateTime" Name="FechaFin" Nullable="false" Precision="23" />
+          <Property Type="Int32" Name="CodigoAuditoria" Nullable="false" />
         </ComplexType>
         <EntityType Name="GnVigilado">
           <Key>
@@ -2850,6 +2851,7 @@
           <Property Type="String" Name="Auditado" Nullable="false" MaxLength="217" />
           <Property Type="String" Name="Departamento" Nullable="false" MaxLength="50" />
           <Property Type="String" Name="Municipio" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="CodigoAuditoria" Nullable="false" />
         </ComplexType>
         <EntityType Name="CfgCriterio">
           <Key>

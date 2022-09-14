@@ -60,6 +60,9 @@ namespace SNS.AUD.BLL.DataContracts
         [Required]
         [DataType(DataType.Text)]
         public string Responsable { get; set; }
+        [DataMember]
+        public int CodigoAuditoria { get; set; } 
+       
         //Extension
         public string Auditor { get; set; }
         public string TipoAuditoria { get; set; }
@@ -382,6 +385,8 @@ namespace SNS.AUD.BLL.DataContracts
         public System.DateTime FechaInicio { get; set; }
         [DataMember]
         public System.DateTime FechaFin { get; set; }
+        [DataMember]
+        public int CodigoAuditoria { get; set; }
         //Extension
         public EEstadoAuditoria EEstado { get { return (EEstadoAuditoria)Estado; } }
         public string FEstado { get { return EEstado.ToString(); } }
@@ -559,6 +564,8 @@ namespace SNS.AUD.BLL.DataContracts
         public string Departamento { get; set; }
         [DataMember]
         public string Municipio { get; set; }
+        [DataMember]
+        public int  CodigoAuditoria { get; set; }
         public EEstadoAuditoria EEstado { get { return (EEstadoAuditoria)Estado; } }
         public string FEstado { get { return EEstado.ToString(); } }
     }
