@@ -1,0 +1,24 @@
+
+@using NonFactors.Mvc.Grid
+<h3>Configuración Periodos</h3>
+
+<div class="col-md-12">
+    <h3>Periodos</h3>
+    <div class="col-md-12">
+        <div class="btn-group pull-right" role="group">
+            <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="CfgPeriodoJS.add.open();">
+                <span class="glyphicon glyphicon-plus"></span>
+            </button>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <hr />
+        @Html.AjaxGrid(Url.Action("CfgPeriodoGrid"), new { id = "CfgPeriodoGrid" })
+    </div>
+</div>
+<script src="~/Scripts/Views/CfgPeriodoJS.js"></script>
+<script>    
+    CfgPeriodoJS.add.url = "@Url.Action("Add", "CfgPeriodo")";
+    CfgPeriodoJS.edit.url = "@Url.Action("Edit", "CfgPeriodo")";
+    CfgPeriodoJS.initDatePicker(null);
+</script>

@@ -1,15 +1,19 @@
 ﻿@model IEnumerable<SNS.AUD.BLL.DataContracts.AuditoriasVerDC>
 @using SNS.AUD.BLL.Enums
+
+
 @(Html
     .Grid(Model)
     .Build(columns =>
     {
         columns.Add(model => model.Id).Css("hidden");
+        columns.Add(model => model.CodigoAuditoria).Titled("Código");
         columns.Add(model => model.TipoAuditoria).Titled("Tipo");
         columns.Add(model => model.Auditor).Titled("Auditor");
         columns.Add(model => model.Auditado).Titled("Auditado");
         columns.Add(model => model.Departamento).Titled("Departamento");
         columns.Add(model => model.Municipio).Titled("Municipio");
+        columns.Add(model => model.FechaReg).Titled("FechaCreacion").Formatted("{0: dd/MM/yyyy}");
         columns.Add(model => model.FechaInicio).Titled("FechaInicio").Formatted("{0: dd/MM/yyyy}");
         columns.Add(model => model.FechaFin).Titled("FechaFin").Formatted("{0: dd/MM/yyyy}");
         columns.Add(model => "<div class=\'"+ model.FEstado + "'>&nbsp;</div>").Encoded(false).Css("tight");

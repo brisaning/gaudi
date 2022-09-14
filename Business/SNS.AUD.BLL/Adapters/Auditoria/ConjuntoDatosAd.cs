@@ -28,6 +28,7 @@ namespace SNS.AUD.BLL.Adapters
             MapperConfiguration EvalConjuntoDatosConfig = new MapperConfiguration(cfg => cfg.CreateMap<EvalConjunto, EvalConjuntoDC>());
             EvalMap = EvalConjuntoDatosConfig.CreateMapper();
         }
+      
         public static ConjuntoDatosAd Instance
         {
             get
@@ -101,13 +102,18 @@ namespace SNS.AUD.BLL.Adapters
             try
             {
                 ConjuntoDatosDC cd = await ConjuntoDatosAd.Instance.GetById(model.Id);
-                CriterioDC criterio = await CriterioAd.Instance.GetById(cd.IdCriterio);
+                    CriterioDC criterio = await CriterioAd.Instance.GetById(cd.IdCriterio);
+                AuditoriaDC audi = await AuditoriaAd.Instance.GetByConjuntoDatosId(model.Id);
                 //Flujos Permitidos
                 if (cd.EEstado == model.EEstado)
                     throw new InvalidOperationException("Actualización no permitida");
 
                 if (criterio.EEstado == EEstadoCriterio.Verificacion && model.EEstado != EEstadoConjuntoDatos.Finalizado && model.EEstado != EEstadoConjuntoDatos.Correccion)
                     throw new InvalidOperationException("Actualización no permitida");
+
+                if (audi.EEstado==EEstadoAuditoria.Desarrollo && criterio.EEstado == EEstadoCriterio.Verificacion && model.EEstado != EEstadoConjuntoDatos.Verificacion )
+                    throw new InvalidOperationException("Actualización no permitida");
+
 
                 if (!cd.Muestra)
                 {
@@ -116,14 +122,15 @@ namespace SNS.AUD.BLL.Adapters
                 }
                 if (!cd.Muestra)
                 {
-                    if ((cd.EEstado == EEstadoConjuntoDatos.Finalizado || cd.EEstado == EEstadoConjuntoDatos.Correccion || cd.EEstado == EEstadoConjuntoDatos.Muestreo) && model.EEstado != EEstadoConjuntoDatos.Finalizado)
+                    if (((cd.EEstado == EEstadoConjuntoDatos.Finalizado || cd.EEstado == EEstadoConjuntoDatos.Correccion || cd.EEstado == EEstadoConjuntoDatos.Muestreo) && model.EEstado != EEstadoConjuntoDatos.Finalizado)
                         throw new InvalidOperationException("Actualización no permitida");
                 }
                 else
                 {
-                    if ((cd.EEstado == EEstadoConjuntoDatos.Muestreo || cd.EEstado == EEstadoConjuntoDatos.Correccion) && model.EEstado != EEstadoConjuntoDatos.Verificacion)
+                    if ((cd.EEstado == EEstadoConjuntoDatos.Finalizado || cd.EEstado == EEstadoConjuntoDatos.Muestreo || cd.EEstado == EEstadoConjuntoDatos.Correccion) && model.EEstado != EEstadoConjuntoDatos.Verificacion)
                         throw new InvalidOperationException("Actualización no permitida");
                 }
+               
 
                 if ((cd.EEstado == EEstadoConjuntoDatos.Desarrollo || cd.EEstado == EEstadoConjuntoDatos.Correccion) && !cd.Muestra)
                     await EvalConjuntoDatos(cd, username);
@@ -450,8 +457,11 @@ namespace SNS.AUD.BLL.Adapters
                 model.ForEach(p =>
                 {
                     RegistroXML m = Serializer.DeserializeXml<RegistroXML>(p.RegistroXML);
-                    m.Id = p.Id;
-                    registrosXML.Add(m);
+                    if (p.Activo)
+                    {
+                        m.Id = p.Id;
+                        registrosXML.Add(m);
+                    }
                 });
 
                 List<RegistroGrid> retValue = new List<RegistroGrid>();

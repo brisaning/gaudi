@@ -10,6 +10,7 @@ namespace SNS.AUD.BLL.Enums
         Correccion = 3,
         Cancelada = 4,
         Finalizada = 5,
+        FinalizacionSNS = 6,
     }
     public enum EEstadoCriterio
     {
@@ -17,14 +18,16 @@ namespace SNS.AUD.BLL.Enums
         Verificacion = 2,
         Correccion = 3,
         Finalizado = 5,
+    
     }
     public enum EEstadoConjuntoDatos
     {
         Desarrollo = 1,
         Verificacion = 2,
-        Correccion = 3,
+        Correccion = 3, 
         Muestreo = 4,
         Finalizado = 5,
+        FinalizadoSNS = 6,
     }
     public enum ETipoDato
     {
@@ -50,7 +53,7 @@ namespace SNS.AUD.BLL.Enums
         //Mensual = 1,
         //[Description("Trimestral")]
         //Trimestral = 3,
-        [Description("Semestral")]
+        [Description("Semestral")  ]
         Semestral = 6,
         [Description("Anual")]
         Anual = 12,
