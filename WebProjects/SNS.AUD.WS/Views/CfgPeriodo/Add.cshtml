@@ -1,0 +1,60 @@
+@model SNS.AUD.BLL.DataContracts.CfgPeriodoDC
+
+<div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Agregar Periodo</h4>
+    </div>
+    <div class="modal-body">
+        <form id="AddForm" class="form-horizontal" onsubmit="return CfgPeriodoJS.add.onSubmit()">
+            <div class="form-group">
+                @Html.LabelFor(model => model.Periodicidad, "Periodicidad", htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.EnumDropDownListFor(model => model.Periodicidad, "---", new { @class = "form-control" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Codigo, "Codigo", htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.EnumDropDownListFor(model => model.Codigo, "---", new { @class = "form-control" })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Nombre, htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Vigencia, "Vigencia", htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @* @Html.DropDownListFor(model => model.Vigencia, new SelectList(ViewBag.years), new { @class = "form-control", @onchange = "CfgPeriodoJS.load(this);" })*@
+                    @Html.EditorFor(model => model.Vigencia, new { htmlAttributes = new { @class = "form-control", @maxlength = "4" } })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.FechaInicialCorte, htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.EditorFor(model => model.FechaInicialCorte,new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.FechaFinalCorte, htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.EditorFor(model => model.FechaFinalCorte, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            </div>
+           
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="CfgPeriodoJS.add.submit()">Guardar</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+    </div>
+</div>
+<script>
+    
+    CfgPeriodoJS.add.apiUrl = '@((string)ViewBag.ApiUrl)';
+    CfgPeriodoJS.add.apiToken = '@((string)ViewBag.ApiToken)';
+    CfgPeriodoJS.initDatePicker(null);
+</script>

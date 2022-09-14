@@ -53,7 +53,7 @@ namespace SNS.AUD.BLL.Enums
         //Mensual = 1,
         //[Description("Trimestral")]
         //Trimestral = 3,
-        [Description("Semestral")]
+        [Description("Semestral")  ]
         Semestral = 6,
         [Description("Anual")]
         Anual = 12,
