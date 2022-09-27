@@ -95,7 +95,8 @@
         <EntityTypeShape EntityType="Model.AuditoriaArchivos" Width="1.5" PointX="5.25" PointY="15.75" />
         <AssociationConnector Association="Model.FK_AuditoriaArchivos_IdAuditoria" />
         <AssociationConnector Association="Model.FK_AuditoriaArchivos_IdTipoArchivo" />
-        </Diagram>
+        <EntityTypeShape EntityType="Model.CfgPeriodo" Width="1.5" PointX="8.75" PointY="6.75" />
+              </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
 </edmx:Edmx>

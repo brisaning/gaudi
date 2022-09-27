@@ -79,6 +79,7 @@
     <Compile Include="Adapters\Config\CfgColumnaMuestraAd.cs" />
     <Compile Include="Adapters\Config\CfgComponenteAd.cs" />
     <Compile Include="Adapters\Config\CfgHallazgoAd.cs" />
+    <Compile Include="Adapters\Config\CfgPeriodoAd.cs" />
     <Compile Include="Adapters\Config\CfgRangoMuestraAd.cs" />
     <Compile Include="Adapters\Config\CfgMuestraAd.cs" />
     <Compile Include="Adapters\Config\CfgPlantillaAd.cs" />
