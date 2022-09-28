@@ -15,6 +15,10 @@
         <form id="RegistroForm" class="form-horizontal">
             @Html.HiddenFor(model => model.Id)
             @Html.HiddenFor(model => model.IdConjuntoDatos)
+            <!-- Ajuste para mantener la informacion de Activo y Orden de Conjunt de Datos Devops 2967 -->
+            @Html.HiddenFor(model => model.Activo)
+            @Html.HiddenFor(model => model.Orden)
+            <!-- Fin Ajuste -->
             @foreach (var col in Model.Columnas)
             {
                 if (col.Tipo == SNS.AUD.BLL.Enums.ETipoDato.Municipio)
