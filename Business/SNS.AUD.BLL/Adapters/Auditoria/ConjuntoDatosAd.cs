@@ -108,10 +108,13 @@ namespace SNS.AUD.BLL.Adapters
                 if (cd.EEstado == model.EEstado)
                     throw new InvalidOperationException("Actualización no permitida");
 
-                if (criterio.EEstado == EEstadoCriterio.Verificacion && model.EEstado != EEstadoConjuntoDatos.Finalizado && model.EEstado != EEstadoConjuntoDatos.Correccion)
-                    throw new InvalidOperationException("Actualización no permitida");
+           //     if (criterio.EEstado == EEstadoCriterio.Verificacion && model.EEstado != EEstadoConjuntoDatos.Finalizado && model.EEstado != EEstadoConjuntoDatos.Correccion)
+           //         throw new InvalidOperationException("Actualización no permitida");
 
                 if (audi.EEstado==EEstadoAuditoria.Desarrollo && criterio.EEstado == EEstadoCriterio.Verificacion && model.EEstado != EEstadoConjuntoDatos.Verificacion )
+                    throw new InvalidOperationException("Actualización no permitida");
+
+                if (audi.EEstado == EEstadoAuditoria.Verificacion && criterio.EEstado == EEstadoCriterio.Verificacion && cd.UsuarioReg == username)
                     throw new InvalidOperationException("Actualización no permitida");
 
 
@@ -123,7 +126,7 @@ namespace SNS.AUD.BLL.Adapters
                 if (!cd.Muestra)
                 {
                     if (((cd.EEstado == EEstadoConjuntoDatos.Finalizado || cd.EEstado == EEstadoConjuntoDatos.Correccion || cd.EEstado == EEstadoConjuntoDatos.Muestreo) && model.EEstado != EEstadoConjuntoDatos.Finalizado)
-                        throw new InvalidOperationException("Actualización no permitida");
+               throw new InvalidOperationException("Actualización no permitida");
                 }
                 else
                 {
@@ -335,7 +338,7 @@ namespace SNS.AUD.BLL.Adapters
 
                     toUpdate.Orden = model.Orden;
                     toUpdate.RegistroXML = Serializer.SerializeToXml(model);
-                    toUpdate.Activo = model.Activo;
+                    toUpdate.Activo = true;
                     toUpdate.UsuarioMod = username;
                     toUpdate.FechaMod = DateTime.Now;
                     await db.SaveChangesAsync(username);
