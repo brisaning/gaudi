@@ -122,7 +122,7 @@ namespace SNS.AUD.BLL.Adapters
                 }
                 if (!cd.Muestra)
                 {
-                    if (((cd.EEstado == EEstadoConjuntoDatos.Finalizado || cd.EEstado == EEstadoConjuntoDatos.Correccion || cd.EEstado == EEstadoConjuntoDatos.Muestreo) && model.EEstado != EEstadoConjuntoDatos.Finalizado)
+                    if (((cd.EEstado == EEstadoConjuntoDatos.Finalizado || cd.EEstado == EEstadoConjuntoDatos.Correccion || cd.EEstado == EEstadoConjuntoDatos.Muestreo) && model.EEstado != EEstadoConjuntoDatos.Finalizado))
                         throw new InvalidOperationException("Actualización no permitida");
                 }
                 else
