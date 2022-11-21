@@ -232,6 +232,10 @@ namespace SNS.AUD.BLL.Adapters
                 if (aud.EEstado == Enums.EEstadoAuditoria.Desarrollo && model.EEstado != Enums.EEstadoAuditoria.Verificacion)
                     throw new InvalidOperationException("Actualización no permitida");
 
+                if (aud.EEstado == Enums.EEstadoAuditoria.Finalizada)
+                    throw new InvalidOperationException("Actualización no permitida");
+
+
                 if (aud.EEstado == Enums.EEstadoAuditoria.Verificacion && model.EEstado != Enums.EEstadoAuditoria.Finalizada)
                     throw new InvalidOperationException("Actualización no permitida");
 
