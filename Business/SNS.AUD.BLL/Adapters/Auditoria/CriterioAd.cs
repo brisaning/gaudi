@@ -117,7 +117,8 @@ namespace SNS.AUD.BLL.Adapters
                 if (criterio.EEstado == EEstadoCriterio.Desarrollo && model.EEstado != EEstadoCriterio.Verificacion)
                     throw new InvalidOperationException("Actualización no permitida");
 
-
+                if (criterio.EEstado == EEstadoCriterio.Finalizado)
+                    throw new InvalidOperationException("Actualización no permitida ");
 
                 List<ConjuntoDatosDC> cd = await ConjuntoDatosAd.Instance.GetList(model.Id);
 

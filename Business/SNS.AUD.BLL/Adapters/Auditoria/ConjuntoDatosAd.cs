@@ -116,6 +116,8 @@ namespace SNS.AUD.BLL.Adapters
 
                 if (audi.EEstado == EEstadoAuditoria.Verificacion && criterio.EEstado == EEstadoCriterio.Verificacion && cd.UsuarioReg == username)
                     throw new InvalidOperationException("Actualización no permitida");
+                if (audi.EEstado == EEstadoAuditoria.Finalizada)
+                    throw new InvalidOperationException("Actualización no permitida");
 
 
                 if (!cd.Muestra)
