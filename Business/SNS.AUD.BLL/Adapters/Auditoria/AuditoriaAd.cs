@@ -106,7 +106,7 @@ namespace SNS.AUD.BLL.Adapters
                 throw;
             }
         }
-        public AuditoriaDC Add(AuditoriaDC model, string username)
+        public async Task<AuditoriaDC> Add(AuditoriaDC model, string username)
         {
             try
             {
@@ -114,41 +114,59 @@ namespace SNS.AUD.BLL.Adapters
                 Auditoria result = null;
 
                 DateTime Fechahoy = DateTime.Now;
-                /// se deja temporalmente por tema prioritario productivo.
-                model.Periodo = (int)Enums.EPeriodicidad.Semestral;
-                model.FechaInicio = DateTime.ParseExact("01/01/2022", "dd/MM/yyyy", null); 
-                model.FechaFin = DateTime.ParseExact("30/06/2022", "dd/MM/yyyy", null);
 
-                //if (model.FechaInicio > Fechahoy)
-                //    throw new InvalidOperationException("La fecha inicio de la auditoría no puede ser mayor a la fecha actual.");
+                List<CfgPeriodoDC> Periodos = await CfgPeriodoAd.Instance.GetList();
 
-                //var RangoInicio = new DateTime(DateTime.Now.Year - 1, 1, 1).ToString("dd/MM/yyyy");
-                //if (model.FechaInicio < new DateTime(DateTime.Now.Year - 1, 1, 1))
-                //    throw new InvalidOperationException($"La fecha inicio de la auditoría no puede ser menor a {RangoInicio}.");
-
-                //model.FechaInicio = new DateTime(model.FechaInicio.Value.Year, model.FechaInicio.Value.Month, 1);
-
-                //switch (model.EPeriodo)
-                //{
-                //    //case Enums.EPeriodicidad.Mensual:
-                //    //    model.FechaFin = model.FechaInicio.Value.AddMonths(1).AddDays(-1);
-                //    //    break;
-                //    //case Enums.EPeriodicidad.Trimestral:
-                //    //    model.FechaFin = model.FechaInicio.Value.AddMonths(3).AddDays(-1);
-                //    //    break;
-                //    case Enums.EPeriodicidad.Semestral:
-                //        model.FechaFin = model.FechaInicio.Value.AddMonths(6).AddDays(-1);
-                //        break;
-                //    case Enums.EPeriodicidad.Anual:
-                //        model.FechaFin = model.FechaInicio.Value.AddMonths(12).AddDays(-1);
-                //        break;
-                //}
-
-                using (AUDEntities db = new AUDEntities())
+                if (Periodos.Count() > 0)
                 {
-                    result = db.CreateAuditoria(Serializer.SerializeToXml(model), username).FirstOrDefault();
+                    CfgPeriodoDC Periodo = Periodos.Where(x => x.Activo == true).FirstOrDefault();
+
+                    if (Periodo != null)
+                    { 
+                        model.Periodo = (int)Periodo.Periodicidad;
+                        model.FechaInicio = Periodo.FechaInicialCorte;
+                        model.FechaFin = Periodo.FechaFinalCorte;
+                        /// se deja temporalmente por tema prioritario productivo.
+                        //model.FechaInicio = DateTime.ParseExact("01/01/2022", "dd/MM/yyyy", null);
+                        //model.FechaFin = DateTime.ParseExact("30/06/2022", "dd/MM/yyyy", null);
+
+                        //if (model.FechaInicio > Fechahoy)
+                        //    throw new InvalidOperationException("La fecha inicio de la auditoría no puede ser mayor a la fecha actual.");
+
+                        //var RangoInicio = new DateTime(DateTime.Now.Year - 1, 1, 1).ToString("dd/MM/yyyy");
+                        //if (model.FechaInicio < new DateTime(DateTime.Now.Year - 1, 1, 1))
+                        //    throw new InvalidOperationException($"La fecha inicio de la auditoría no puede ser menor a {RangoInicio}.");
+
+                        //model.FechaInicio = new DateTime(model.FechaInicio.Value.Year, model.FechaInicio.Value.Month, 1);
+
+                        //switch (model.EPeriodo)
+                        //{
+                        //    //case Enums.EPeriodicidad.Mensual:
+                        //    //    model.FechaFin = model.FechaInicio.Value.AddMonths(1).AddDays(-1);
+                        //    //    break;
+                        //    //case Enums.EPeriodicidad.Trimestral:
+                        //    //    model.FechaFin = model.FechaInicio.Value.AddMonths(3).AddDays(-1);
+                        //    //    break;
+                        //    case Enums.EPeriodicidad.Semestral:
+                        //        model.FechaFin = model.FechaInicio.Value.AddMonths(6).AddDays(-1);
+                        //        break;
+                        //    case Enums.EPeriodicidad.Anual:
+                        //        model.FechaFin = model.FechaInicio.Value.AddMonths(12).AddDays(-1);
+                        //        break;
+                        //}
+
+                        using (AUDEntities db = new AUDEntities())
+                        {
+                            result = db.CreateAuditoria(Serializer.SerializeToXml(model), username).FirstOrDefault();
+                        }
                 }
 
+                }
+                else
+                {
+                    throw new InvalidOperationException("No existen periodos. Comuniquese con el Administrador.");
+                }
+                
                 return Map.Map<Auditoria, AuditoriaDC>(result);
             }
             catch (Exception ex)
