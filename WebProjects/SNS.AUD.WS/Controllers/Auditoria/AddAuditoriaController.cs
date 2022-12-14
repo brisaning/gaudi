@@ -49,8 +49,7 @@ namespace SNS.AUD.WS.Controllers
                 IdMunicipio = m.Id,
                 FechaInicio = Periodo.FechaInicialCorte,
                 FechaFin = Periodo.FechaFinalCorte,
-                Periodo = (int)Periodo.Codigo,
-                EPeriodo=Periodo.Periodicidad
+                Periodo = (int)Periodo.Periodicidad
             });
 
             //return PartialView(new AuditoriaDC()

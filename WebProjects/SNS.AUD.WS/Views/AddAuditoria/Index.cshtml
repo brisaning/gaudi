@@ -4,7 +4,8 @@
 @{
     string rInicio = Model.FechaInicio.Value.ToString("MM/dd/yyyy");
     string rFin = Model.FechaFin.ToString("MM/dd/yyyy");
-    @ViewBag.Periodo
+    string Periodicidad = ViewBag.Periodicidad.ToString();
+
 }
 
 <div class="col-md-12">
@@ -39,18 +40,19 @@
                 @Html.DropDownListFor(model => model.IdTipoAuditoria, new SelectList(ViewBag.TiposAuditoria, "Id", "Descripcion"), new { @class = "form-control", @onchange = "AddAuditoriaJS.load(this);" })
             </div>
         </div>
-        @*<div class="form-group">
+        <div class="form-group">
             @Html.LabelFor(model => model.Periodo, "Periodo Vigencia", htmlAttributes: new { @class = "control-label col-md-4" })
             <div class="col-md-8">
-                @Html.Label((string)ViewBag.Periodo)
+                @*@Html.Label(Model.Periodo.ToString())*@
+                @Html.Label(Periodicidad)
             </div>
-        </div>*@
-        <div class="form-group">
+        </div>
+        @*<div class="form-group">
             @Html.LabelFor(model => model.EPeriodo, "Periodicidad Vigencia", htmlAttributes: new { @class = "control-label col-md-4" })
             <div class="col-md-8">
                 @Html.Label(Model.EPeriodo.ToString())
             </div>
-        </div>
+        </div>*@
         <div class="form-group">
             @Html.LabelFor(model => model.FechaInicio, "Fecha Inicio", htmlAttributes: new { @class = "control-label col-md-4" })
             <div class="col-md-8">
