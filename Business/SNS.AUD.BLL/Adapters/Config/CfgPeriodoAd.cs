@@ -95,6 +95,7 @@ namespace SNS.AUD.BLL.Adapters
                 {
                     db.CfgPeriodo.Add(toAdd);
                     await db.SaveChangesAsync(username);
+                    var resultinact=db.InactivarPeriodos(toAdd.Id);
                 }
 
                 return Map.Map<CfgPeriodo, CfgPeriodoDC>(toAdd);
@@ -128,6 +129,8 @@ namespace SNS.AUD.BLL.Adapters
                         toUpdate.FechaModificacion = DateTime.Now;
 
                     await db.SaveChangesAsync(username);
+                    if (toUpdate.Activo)
+                        db.InactivarPeriodos(model.Id);
                 }
                 return Map.Map<CfgPeriodo, CfgPeriodoDC>(toUpdate);
             }
