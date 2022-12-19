@@ -96,6 +96,8 @@
         <AssociationConnector Association="Model.FK_AuditoriaArchivos_IdAuditoria" />
         <AssociationConnector Association="Model.FK_AuditoriaArchivos_IdTipoArchivo" />
         <EntityTypeShape EntityType="Model.CfgPeriodo" Width="1.5" PointX="8.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Model.CriterioControl" Width="1.5" PointX="12.75" PointY="18.5" />
+        <AssociationConnector Association="Model.FK_CriterioControl_IdCriterio" />
               </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

@@ -39,6 +39,7 @@ namespace SNS.AUD.DAL.Model
         public string EquipoAuditor { get; set; }
         public string Responsable { get; set; }
         public int CodigoAuditoria { get; set; }
+        public Nullable<System.Guid> IdTrGrupoClasificacion { get; set; }
     
         public virtual GnVigilado GnVigilado { get; set; }
         public virtual GnVigilado GnVigilado1 { get; set; }

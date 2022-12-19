@@ -51,7 +51,7 @@ namespace SNS.AUD.WS.Api
             {
                 try
                 {
-                    return AuditoriaAd.Instance.Add(model, UserName);   
+                    return await AuditoriaAd.Instance.Add(model, UserName);   
                 }
                 catch (Exception ex)
                 {
