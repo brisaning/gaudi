@@ -18,6 +18,14 @@
         "<div class=\"btn-group \" >"
         + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Editar\" onclick=\"CfgEtapaJS.edit.open('" + model.Id + "')\"><span class='glyphicon glyphicon-pencil'></span></button>"
         + "</div>").Encoded(false).Css("text-center");
+        columns.Add(model =>
+        "<div class=\"btn-group \" >"
+        + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Tipos Auditorias\" onclick=\"CfgEtapaJS.AddTipoAuditoria.open('" + model.Id + "')\"><span class='glyphicon glyphicon-th-list'></span></button>"
+        + "</div>").Encoded(false).Css("text-center");
+        columns.Add(model =>
+       "<div class=\"btn-group \" >"
+       + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Periodo\" onclick=\"CfgEtapaJS.GetPeriodo.open('" + model.IdCfgPeriodo + "')\"><span class='glyphicon glyphicon-dashboard'></span></button>"
+       + "</div>").Encoded(false).Css("text-center");        
     })
     .Id("CfgEtapaGrid")
     .Empty("No se encontraton resultados")

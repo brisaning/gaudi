@@ -57,5 +57,20 @@ namespace SNS.AUD.WS.Controllers
 
             return PartialView(etapa);            
         }
+
+        public async Task<ActionResult> AddTipoAuditoria(Guid idEtapa)
+        {
+
+            ViewBag.ApiUrl = GetApiUrl("/Api/CfgEtapa/AddTipoAuditoria/");
+            ViewBag.ApiToken = GetToken(ViewBag.ApiUrl);
+
+            //List<CfgPeriodoDC> Periodos = await CfgPeriodoAd.Instance.GetListActivo();
+            //CfgPeriodoDC Periodo = Periodos.FirstOrDefault();
+            //ViewBag.Periodo = Periodo;
+            //ViewBag.IDPeriodo = Periodo.Id;
+            //ViewBag.PeriodoNombre = Periodo.Nombre;
+
+            return PartialView(await CfgEtapaTipoAuditoriaAd.Instance.GetById(idEtapa));
+        }
     }
 }

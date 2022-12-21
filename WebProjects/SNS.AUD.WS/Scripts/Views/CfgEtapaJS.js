@@ -111,6 +111,32 @@ var CfgEtapaJS = {
         return true;
 
     },
+    EtapaTipoAuditoria: {
+        url: '',
+        apiUrl: '',
+        apiToken: '',
+        open: function (id) {
+            jsUtils.openModal('', this.url + '/' + id);
+        },
+        submit: function (id, check) {
+            debugger
+            var obj = {
+             //   UserId: AspNetUserJS.userId,
+                IdCfgEtapa=id,
+                IdTrSubTipoVigilado: id,
+                Activo: check.checked
+            }
+            ApiClient.AjaxPost(JSON.stringify(obj), this);
+        },
+        onSuccess: function (data) {
+            jsUtils.showAlert("success", "Se asigno correctamente el Tipo de auditoria");
+            new MvcGrid(document.querySelector('#CfgEtapaGrid')).reload();
+        },
+        onError: function (data) {
+
+            jsUtils.showAlert("error", data.responseText); return null;
+        }
+    },
     onError: function (data) {
         //debugger
         jsUtils.showAlert("error", data.responseText); return null;
