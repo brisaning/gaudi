@@ -624,6 +624,7 @@
     <Content Include="Views\CfgEtapa\Add.cshtml" />
     <Content Include="Views\CfgEtapa\Edit.cshtml" />
     <Content Include="Views\CfgEtapa\_CfgEtapaTipoAuditoriaGrid.cshtml" />
+    <Content Include="Views\CfgEtapa\TipoAuditorias.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

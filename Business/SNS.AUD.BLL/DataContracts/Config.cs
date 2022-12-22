@@ -538,6 +538,12 @@ namespace SNS.AUD.BLL.DataContracts
         [DataMember]
         public System.DateTime FechaModificacion { get; set; }
 
+        [DataMember]
+        public bool Activo { get; set; }
+
+        [DataMember]
+        public string Nombre { get; set; }
+
         //public virtual CfgEtapa CfgEtapa { get; set; }
         //public virtual TrSubTipoVigiladoDC TrSubTipoVigilado { get; set; }
     }

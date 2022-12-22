@@ -101,6 +101,7 @@ namespace SNS.AUD.BLL.Adapters
                 {
                     db.CfgEtapa.Add(toAdd);
                     await db.SaveChangesAsync(username);
+                    db.InsertarSemillaEtapasTipoAuditoriaxEtapa(toAdd.Id, username);
                 }
 
                 return Map.Map<CfgEtapa, CfgEtapaDC>(toAdd);
@@ -153,7 +154,7 @@ namespace SNS.AUD.BLL.Adapters
                 List<CfgEtapaTipoAuditoria> result = new List<CfgEtapaTipoAuditoria>();
                 using (AUDEntities db = new AUDEntities())
                 {
-                    result = await db.CfgEtapaTipoAuditoria.Where(e=>e.IdCfgEtapa== id).OrderBy(p => p.IdCfgEtapa).ToListAsync();
+                    result = await db.CfgEtapaTipoAuditoria.Where(e => e.IdCfgEtapa == id).OrderBy(p => p.Nombre).ToListAsync();
                 }
 
                 List<CfgEtapaTipoAuditoriaDC> retValue = new List<CfgEtapaTipoAuditoriaDC>();
@@ -168,35 +169,20 @@ namespace SNS.AUD.BLL.Adapters
             }
         }       
 
-        public async Task<CfgEtapaTipoAuditoriaDC> EditEtapaTipoAuditoria(CfgEtapaTipoAuditoria model, string username)
+        public async Task<CfgEtapaTipoAuditoriaDC> UpdateEtapaTipoAuditoria(CfgEtapaTipoAuditoriaDC model, string username)
         {
             try
             {
                 CfgEtapaTipoAuditoria etapaTipoAuditoria = null;
                 using (AUDEntities db = new AUDEntities())
                 {
-                    etapaTipoAuditoria = await db.CfgEtapaTipoAuditoria.FindAsync(model.IdCfgEtapa,model.IdTrSubTipoVigilado);
+                    etapaTipoAuditoria = await db.CfgEtapaTipoAuditoria.FindAsync(model.Id);
                     if (etapaTipoAuditoria != null)
                     {
                         //Si la asignación ya existia previamente
-                       // etapaTipoAuditoria.Activo = model.Activo;
+                        etapaTipoAuditoria.Activo = model.Activo;
                         etapaTipoAuditoria.UsuarioModificacion = username;
                         etapaTipoAuditoria.FechaModificacion = DateTime.Now;
-                    }
-                    else
-                    {
-                        etapaTipoAuditoria = new CfgEtapaTipoAuditoria
-                        {
-                            Id = model.Id = Guid.NewGuid(),
-                            IdCfgEtapa = model.IdCfgEtapa,
-                            IdTrSubTipoVigilado = model.IdTrSubTipoVigilado,
-                            //Activo = model.Activo,
-                            UsuarioCreacion = username,
-                            FechaCreacion = DateTime.Now,
-                            UsuarioModificacion = username,
-                            FechaModificacion = DateTime.Now
-                        };
-                        db.CfgEtapaTipoAuditoria.Add(etapaTipoAuditoria);
                     }
                     await db.SaveChangesAsync(username);
                 }

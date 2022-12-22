@@ -3,10 +3,11 @@
 });
 
 var CfgEtapaJS = {
+    idEtapa: '',
     add: {
         url: '',
         apiUrl: '',
-        apiToken: '',
+        apiToken: '',        
         open: function () {
             jsUtils.openModal('', this.url)
         },
@@ -110,33 +111,33 @@ var CfgEtapaJS = {
         //campos diligenciados
         return true;
 
-    },
-    EtapaTipoAuditoria: {
+    },    
+    TipoAuditorias: {
         url: '',
         apiUrl: '',
         apiToken: '',
+        idEtapa: '',
         open: function (id) {
+            debugger
+            this.idEtapa = id;
             jsUtils.openModal('', this.url + '/' + id);
         },
         submit: function (id, check) {
             debugger
             var obj = {
-             //   UserId: AspNetUserJS.userId,
-                IdCfgEtapa=id,
-                IdTrSubTipoVigilado: id,
-                Activo: check.checked
+                idCfgEtapa: this.idEtapa,              
+                activo: check.checked,
+                id: id
             }
             ApiClient.AjaxPost(JSON.stringify(obj), this);
         },
         onSuccess: function (data) {
-            jsUtils.showAlert("success", "Se asigno correctamente el Tipo de auditoria");
-            new MvcGrid(document.querySelector('#CfgEtapaGrid')).reload();
+            jsUtils.showAlert("success", "Se asignó correctamente el Tipo de Auditoria");
         },
         onError: function (data) {
-
             jsUtils.showAlert("error", data.responseText); return null;
         }
-    },
+    },   
     onError: function (data) {
         //debugger
         jsUtils.showAlert("error", data.responseText); return null;

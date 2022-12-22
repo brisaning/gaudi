@@ -58,19 +58,34 @@ namespace SNS.AUD.WS.Controllers
             return PartialView(etapa);            
         }
 
-        public async Task<ActionResult> AddTipoAuditoria(Guid idEtapa)
+        public async Task<ActionResult> CfgEtapaTipoAuditoriaGrid(Guid id)
         {
-
-            ViewBag.ApiUrl = GetApiUrl("/Api/CfgEtapa/AddTipoAuditoria/");
-            ViewBag.ApiToken = GetToken(ViewBag.ApiUrl);
-
-            //List<CfgPeriodoDC> Periodos = await CfgPeriodoAd.Instance.GetListActivo();
-            //CfgPeriodoDC Periodo = Periodos.FirstOrDefault();
-            //ViewBag.Periodo = Periodo;
-            //ViewBag.IDPeriodo = Periodo.Id;
-            //ViewBag.PeriodoNombre = Periodo.Nombre;
-
-            return PartialView(await CfgEtapaTipoAuditoriaAd.Instance.GetById(idEtapa));
+            List<CfgEtapaTipoAuditoriaDC> results = await CfgEtapaAd.Instance.GetEtapaTipoAuditoriaByIdCfgEtapa(id);
+            return PartialView("_CfgEtapaTipoAuditoriaGrid", results);
         }
+
+        public ActionResult TipoAuditorias(Guid id)
+        {
+            //ViewBag.ApiUrl = GetApiUrl("Api/CfgEtapaTipoAud/Edit");
+            ViewBag.ApiUrl = GetApiUrl("/Api/CfgEtapa/TipoAuditoria");
+            ViewBag.ApiToken = GetToken(ViewBag.ApiUrl);
+            ViewBag.IdCfgEtapa = id;
+            return PartialView();
+        }
+
+        //public async Task<ActionResult> GetTipoAuditoria(Guid idEtapa)
+        //{
+
+        //    ViewBag.ApiUrl = GetApiUrl("/Api/CfgEtapa/GetTipoAuditoria/");
+        //    ViewBag.ApiToken = GetToken(ViewBag.ApiUrl);
+
+        //    //List<CfgPeriodoDC> Periodos = await CfgPeriodoAd.Instance.GetListActivo();
+        //    //CfgPeriodoDC Periodo = Periodos.FirstOrDefault();
+        //    //ViewBag.Periodo = Periodo;
+        //    //ViewBag.IDPeriodo = Periodo.Id;
+        //    //ViewBag.PeriodoNombre = Periodo.Nombre;
+
+        //    return PartialView(await CfgEtapaAd.Instance.GetEtapaTipoAuditoriaByIdCfgEtapa(idEtapa));
+        //}
     }
 }

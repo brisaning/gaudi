@@ -195,6 +195,8 @@
           <Property Name="FechaCreacion" Type="datetime" Nullable="false" />
           <Property Name="UsuarioModificacion" Type="varchar" MaxLength="200" Nullable="false" />
           <Property Name="FechaModificacion" Type="datetime" Nullable="false" />
+          <Property Name="Activo" Type="bit" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="200" Nullable="false" />
         </EntityType>
         <EntityType Name="CfgHallazgo">
           <Key>
@@ -1334,6 +1336,10 @@
         <Function Name="InactivarPeriodos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="IdCfgPeriodo" Type="uniqueidentifier" Mode="In" />
         </Function>
+        <Function Name="InsertarSemillaEtapasTipoAuditoriaxEtapa" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
+          <Parameter Name="IdCfgEtapa" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="Usuario" Type="varchar" Mode="In" />
+        </Function>
         <Function Name="RptAuditoria" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="IdAuditoria" Type="nvarchar" Mode="In" />
         </Function>
@@ -1902,6 +1908,10 @@
             <End Role="TrSubTipoVigilado" EntitySet="TrSubTipoVigilado" />
             <End Role="CfgEtapaTipoAuditoria" EntitySet="CfgEtapaTipoAuditoria" />
           </AssociationSet>
+          <FunctionImport Name="InsertarSemillaEtapasTipoAuditoriaxEtapa">
+            <Parameter Name="IdCfgEtapa" Mode="In" Type="Guid" />
+            <Parameter Name="Usuario" Mode="In" Type="String" />
+          </FunctionImport>
           </EntityContainer>
         <ComplexType Name="Vigilado">
           <Property Type="String" Name="UserId" Nullable="false" MaxLength="128" />
@@ -3435,6 +3445,8 @@
           <Property Name="FechaModificacion" Type="DateTime" Nullable="false" Precision="3" />
           <NavigationProperty Name="CfgEtapa" Relationship="Model.FK_CfgEtapa_CfgEtapaTipoAuditoria" FromRole="CfgEtapaTipoAuditoria" ToRole="CfgEtapa" />
           <NavigationProperty Name="TrSubTipoVigilado" Relationship="Model.FK_CfgEtapaTipoAuditoria_TrSubTipoVigilado" FromRole="CfgEtapaTipoAuditoria" ToRole="TrSubTipoVigilado" />
+          <Property Name="Activo" Type="Boolean" Nullable="false" />
+          <Property Name="Nombre" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
         </EntityType>
         <Association Name="FK_CfgEtapa_CfgEtapaTipoAuditoria">
           <End Type="Model.CfgEtapa" Role="CfgEtapa" Multiplicity="1" />
@@ -4329,6 +4341,8 @@
           <EntitySetMapping Name="CfgEtapaTipoAuditoria">
             <EntityTypeMapping TypeName="Model.CfgEtapaTipoAuditoria">
               <MappingFragment StoreEntitySet="CfgEtapaTipoAuditoria">
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Activo" ColumnName="Activo" />
                 <ScalarProperty Name="FechaModificacion" ColumnName="FechaModificacion" />
                 <ScalarProperty Name="UsuarioModificacion" ColumnName="UsuarioModificacion" />
                 <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
@@ -4339,6 +4353,8 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="InsertarSemillaEtapasTipoAuditoriaxEtapa" FunctionName="Model.Store.InsertarSemillaEtapasTipoAuditoriaxEtapa">
+          </FunctionImportMapping>
           </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

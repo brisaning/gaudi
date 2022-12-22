@@ -21,7 +21,9 @@ namespace SNS.AUD.DAL.Model
         public System.DateTime FechaCreacion { get; set; }
         public string UsuarioModificacion { get; set; }
         public System.DateTime FechaModificacion { get; set; }
-    
+        public bool Activo { get; set; }
+        public string Nombre { get; set; }
+               
         public virtual CfgEtapa CfgEtapa { get; set; }
         public virtual TrSubTipoVigilado TrSubTipoVigilado { get; set; }
     }

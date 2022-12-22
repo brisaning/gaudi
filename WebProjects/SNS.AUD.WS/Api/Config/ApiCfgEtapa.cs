@@ -90,5 +90,27 @@ namespace SNS.AUD.WS.Api.Config
 
             return null;
         }
+        [HttpPost]
+        [Route("Api/CfgEtapa/TipoAuditoria")]
+        [AuthorizationFilter]
+        public async Task<CfgEtapaTipoAuditoriaDC> EditTipoAuditoria(CfgEtapaTipoAuditoriaDC model)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    return await CfgEtapaAd.Instance.UpdateEtapaTipoAuditoria(model, UserName);
+                }
+                catch (Exception ex)
+                {
+                    log.Error(ex);
+                    await ThrowExceptionAsync("No se pudo completar la operación", ex);
+                }
+            }
+            else
+                await ShowErrors();
+
+            return null;
+        }
     }
 }
