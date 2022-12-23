@@ -78,6 +78,8 @@
     <Compile Include="Adapters\Config\CfgBateriaAd.cs" />
     <Compile Include="Adapters\Config\CfgColumnaMuestraAd.cs" />
     <Compile Include="Adapters\Config\CfgComponenteAd.cs" />
+    <Compile Include="Adapters\Config\CfgEtapaAd.cs" />
+    <Compile Include="Adapters\Config\CfgEtapaTipoAuditoriaAd.cs" />
     <Compile Include="Adapters\Config\CfgHallazgoAd.cs" />
     <Compile Include="Adapters\Config\CfgPeriodoAd.cs" />
     <Compile Include="Adapters\Config\CfgRangoMuestraAd.cs" />

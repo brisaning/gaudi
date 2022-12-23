@@ -104,6 +104,12 @@
     <Compile Include="Model\CfgEstandar.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
+    <Compile Include="Model\CfgEtapa.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\CfgEtapaTipoAuditoria.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
     <Compile Include="Model\CfgHallazgo.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>

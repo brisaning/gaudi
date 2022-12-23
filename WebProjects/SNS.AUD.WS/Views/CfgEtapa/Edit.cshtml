@@ -1,0 +1,75 @@
+﻿
+@model SNS.AUD.BLL.DataContracts.CfgEtapaDC
+
+@{
+    string Nombreperiodo = ViewBag.PeriodoNombre;
+}
+
+<div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Editar Etapa</h4>
+    </div>
+    <div class="modal-body">
+        <form id="EditForm" class="form-horizontal">
+            <div class="form-group">
+                @Html.HiddenFor(model => model.Id)
+                @Html.HiddenFor(model => model.IdCfgPeriodo)
+                @Html.LabelFor(model => model.Codigo, "Codigo", htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.EditorFor(model => model.Codigo, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Nombre, htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.EditorFor(model => model.Nombre, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.DiasNotificaAnt, "Dias Notificacion", htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @* @Html.DropDownListFor(model => model.Vigencia, new SelectList(ViewBag.years), new { @class = "form-control", @onchange = "CfgPeriodoJS.load(this);" })*@
+                    @Html.EditorFor(model => model.DiasNotificaAnt, new { htmlAttributes = new { @class = "form-control", @maxlength = "3" } })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.FechaInicial, htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.EditorFor(model => model.FechaInicial, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.FechaFinal, htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.EditorFor(model => model.FechaFinal, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.IdCfgPeriodo, "Periodo", htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    @Html.Label(Nombreperiodo)
+                </div>
+            </div>
+            <div class="form-group">
+                @Html.LabelFor(model => model.Activo, "Estado", htmlAttributes: new { @class = "control-label col-md-4" })
+                <div class="col-md-8">
+                    <select id="Activo" name="Activo" class="form-control">
+                        <option value="true" selected="@(Model.Activo)">Activo</option>
+                        <option value="false" selected="@(!Model.Activo)">Inactivo</option>
+                    </select>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="CfgEtapaJS.edit.submit()">Guardar</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+    </div>
+</div>
+<script>
+
+    CfgEtapaJS.edit.apiUrl = '@((string)ViewBag.ApiUrl)';
+    CfgEtapaJS.edit.apiToken = '@((string)ViewBag.ApiToken)';
+    CfgEtapaJS.initDatePicker(null);
+</script>

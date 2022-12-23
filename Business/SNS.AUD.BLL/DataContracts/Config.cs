@@ -447,13 +447,13 @@ namespace SNS.AUD.BLL.DataContracts
     [DataContract]
     public class CfgPeriodoDC
     {
-        [DataMember] 
+        [DataMember]
         public System.Guid Id { get; set; }
         [DataMember]
         [Required]
         public Enums.EPeriodo Codigo { get; set; }
         [DataMember]
-        [Required] 
+        [Required]
         public string Nombre { get; set; }
         [DataMember]
         [DataType(DataType.Date)]
@@ -476,6 +476,75 @@ namespace SNS.AUD.BLL.DataContracts
         [DataMember]
         public string UsuarioModificacion { get; set; }
         [DataMember]
-         public System.DateTime FechaModificacion { get; set; }
+        public System.DateTime FechaModificacion { get; set; }
+    }
+    [DataContract]
+    public class CfgEtapaDC
+    {
+        [DataMember]
+        public System.Guid Id { get; set; }
+        [DataMember]
+        [Required]
+        public int Codigo { get; set; }
+        [DataMember]
+        [Required]
+        public string Nombre { get; set; }
+        [DataMember]
+        [Required]
+        public int DiasNotificaAnt { get; set; }
+        [DataMember]
+        [DataType(DataType.Date)]
+        [DisplayFormat(ApplyFormatInEditMode = true, DataFormatString = "{0:dd/MM/yyyy}")]
+        [Required]
+        public System.DateTime FechaInicial { get; set; }
+        [DataMember]
+        [DataType(DataType.Date)]
+        [DisplayFormat(ApplyFormatInEditMode = true, DataFormatString = "{0:dd/MM/yyyy}")]
+        [Required]
+        public System.DateTime FechaFinal { get; set; }
+        [DataMember]
+        [Required]
+        public bool Activo { get; set; }
+        [DataMember]
+        [Required]
+        public System.Guid IdCfgPeriodo { get; set; }
+        [DataMember]
+        public string UsuarioCreacion { get; set; }
+        [DataMember]
+        public System.DateTime FechaCreacion { get; set; }
+        [DataMember]
+        public string UsuarioModificacion { get; set; }
+        [DataMember]
+        public System.DateTime FechaModificacion { get; set; }
+        //public CfgPeriodoDC CfgPeriodo { get; set; }
+        //public virtual ICollection<CfgEtapaTipoAuditoria> CfgEtapaTipoAuditoria { get; set; }
+
+    }
+    [DataContract]
+    public class CfgEtapaTipoAuditoriaDC
+    {
+        [DataMember]
+        public System.Guid Id { get; set; }
+        [DataMember]
+        [Required]
+        public System.Guid IdCfgEtapa { get; set; }
+        [DataMember]
+        [Required]
+        public System.Guid IdTrSubTipoVigilado { get; set; }
+        public string UsuarioCreacion { get; set; }
+        public System.DateTime FechaCreacion { get; set; }
+        [DataMember]
+        public string UsuarioModificacion { get; set; }
+        [DataMember]
+        public System.DateTime FechaModificacion { get; set; }
+
+        [DataMember]
+        public bool Activo { get; set; }
+
+        [DataMember]
+        public string Nombre { get; set; }
+
+        //public virtual CfgEtapa CfgEtapa { get; set; }
+        //public virtual TrSubTipoVigiladoDC TrSubTipoVigilado { get; set; }
     }
 }

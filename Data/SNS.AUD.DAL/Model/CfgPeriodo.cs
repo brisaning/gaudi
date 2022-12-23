@@ -14,7 +14,12 @@ namespace SNS.AUD.DAL.Model
     
     public partial class CfgPeriodo
     {
-
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public CfgPeriodo()
+        {
+            this.CfgEtapa = new HashSet<CfgEtapa>();
+        }
+    
         public System.Guid Id { get; set; }
         public int Codigo { get; set; }
         public string Nombre { get; set; }
@@ -27,5 +32,8 @@ namespace SNS.AUD.DAL.Model
         public System.DateTime FechaCreacion { get; set; }
         public string UsuarioModificacion { get; set; }
         public System.DateTime FechaModificacion { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CfgEtapa> CfgEtapa { get; set; }
     }
 }
