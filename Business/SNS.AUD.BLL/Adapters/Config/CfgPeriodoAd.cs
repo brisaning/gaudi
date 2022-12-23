@@ -54,6 +54,29 @@ namespace SNS.AUD.BLL.Adapters
                 throw;
             }
         }
+
+        public async Task<List<CfgPeriodoDC>> GetListActivo()
+        {
+            try
+            {
+                List<CfgPeriodo> result = new List<CfgPeriodo>();
+                using (AUDEntities db = new AUDEntities())
+                {
+                    result = await db.CfgPeriodo.Where(p=>p.Activo).OrderBy(p => p.Nombre).ToListAsync();
+                }
+
+                List<CfgPeriodoDC> retValue = new List<CfgPeriodoDC>();
+                result.ForEach(p => retValue.Add(Map.Map<CfgPeriodo, CfgPeriodoDC>(p)));
+
+                return retValue;
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+
         public async Task<CfgPeriodoDC> GetById(Guid id)
         {
             try
@@ -95,6 +118,7 @@ namespace SNS.AUD.BLL.Adapters
                 {
                     db.CfgPeriodo.Add(toAdd);
                     await db.SaveChangesAsync(username);
+                    var resultinact=db.InactivarPeriodos(toAdd.Id);
                 }
 
                 return Map.Map<CfgPeriodo, CfgPeriodoDC>(toAdd);
@@ -128,6 +152,8 @@ namespace SNS.AUD.BLL.Adapters
                         toUpdate.FechaModificacion = DateTime.Now;
 
                     await db.SaveChangesAsync(username);
+                    if (toUpdate.Activo)
+                        db.InactivarPeriodos(model.Id);
                 }
                 return Map.Map<CfgPeriodo, CfgPeriodoDC>(toUpdate);
             }

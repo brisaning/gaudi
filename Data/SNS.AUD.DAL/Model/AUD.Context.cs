@@ -69,6 +69,9 @@ namespace SNS.AUD.DAL.Model
         public virtual DbSet<TipoArchivo> TipoArchivo { get; set; }
         public virtual DbSet<AuditoriaArchivos> AuditoriaArchivos { get; set; }
         public virtual DbSet<CfgPeriodo> CfgPeriodo { get; set; }
+        public virtual DbSet<CriterioControl> CriterioControl { get; set; }
+        public virtual DbSet<CfgEtapa> CfgEtapa { get; set; }
+        public virtual DbSet<CfgEtapaTipoAuditoria> CfgEtapaTipoAuditoria { get; set; }
     
         public virtual ObjectResult<Vigilado> GetVigiladoByUsername(string username)
         {
@@ -210,6 +213,46 @@ namespace SNS.AUD.DAL.Model
                 new ObjectParameter("IdAuditoria", typeof(string));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<RptAuditoria_Result>("RptAuditoria", idAuditoriaParameter);
+        }
+    
+        public virtual ObjectResult<GetAuditoriaControl_Result> GetAuditoriaControl(string idVerificador)
+        {
+            var idVerificadorParameter = idVerificador != null ?
+                new ObjectParameter("IdVerificador", idVerificador) :
+                new ObjectParameter("IdVerificador", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<GetAuditoriaControl_Result>("GetAuditoriaControl", idVerificadorParameter);
+        }
+    
+        public virtual int InactivarPeriodos(Nullable<System.Guid> idCfgPeriodo)
+        {
+            var idCfgPeriodoParameter = idCfgPeriodo.HasValue ?
+                new ObjectParameter("IdCfgPeriodo", idCfgPeriodo) :
+                new ObjectParameter("IdCfgPeriodo", typeof(System.Guid));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("InactivarPeriodos", idCfgPeriodoParameter);
+        }
+    
+        public virtual ObjectResult<UpdateEstadoCriterio_Result> UpdateEstadoCriterio(string idCriterio)
+        {
+            var idCriterioParameter = idCriterio != null ?
+                new ObjectParameter("IdCriterio", idCriterio) :
+                new ObjectParameter("IdCriterio", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<UpdateEstadoCriterio_Result>("UpdateEstadoCriterio", idCriterioParameter);
+        }
+    
+        public virtual int InsertarSemillaEtapasTipoAuditoriaxEtapa(Nullable<System.Guid> idCfgEtapa, string usuario)
+        {
+            var idCfgEtapaParameter = idCfgEtapa.HasValue ?
+                new ObjectParameter("IdCfgEtapa", idCfgEtapa) :
+                new ObjectParameter("IdCfgEtapa", typeof(System.Guid));
+    
+            var usuarioParameter = usuario != null ?
+                new ObjectParameter("Usuario", usuario) :
+                new ObjectParameter("Usuario", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("InsertarSemillaEtapasTipoAuditoriaxEtapa", idCfgEtapaParameter, usuarioParameter);
         }
     }
 }

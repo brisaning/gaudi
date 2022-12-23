@@ -96,6 +96,13 @@
         <AssociationConnector Association="Model.FK_AuditoriaArchivos_IdAuditoria" />
         <AssociationConnector Association="Model.FK_AuditoriaArchivos_IdTipoArchivo" />
         <EntityTypeShape EntityType="Model.CfgPeriodo" Width="1.5" PointX="8.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Model.CriterioControl" Width="1.5" PointX="12.75" PointY="18.5" />
+        <AssociationConnector Association="Model.FK_CriterioControl_IdCriterio" />
+        <EntityTypeShape EntityType="Model.CfgEtapa" Width="1.5" PointX="5.75" PointY="10.875" />
+        <EntityTypeShape EntityType="Model.CfgEtapaTipoAuditoria" Width="1.5" PointX="8" PointY="13.375" />
+        <AssociationConnector Association="Model.FK_CfgEtapa_CfgEtapaTipoAuditoria" />
+        <AssociationConnector Association="Model.FK_CfgEtapa_CfgPeriodo" />
+        <AssociationConnector Association="Model.FK_CfgEtapaTipoAuditoria_TrSubTipoVigilado" />
               </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

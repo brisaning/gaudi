@@ -34,5 +34,6 @@ namespace SNS.AUD.DAL.Model
         public string Departamento { get; set; }
         public string Municipio { get; set; }
         public int CodigoAuditoria { get; set; }
+        public string CodigoEntidad { get; set; }
     }
 }

@@ -2,8 +2,10 @@
 <h3>Nueva Auditoría</h3>
 
 @{
-    string rInicio = ViewBag.RangoInicio.ToString("MM/dd/yyyy");
-    string rFin = ViewBag.RangoFin.ToString("MM/dd/yyyy");
+    string rInicio = Model.FechaInicio.Value.ToString("MM/dd/yyyy");
+    string rFin = Model.FechaFin.ToString("MM/dd/yyyy");
+    string Periodicidad = ViewBag.Periodicidad.ToString();
+
 }
 
 <div class="col-md-12">
@@ -39,21 +41,32 @@
             </div>
         </div>
         <div class="form-group">
-        @Html.LabelFor(model => model.Periodo, "Periodo Vigencia", htmlAttributes: new { @class = "control-label col-md-4" })
+            @Html.LabelFor(model => model.Periodo, "Periodo Vigencia", htmlAttributes: new { @class = "control-label col-md-4" })
             <div class="col-md-8">
-                <!--@Html.DropDownListFor(model => model.Periodo, new SelectList(ViewBag.Periodos, "Id", "Descripcion"), new { @class = "form-control" })-->
-                @Html.Label(" Semestral ")
+                @*@Html.Label(Model.Periodo.ToString())*@
+                @Html.Label(Periodicidad)
             </div>
-    </div>
- 
-    <div class="form-group">
-        @Html.LabelFor(model => model.FechaInicio, "Periodo Auditar", htmlAttributes: new { @class = "control-label col-md-4" })
-        <div class="col-md-8">
-            <!-- @Html.EditorFor(model => model.FechaInicio)-->
-            @Html.Label(" 01/01/2022 - 30/06/2022 ")
-
         </div>
-    </div
+        @*<div class="form-group">
+            @Html.LabelFor(model => model.EPeriodo, "Periodicidad Vigencia", htmlAttributes: new { @class = "control-label col-md-4" })
+            <div class="col-md-8">
+                @Html.Label(Model.EPeriodo.ToString())
+            </div>
+        </div>*@
+        <div class="form-group">
+            @Html.LabelFor(model => model.FechaInicio, "Fecha Inicio", htmlAttributes: new { @class = "control-label col-md-4" })
+            <div class="col-md-8">
+                <!-- @Html.EditorFor(model => model.FechaInicio)-->
+                @Html.Label(rInicio)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.FechaFin, "Fecha Fin", htmlAttributes: new { @class = "control-label col-md-4" })
+            <div class="col-md-8">
+                <!-- @Html.EditorFor(model => model.FechaInicio)-->
+                @Html.Label(rFin)
+            </div>
+        </div>
         <div class="form-group">
             <div class="col-md-8 col-md-offset-4">
                 <button type="button" class="btn btn-primary" onclick="AddAuditoriaJS.add.submit()">Guardar</button>
