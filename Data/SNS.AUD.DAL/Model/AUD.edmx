@@ -2317,6 +2317,7 @@
           <Property Type="Int32" Name="IdTrMunicipio" Nullable="false" />
           <Property Type="Guid" Name="IdTrGrupoClasificacion" Nullable="true" />
           <Property Type="DateTime" Name="FechaUltimaModificacion" Nullable="false" Precision="23" />
+          <Property Type="String" Name="CodigoEntidad" Nullable="false" />
         </ComplexType>
         <EntityType Name="CfgValorTipo">
           <Key>
@@ -2440,6 +2441,7 @@
           <Property Type="DateTime" Name="FechaInicio" Nullable="false" Precision="23" />
           <Property Type="DateTime" Name="FechaFin" Nullable="false" Precision="23" />
           <Property Type="Int32" Name="CodigoAuditoria" Nullable="false" />
+          <Property Type="String" Name="CodigoEntidad" Nullable="false" />
         </ComplexType>
         <EntityType Name="GnVigilado">
           <Key>
@@ -3011,6 +3013,7 @@
           <Property Type="String" Name="Departamento" Nullable="false" MaxLength="50" />
           <Property Type="String" Name="Municipio" Nullable="false" MaxLength="50" />
           <Property Type="Int32" Name="CodigoAuditoria" Nullable="false" />
+          <Property Type="String" Name="CodigoEntidad" Nullable="false" />
         </ComplexType>
         <EntityType Name="CfgCriterio">
           <Key>

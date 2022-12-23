@@ -34,5 +34,6 @@ namespace SNS.AUD.DAL.Model
         public System.DateTime FechaInicio { get; set; }
         public System.DateTime FechaFin { get; set; }
         public int CodigoAuditoria { get; set; }
+        public string CodigoEntidad { get; set; }
     }
 }
