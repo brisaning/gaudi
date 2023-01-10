@@ -233,6 +233,8 @@
     <Compile Include="Api\Auditoria\ApiEntidadAuditora.cs" />
     <Compile Include="Api\Config\ApiCfgBateria.cs" />
     <Compile Include="Api\Config\ApiCfgComponente.cs" />
+    <Compile Include="Api\Config\ApiCfgEtapa.cs" />
+    <Compile Include="Api\Config\ApiCfgEtapaTipoAuditoria.cs" />
     <Compile Include="Api\Config\ApiCfgHallazgo.cs" />
     <Compile Include="Api\Config\ApiCfgMuestra.cs" />
     <Compile Include="Api\Auditoria\ApiConjuntoDatos.cs" />
@@ -301,6 +303,7 @@
     <Compile Include="Controllers\Auditoria\EntidadAuditoraController.cs" />
     <Compile Include="Controllers\Config\CfgBateriaController.cs" />
     <Compile Include="Controllers\Config\CfgComponenteController.cs" />
+    <Compile Include="Controllers\Config\CfgEtapaController.cs" />
     <Compile Include="Controllers\Config\CfgHallazgoController.cs" />
     <Compile Include="Controllers\Config\CfgPeriodoController.cs" />
     <Compile Include="Controllers\Config\CfgRangoMuestraController.cs" />
@@ -428,6 +431,7 @@
     <Content Include="Scripts\MvcGrid\mvc-grid.js" />
     <Content Include="Scripts\site.js" />
     <Content Include="Scripts\Views\CfgComponenteJS.js" />
+    <Content Include="Scripts\Views\CfgEtapaJS.js" />
     <Content Include="Scripts\Views\CfgPeriodoJS.js" />
     <Content Include="Scripts\Views\VerificacionJS.js" />
     <Content Include="Scripts\Views\AuditoriaJS.js" />
@@ -615,6 +619,12 @@
     <Content Include="Views\CfgPeriodo\Index.cshtml" />
     <Content Include="Views\CfgPeriodo\_CfgPeriodoGrid.cshtml" />
     <Content Include="Views\CfgPeriodo\Edit.cshtml" />
+    <Content Include="Views\CfgEtapa\_CfgEtapaGrid.cshtml" />
+    <Content Include="Views\CfgEtapa\Index.cshtml" />
+    <Content Include="Views\CfgEtapa\Add.cshtml" />
+    <Content Include="Views\CfgEtapa\Edit.cshtml" />
+    <Content Include="Views\CfgEtapa\_CfgEtapaTipoAuditoriaGrid.cshtml" />
+    <Content Include="Views\CfgEtapa\TipoAuditorias.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

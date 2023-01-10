@@ -23,11 +23,18 @@ namespace SNS.AUD.WS.Controllers
             ViewBag.munApiUrl = GetApiUrl("Api/Municipio/List/");
             ViewBag.munApiToken = GetToken(ViewBag.ApiUrl);
             ViewBag.Vigilado = UserVigilado;
-            ViewBag.RangoInicio = (new DateTime(DateTime.Now.Year - 1, 1, 1));
-            ViewBag.RangoFin = DateTime.Now;
+            //ViewBag.RangoInicio = (new DateTime(DateTime.Now.Year - 1, 1, 1));
+            //ViewBag.RangoFin = DateTime.Now;
             List<TrSubTipoVigiladoDC> trSubs = TrSubTipoVigiladoAd.Instance.GetListByVigiladoId(UserVigilado.VigiladoId);
             ViewBag.TiposAuditoria = trSubs;
             ViewBag.Periodos = EnumHelper.GetEnumList<EPeriodicidad>();
+
+
+            List<CfgPeriodoDC> Periodos = await CfgPeriodoAd.Instance.GetList();
+            CfgPeriodoDC Periodo= Periodos.Where(x => x.Activo == true).FirstOrDefault();
+            ViewBag.Periodo = Periodo.Codigo;
+            ViewBag.Periodicidad = Periodo.Periodicidad;
+
 
             GnVigiladoDC Auditor = await GnVigiladoAd.Instance.GetById(UserVigilado.VigiladoId);
             TrMunicipioDC m = await TrMunicipioAd.Instance.GetById(Auditor.IdTrMunicipio);
@@ -40,8 +47,19 @@ namespace SNS.AUD.WS.Controllers
                 IdTipoAuditoria = trSubs.FirstOrDefault().Id,
                 IdDepartamento = m.IdTRDepartamento,
                 IdMunicipio = m.Id,
-                FechaInicio = DateTime.Now.AddYears(-1)
+                FechaInicio = Periodo.FechaInicialCorte,
+                FechaFin = Periodo.FechaFinalCorte,
+                Periodo = (int)Periodo.Periodicidad
             });
+
+            //return PartialView(new AuditoriaDC()
+            //{
+            //    IdAuditor = UserVigilado.VigiladoId,
+            //    IdTipoAuditoria = trSubs.FirstOrDefault().Id,
+            //    IdDepartamento = m.IdTRDepartamento,
+            //    IdMunicipio = m.Id,
+            //    FechaInicio = DateTime.Now.AddYears(-1)
+            //});
         }
 
         public ActionResult EAuditadasGrid(Guid id)

@@ -30,9 +30,13 @@ namespace SNS.AUD.WS.Controllers
         {
             List<ConjuntoDatosDC> cd = await ConjuntoDatosAd.Instance.GetList(id);
 
-            if (0 < cd.Count(p => p.EEstado != BLL.Enums.EEstadoConjuntoDatos.Verificacion))
+            // Se comentarean las dos lineas para validar por estado de criterio
+            //if (0 < cd.Count(p => p.EEstado != BLL.Enums.EEstadoConjuntoDatos.Verificacion))
+            //    return PartialView("_SaveError", new ErrorModel() { Title = "Información Incompleta", Message = new List<string>() { "Por favor diligencie y guarde toda la información solicitada" } });
+            if ((cd.Count(p => p.EEstado == BLL.Enums.EEstadoConjuntoDatos.Desarrollo) +
+                 cd.Count(p => p.EEstado == BLL.Enums.EEstadoConjuntoDatos.Correccion) +
+                 cd.Count(p => p.EEstado == BLL.Enums.EEstadoConjuntoDatos.Muestreo)) > 0)
                 return PartialView("_SaveError", new ErrorModel() { Title = "Información Incompleta", Message = new List<string>() { "Por favor diligencie y guarde toda la información solicitada" } });
-
             CriterioDC model = await CriterioAd.Instance.GetById(id);
 
             ViewBag.ApiUrl = GetApiUrl("/Api/Criterio/Save/");

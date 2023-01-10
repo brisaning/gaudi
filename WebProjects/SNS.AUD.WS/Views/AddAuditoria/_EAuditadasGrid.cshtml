@@ -6,11 +6,12 @@
     {
         columns.Add(model => model.Id).Css("hidden");
         columns.Add(model => model.Nit).Titled("Nit");
+        columns.Add(model => model.CodigoEntidad).Titled("CódigoEntidad");
         columns.Add(model => model.RazonSocial).Titled("RazonSocial");
         columns.Add(model => model.Activo).Titled("Activo").RenderedAs(foo => @MVCHelpers.RenderBool(foo.Activo));
         columns.Add(model =>
         "<div class=\"btn-group \" >"
-        + "<input type=\"radio\" id=\"IdAuditado\" name =\"IdAuditado\" value=\"" + model.Id + "\">"
+        + "<input type=\"radio\" id=\"IdAuditado\" name =\"IdAuditado\" value=\"" + model.IdTrGrupoClasificacion + "\">"
         + "</div>").Encoded(false).Css("text-center");
     })
     .Id("EAuditadasGrid")

@@ -117,17 +117,29 @@ namespace SNS.AUD.BLL.Adapters
                 if (criterio.EEstado == EEstadoCriterio.Desarrollo && model.EEstado != EEstadoCriterio.Verificacion)
                     throw new InvalidOperationException("Actualización no permitida");
 
-
+                if (criterio.EEstado == EEstadoCriterio.Finalizado)
+                    throw new InvalidOperationException("Actualización no permitida ");
 
                 List<ConjuntoDatosDC> cd = await ConjuntoDatosAd.Instance.GetList(model.Id);
 
 
-                if (model.EEstado == EEstadoCriterio.Verificacion && 0 < cd.Count(p => p.EEstado != EEstadoConjuntoDatos.Verificacion))
+               
+                // Se comentarean las dos lineas para validar por estado de criterio
+                //if (model.EEstado == EEstadoCriterio.Verificacion && 0 < cd.Count(p => p.EEstado != EEstadoConjuntoDatos.Verificacion))
+                //    throw new InvalidOperationException("Por favor diligencie y guarde toda la información solicitada");
+                // 1. Cuando el Criterio esta en Desarrollo
+                if (model.EEstado == EEstadoCriterio.Desarrollo && 0 < cd.Count(p => p.EEstado != EEstadoConjuntoDatos.Verificacion))
                     throw new InvalidOperationException("Por favor diligencie y guarde toda la información solicitada");
-
+                // 2. Cuando el criterio esta en Verificacion
+                if (model.EEstado == EEstadoCriterio.Verificacion && (cd.Count(p => p.EEstado == EEstadoConjuntoDatos.Desarrollo) + cd.Count(p => p.EEstado == EEstadoConjuntoDatos.Muestreo)) > 0)
+                    throw new InvalidOperationException("Por favor diligencie y guarde toda la información solicitada");
+                // 3. Cuando el criterio esta en Correccion
+                if (model.EEstado == EEstadoCriterio.Correccion && (cd.Count(p => p.EEstado == EEstadoConjuntoDatos.Desarrollo) + cd.Count(p => p.EEstado == EEstadoConjuntoDatos.Muestreo)) > 0)
+                    throw new InvalidOperationException("Por favor diligencie y guarde toda la información solicitada");
                 if (0 < cd.Count(p => p.EEstado == EEstadoConjuntoDatos.Correccion))
                     model.EEstado = EEstadoCriterio.Correccion;
 
+              
                 if (model.EEstado == EEstadoCriterio.Finalizado && 0 < cd.Count(p => p.EEstado != EEstadoConjuntoDatos.Finalizado))
                     throw new InvalidOperationException("Por favor diligencie y guarde toda la información solicitada");
 

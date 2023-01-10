@@ -104,6 +104,12 @@
     <Compile Include="Model\CfgEstandar.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
+    <Compile Include="Model\CfgEtapa.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\CfgEtapaTipoAuditoria.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
     <Compile Include="Model\CfgHallazgo.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
@@ -146,6 +152,9 @@
     <Compile Include="Model\CriterioBateria.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
+    <Compile Include="Model\CriterioControl.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
     <Compile Include="Model\EntidadAud.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
@@ -165,6 +174,9 @@
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
     <Compile Include="Model\Festivos.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\GetAuditoriaControl_Result.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
     <Compile Include="Model\GnVigilado.cs">
@@ -213,6 +225,9 @@
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
     <Compile Include="Model\RolesModulo.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\UpdateEstadoCriterio_Result.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
     <Compile Include="Model\Validacion.cs">

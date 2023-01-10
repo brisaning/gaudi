@@ -287,7 +287,8 @@ namespace SNS.SSO.BLL.Adapters
                     if (model.Activo)
                         toUpdate.LockoutEndDateUtc = null;
                     else
-                        toUpdate.LockoutEndDateUtc = DateTime.MaxValue;
+                    toUpdate.LockoutEndDateUtc = DateTime.Today;
+                    toUpdate.EmailConfirmed = false;
                     await db.SaveChangesAsync(username);
                 }
                 return model;

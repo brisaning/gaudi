@@ -336,11 +336,13 @@ namespace SNS.AUD.BLL.DataContracts
         [DataMember]
         public int IdEstado { get; set; }
         [DataMember]
-        public int IdTrMunicipio { get; set; }
+        public int IdTrMunicipio { get; set; }       
         [DataMember]
         public Nullable<System.Guid> IdTrGrupoClasificacion { get; set; }
         [DataMember]
         public System.DateTime FechaUltimaModificacion { get; set; }
+        [DataMember]
+        public string CodigoEntidad { get; set; }
     }
     [DataContract]
     public class AuditoriaItemDC
@@ -387,6 +389,8 @@ namespace SNS.AUD.BLL.DataContracts
         public System.DateTime FechaFin { get; set; }
         [DataMember]
         public int CodigoAuditoria { get; set; }
+        [DataMember]
+        public string CodigoEntidad { get; set; }
         //Extension
         public EEstadoAuditoria EEstado { get { return (EEstadoAuditoria)Estado; } }
         public string FEstado { get { return EEstado.ToString(); } }
@@ -566,6 +570,8 @@ namespace SNS.AUD.BLL.DataContracts
         public string Municipio { get; set; }
         [DataMember]
         public int  CodigoAuditoria { get; set; }
+        [DataMember]
+        public string CodigoEntidad { get; set; }
         public EEstadoAuditoria EEstado { get { return (EEstadoAuditoria)Estado; } }
         public string FEstado { get { return EEstado.ToString(); } }
     }
