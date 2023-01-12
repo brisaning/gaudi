@@ -8,8 +8,8 @@
         columns.Add(model => model.Id).Css("hidden");
         columns.Add(model => model.Codigo).Titled("Codigo");
         columns.Add(model => model.Nombre).Titled("Nombre");
-        columns.Add(model => model.FechaInicialCorte).Titled("FechaInicialCorte");
-        columns.Add(model => model.FechaFinalCorte).Titled("FechaFinalCorte");
+        columns.Add(model => model.FechaInicialCorte).Titled("FechaInicialCorte").Formatted("{0: dd/MM/yyyy}");
+        columns.Add(model => model.FechaFinalCorte).Titled("FechaFinalCorte").Formatted("{0: dd/MM/yyyy}");
         columns.Add(model => model.Vigencia).Titled("Vigencia");
         columns.Add(model => model.Periodicidad).Titled("Periodicidad");
         columns.Add(model => model.Activo).Titled("Activo").RenderedAs(foo => @MVCHelpers.RenderBool(foo.Activo));
