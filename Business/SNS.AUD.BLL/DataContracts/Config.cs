@@ -485,7 +485,7 @@ namespace SNS.AUD.BLL.DataContracts
         public System.Guid Id { get; set; }
         [DataMember]
         [Required]
-        public int Codigo { get; set; }
+        public Enums.EEtapas  Codigo { get; set; }
         [DataMember]
         [Required]
         public string Nombre { get; set; }
