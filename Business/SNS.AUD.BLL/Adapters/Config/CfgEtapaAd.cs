@@ -84,7 +84,7 @@ namespace SNS.AUD.BLL.Adapters
                 CfgEtapa toAdd = new CfgEtapa()
                 {
                     Id = etapa.Id = Guid.NewGuid(),
-                    Codigo = etapa.Codigo,
+                    Codigo = (int)etapa.Codigo,
                     Nombre = etapa.Nombre,
                     DiasNotificaAnt=etapa.DiasNotificaAnt,
                     FechaInicial = etapa.FechaInicial,
@@ -125,7 +125,7 @@ namespace SNS.AUD.BLL.Adapters
                     if (toUpdate == null)
                         throw new InvalidOperationException();
 
-                    toUpdate.Codigo = model.Codigo;
+                    toUpdate.Codigo = (int)model.Codigo;
                     toUpdate.Nombre = model.Nombre;
                     toUpdate.DiasNotificaAnt = model.DiasNotificaAnt;
                     toUpdate.FechaInicial = model.FechaInicial;

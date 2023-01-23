@@ -108,4 +108,11 @@ namespace SNS.AUD.BLL.Enums
         Resolucion = 2,
         Acto = 3
     }
+    public enum EEtapas
+    {
+        CargueInformacion = 1,
+        RevisionVerificador = 2,
+        Ajustes = 3,
+        RevisionFinal = 4
+    }
 }
