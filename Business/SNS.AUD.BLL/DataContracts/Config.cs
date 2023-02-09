@@ -547,4 +547,54 @@ namespace SNS.AUD.BLL.DataContracts
         //public virtual CfgEtapa CfgEtapa { get; set; }
         //public virtual TrSubTipoVigiladoDC TrSubTipoVigilado { get; set; }
     }
+    [DataContract]
+    public partial class AuditoriaSNS
+    {
+        [DataMember]
+        public System.Guid Id { get; set; }
+        [DataMember]
+        public System.Guid IdAuditor { get; set; }
+        [DataMember]
+        public System.Guid IdTipoAuditoria { get; set; }
+        [DataMember]
+        public System.Guid IdAuditado { get; set; }
+        [DataMember]
+        public byte IdDepartamento { get; set; }
+        [DataMember]
+        public int IdMunicipio { get; set; }
+        [DataMember]
+        public System.DateTime FechaInicio { get; set; }
+        [DataMember]
+        public System.DateTime FechaFin { get; set; }
+        [DataMember]
+        public int Periodo { get; set; }
+        [DataMember]
+        public byte Estado { get; set; }
+        [DataMember]
+        public bool Activo { get; set; }
+        [DataMember]
+        public System.DateTime FechaReg { get; set; }
+        [DataMember]
+        public string UsuarioReg { get; set; }
+        [DataMember]
+        public System.DateTime FechaMod { get; set; }
+        [DataMember]
+        public string UsuarioMod { get; set; }
+        [DataMember]
+        public string TipoAuditoria { get; set; }
+        [DataMember]
+        public string Auditor { get; set; }
+        [DataMember]
+        public string Auditado { get; set; }
+        [DataMember]
+        public string Departamento { get; set; }
+        [DataMember]
+        public string Municipio { get; set; }
+        [DataMember]
+        public int CodigoAuditoria { get; set; }
+        [DataMember]
+        public string CodigoEntidad { get; set; }
+        public EEstadoAuditoria EEstado { get { return (EEstadoAuditoria)Estado; } }
+        public string FEstado { get { return EEstado.ToString(); } }
+    }
 }

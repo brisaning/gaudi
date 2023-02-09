@@ -254,5 +254,10 @@ namespace SNS.AUD.DAL.Model
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("InsertarSemillaEtapasTipoAuditoriaxEtapa", idCfgEtapaParameter, usuarioParameter);
         }
+    
+        public virtual ObjectResult<AuditoriaSNS> GetAuditoriaSNS()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<AuditoriaSNS>("GetAuditoriaSNS");
+        }
     }
 }
