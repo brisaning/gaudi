@@ -65,7 +65,7 @@ namespace SNS.RVCC.BLL.Adapters
                 using (RvccEntities db = new RvccEntities())
                 {
 
-                    result = await db.GnVigilado.Where(p => p.Nit.Contains(nit) || p.RazonSocial.Contains(razonSocial)).ToListAsync();
+                    result = await db.GnVigilado.Where(p => p.Activo == true && (p.Nit.Contains(nit) || p.RazonSocial.Contains(razonSocial))).ToListAsync();
                 }
 
                 List<GnVigiladoDC> retValue = new List<GnVigiladoDC>();
