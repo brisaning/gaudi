@@ -548,7 +548,7 @@ namespace SNS.AUD.BLL.DataContracts
         //public virtual TrSubTipoVigiladoDC TrSubTipoVigilado { get; set; }
     }
     [DataContract]
-    public partial class AuditoriaSNS
+    public partial class AuditoriaSnsDC
     {
         [DataMember]
         public System.Guid Id { get; set; }
