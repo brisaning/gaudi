@@ -1,0 +1,102 @@
+﻿@model IEnumerable<SNS.AUD.BLL.DataContracts.AuditoriaSnsDC>
+@using SNS.AUD.BLL.Enums
+
+
+@(Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.Id).Css("hidden");
+        columns.Add(model => model.CodigoAuditoria).Titled("Código");
+        columns.Add(model => model.CodigoEntidad).Titled("CódigoEntidad");
+        columns.Add(model => model.TipoAuditoria).Titled("Tipo");
+        columns.Add(model => model.Auditor).Titled("Auditor");
+        columns.Add(model => model.Auditado).Titled("Auditado");
+        columns.Add(model => model.Departamento).Titled("Departamento");
+        columns.Add(model => model.Municipio).Titled("Municipio");
+        columns.Add(model => model.FechaReg).Titled("FechaCreacion").Formatted("{0: dd/MM/yyyy}");
+        columns.Add(model => model.FechaInicio).Titled("FechaInicio").Formatted("{0: dd/MM/yyyy}");
+        columns.Add(model => model.FechaFin).Titled("FechaFin").Formatted("{0: dd/MM/yyyy}");
+        columns.Add(model => "<div class=\'"+ model.FEstado + "'>&nbsp;</div>").Encoded(false).Css("tight");
+        columns.Add(model => model.FEstado).Titled("Estado").Encoded(false).RenderedAs(x =>
+        {
+            switch (x.FEstado)
+            {
+                case "Desarrollo":
+                    return "Desarrollo";
+                case "Verificacion":
+                    return "Verificación";
+                case "Correccion":
+                    return "Corrección";
+                case "Cancelada":
+                    return "Cancelada";
+                case "Finalizada":
+                    return "Finalizada";
+                default:return x.FEstado;
+            }
+        }).Css("tightleft");
+        columns.Add(model =>
+    "<div class=\"btn-group \" >"
+    + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Detalle\" onclick=\"VerificacionJS.details.load('" + model.Id + "')\"><span class='glyphicon glyphicon-ok'></span></button>"
+    + "</div>").Encoded(false).Css("text-center");
+
+        columns.Add(model =>
+        "<div class=\"btn-group optionsCol\" >"
+
+     + "<button " + (model.EEstado.ToString() != EEstadoAuditoria.Finalizada.ToString() ? "disabled" : "") + " type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Generar Informe de Auditoria\" onclick=\"VerificacionJS.RptAuditoria.load('" + model.Id + "')\"><span class='glyphicon glyphicon-book'></span></button>"
+     + "<button " + (model.EEstado.ToString() != EEstadoAuditoria.Finalizada.ToString() ? "disabled" : "") + " type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Descargar Informe Firmado\" onclick=\"VerificacionJS.RptAuditoria.AuditoriaFirmado.open('" + model.Id + "')\"><span class='glyphicon glyphicon-paperclip'></span></button>"
+    + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Archivos Auditoría\" onclick=\"VerificacionJS.AuditoriaArchivos.open('" + model.Id + "')\"><span class='glyphicon glyphicon-file'></span></button>"
+            + "</div>").Encoded(false).Css("text-center").Titled("Informe de Auditoria");
+
+
+    }
+    )
+
+    .Id("CfgAuditoriaSnsGrid")
+    .Empty("No se encontraton resultados")
+    .Pageable(pager => { pager.PagesToDisplay = 3; pager.RowsPerPage = 20; })
+    .Filterable()
+    .Sortable()
+)
+
+<style>
+
+    .Desarrollo {
+        background-color: #0F52BA;
+        min-width: 15px;
+        border-radius: 50%;
+    }
+
+    .Verificacion {
+        background-color: #FEDC56;
+        min-width: 15px;
+        border-radius: 50%;
+    }
+
+    .Correccion {
+        background-color: #FA8128;
+        min-width: 15px;
+        border-radius: 50%;
+    }
+
+    .Cancelada {
+        background-color: #FF2800;
+        min-width: 15px;
+        border-radius: 50%;
+    }
+
+    .Finalizada {
+        background-color: forestgreen;
+        min-width: 15px;
+        border-radius: 50%;
+    }
+
+    .tight {
+        max-width: 25px;
+        border-right-style: none !important;
+    }
+
+    .tightleft {
+        border-left-style: none !important;
+    }
+</style>
