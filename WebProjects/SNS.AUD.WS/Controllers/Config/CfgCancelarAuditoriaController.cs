@@ -3,6 +3,7 @@ using SNS.AUD.BLL.DataContracts;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
 
@@ -21,8 +22,15 @@ namespace SNS.AUD.WS.Controllers
         public ActionResult CfgAuditoriaSnsGrid()
         {
             List<AuditoriaSnsDC> result = new List<AuditoriaSnsDC>();
-            result = CfgCancelarAuditoriasAd.Instance.GetList();
             return PartialView("_CfgAuditoriaSnsGrid", CfgCancelarAuditoriasAd.Instance.GetList());
         }
+       public ActionResult Cancel(Guid id)
+        {
+            ViewBag.ApiUrl = GetApiUrl("/Api/CfgCancelarAuditoria/Save/");
+            ViewBag.ApiToken = GetToken(ViewBag.ApiUrl);
+            return PartialView("Cancel", CfgCancelarAuditoriasAd.Instance.GetById(id));
+
+        }
+       
     }
 }

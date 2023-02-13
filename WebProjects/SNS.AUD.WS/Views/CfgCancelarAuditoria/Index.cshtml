@@ -6,3 +6,6 @@
     @Html.AjaxGrid(Url.Action("CfgAuditoriaSnsGrid"))
 </div>
 <script src="~/Scripts/Views/CfgCancelarAuditoriaJS.js"></script>
+<script>
+    CfgCancelarAuditoriaJS.cancel.url = "@Url.Action("Cancel", "CfgCancelarAuditoria")";
+</script>

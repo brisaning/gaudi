@@ -57,6 +57,28 @@ namespace SNS.AUD.BLL.Adapters
             }
         }
 
+        public AuditoriaSnsDC GetById(Guid ID)
+        {
+            try
+            {
+                AuditoriaSNS result = null;
+                using (AUDEntities db = new AUDEntities())
+                {
+                    result = db.GetAuditoriaSNS().Where(a=>a.Id==ID).FirstOrDefault();
+                }
+
+                AuditoriaSnsDC model = new AuditoriaSnsDC();            
+                model = VerMap.Map<AuditoriaSNS, AuditoriaSnsDC>(result);
+                return model;
+
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+
         public async Task<AuditoriaSnsDC> Update(AuditoriaSnsDC Auditoria, string username)
         {
             try
@@ -82,8 +104,6 @@ namespace SNS.AUD.BLL.Adapters
                 throw;
             }
         }
-
-
 
         public async Task<AuditoriaSnsDC> UpdateState(AuditoriaSnsDC model, string username)
         {
