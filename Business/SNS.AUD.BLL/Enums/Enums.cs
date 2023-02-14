@@ -10,7 +10,7 @@ namespace SNS.AUD.BLL.Enums
         Correccion = 3,
         Cancelada = 4,
         Finalizada = 5,
-        FinalizacionSNS = 6,
+        CanceladaIncumple = 6,
     }
     public enum EEstadoCriterio
     {

@@ -248,7 +248,7 @@ namespace SNS.AUD.BLL.Adapters
             {
                 AuditoriaDC aud = await GetById(model.Id);
                 //Inicio - Ajuste para cuando la auditoria esta cancelada JLR
-                if (aud.EEstado == EEstadoAuditoria.Cancelada || aud.EEstado == EEstadoAuditoria.Finalizada || aud.EEstado == EEstadoAuditoria.FinalizacionSNS)
+                if (aud.EEstado == EEstadoAuditoria.Cancelada || aud.EEstado == EEstadoAuditoria.Finalizada || aud.EEstado == EEstadoAuditoria.CanceladaIncumple)
                     throw new InvalidOperationException("Actualización no permitida, Auditoria en estado bloqueante");
                 //Fin - Ajuste JLR
                 if (aud.EEstado == Enums.EEstadoAuditoria.Desarrollo && model.EEstado != Enums.EEstadoAuditoria.Verificacion)
