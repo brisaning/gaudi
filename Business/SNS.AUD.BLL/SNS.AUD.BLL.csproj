@@ -76,6 +76,7 @@
     <Compile Include="Adapters\Auditoria\ConjuntoDatosAd.cs" />
     <Compile Include="Adapters\Auditoria\ColumnaAd.cs" />
     <Compile Include="Adapters\Config\CfgBateriaAd.cs" />
+    <Compile Include="Adapters\Config\CfgCancelarAuditoriasAd.cs" />
     <Compile Include="Adapters\Config\CfgColumnaMuestraAd.cs" />
     <Compile Include="Adapters\Config\CfgComponenteAd.cs" />
     <Compile Include="Adapters\Config\CfgEtapaAd.cs" />
