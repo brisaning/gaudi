@@ -32,7 +32,9 @@
                     return "Cancelada";
                 case "Finalizada":
                     return "Finalizada";
-                default:return x.FEstado;
+                case "CerradaIncumple":
+                    return "Cerrada Por Incumplimiento";
+                default: return x.FEstado;
             }
         }).Css("tightleft");
         columns.Add(model =>
@@ -86,6 +88,12 @@
 
     .Finalizada {
         background-color: forestgreen;
+        min-width: 15px;
+        border-radius: 50%;
+    }
+
+    .CerradaIncumple {
+        background-color: #ff00d7;
         min-width: 15px;
         border-radius: 50%;
     }

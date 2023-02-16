@@ -102,9 +102,13 @@ namespace SNS.AUD.BLL.Adapters
             try
             {
                 ConjuntoDatosDC cd = await ConjuntoDatosAd.Instance.GetById(model.Id);
-                    CriterioDC criterio = await CriterioAd.Instance.GetById(cd.IdCriterio);
+                CriterioDC criterio = await CriterioAd.Instance.GetById(cd.IdCriterio);
                 AuditoriaDC audi = await AuditoriaAd.Instance.GetByConjuntoDatosId(model.Id);
                 //Flujos Permitidos
+                //Inicio - Ajuste para cuando la auditoria esta cancelada o finalizada o finalizadaSNS - JLR
+                if (audi.EEstado == EEstadoAuditoria.Cancelada || audi.EEstado == EEstadoAuditoria.Finalizada || audi.EEstado == EEstadoAuditoria.CerradaIncumple)
+                    throw new InvalidOperationException("Actualización no permitida, Auditoria en estado bloqueante");
+                //Fin - Ajuste JLR
                 if (cd.EEstado == model.EEstado)
                     throw new InvalidOperationException("Actualización no permitida");
 
@@ -169,6 +173,12 @@ namespace SNS.AUD.BLL.Adapters
             try
             {
                 //Flujos Permitidos
+                //Inicio - Ajuste para cuando la auditoria esta cancelada JLR
+                AuditoriaDC audi = await AuditoriaAd.Instance.GetByConjuntoDatosId(model.Id);
+                if (audi.EEstado == EEstadoAuditoria.Cancelada)
+                    throw new InvalidOperationException("Actualización no permitida, Auditoria Cancelada");
+                //Fin - Ajuste JLR
+
                 if (model.EEstado != EEstadoConjuntoDatos.Desarrollo && model.EEstado != EEstadoConjuntoDatos.Correccion && model.EEstado != Enums.EEstadoConjuntoDatos.Muestreo)
                 {
                     throw new InvalidOperationException("Operación no permitida");
