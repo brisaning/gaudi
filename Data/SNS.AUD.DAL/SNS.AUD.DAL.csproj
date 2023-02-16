@@ -76,6 +76,9 @@
     <Compile Include="Model\AuditoriaItem.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
+    <Compile Include="Model\AuditoriaSNS.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
     <Compile Include="Model\AuditoriasVer.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>

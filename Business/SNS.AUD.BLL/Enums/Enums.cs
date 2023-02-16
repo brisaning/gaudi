@@ -10,7 +10,7 @@ namespace SNS.AUD.BLL.Enums
         Correccion = 3,
         Cancelada = 4,
         Finalizada = 5,
-        FinalizacionSNS = 6,
+        CerradaIncumple = 6,
     }
     public enum EEstadoCriterio
     {
@@ -107,5 +107,12 @@ namespace SNS.AUD.BLL.Enums
         [Display(Name = "Resolución", ResourceType = typeof(ETipoArchivo))]
         Resolucion = 2,
         Acto = 3
+    }
+    public enum EEtapas
+    {
+        CargueInformacion = 1,
+        RevisionVerificador = 2,
+        Ajustes = 3,
+        RevisionFinal = 4
     }
 }
