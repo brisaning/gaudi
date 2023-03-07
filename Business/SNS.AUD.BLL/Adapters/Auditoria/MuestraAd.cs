@@ -112,6 +112,99 @@ namespace SNS.AUD.BLL.Adapters
                         await db.SaveChangesAsync(username);
                     }
                 }
+                else if (model.SinPlantillaNA)
+                {
+                  
+
+                        //await db.SaveChangesAsync(username);
+
+                        //}
+                        //                    String XML= 'NEWID(), '62D45744 - 5FC8 - 49A0 - 9AB9 - 2970D35EFF9C',0,
+                        //'<RegistroXML Orden="2" Id="7089958d-7b1e-4d3a-9894-1cccb8796a50"><IdConjuntoDatos>62d45744-5fc8-49a0-9ab9-2970d35eff9c</IdConjuntoDatos><Columnas></Columnas></RegistroXML>',1, GETDATE(),'josel.rojas', GETDATE(),'josel.rojas')'
+                        ///insert registro
+                        // List<RegistroXML> regList = new List<RegistroXML>();
+
+                        var id= Guid.NewGuid();
+                    RegistroXML xmlNA = new RegistroXML()
+                    {
+                        Activo = true,
+                        Columnas = new List<ColumnaXML>(),
+                        Id = id,
+                        IdConjuntoDatos = model.IdConjuntoDatos,
+                        Orden = 0
+                    };
+
+                   // regList.Add(xmlNA);
+                        //  List<Registro> ToAddNa = new List<Registro>();
+                        Registro r = new Registro()
+                        {
+                            Id = id,
+                            IdConjuntoDatos = model.IdConjuntoDatos,
+                            Orden =0,
+                            RegistroXML = Serializer.SerializeToXml(xmlNA),
+                            Activo = true,
+                            UsuarioReg = username,
+                            FechaReg = DateTime.Now,
+                            UsuarioMod = username,
+                            FechaMod = DateTime.Now
+                        };                     
+                     //   ToAddNa.Add(r);
+                    using (AUDEntities db = new AUDEntities())
+                    {
+                        ConjuntoDatos conjuntoDatos = await db.ConjuntoDatos.FindAsync(model.IdConjuntoDatos);
+                        conjuntoDatos.Estado = (int)Enums.EEstadoConjuntoDatos.Muestreo;
+                        conjuntoDatos.UsuarioMod = username;
+                        conjuntoDatos.FechaMod = DateTime.Now;
+                       db.Registro.Add(r);
+
+
+                        List<CfgColumnaMuestraDC> muestra = await CfgColumnaMuestraAd.Instance.GetList(cd.IdCfgConjuntoDatos);
+
+                        //ConjuntoDatos conjuntoDatos = await db.ConjuntoDatos.FindAsync(model.IdConjuntoDatos);
+                        //conjuntoDatos.Estado = (int)Enums.EEstadoConjuntoDatos.Verificacion;
+                        //conjuntoDatos.UsuarioMod = username;
+                        //conjuntoDatos.FechaMod = DateTime.Now;
+
+                        //Tipo de datos que se evaluan Cumple/No Cumple y Cumple/No Aplica
+                        List<Guid> TipoDato = new List<Guid>() { new Guid("0DB051F7-DB5D-4213-8F9D-41C79D2C36CC"),
+                        new Guid("02BE90CF-BF31-4826-ADA3-EB95072B7B4C"),
+                        new Guid("D77AD9A8-5635-4644-B762-D9C039D2304B") };
+
+                        foreach (ColumnaDC col in Columnas.Where(p => TipoDato.Contains(p.IdCfgTipoDato)))
+                        {
+                            EvalConjunto Current = new EvalConjunto()
+                            {
+                                IdConjuntoDatos = model.IdConjuntoDatos,
+                                IdColumna = col.Id,
+                                Cumple = 1,
+                                NoCumple = 0,
+                                UsuarioReg = username,
+                                FechaReg = DateTime.Now,
+                                UsuarioMod = username,
+                                FechaMod = DateTime.Now
+                            };
+
+                            EvalConjunto e = await db.EvalConjunto.FindAsync(Current.IdConjuntoDatos, Current.IdColumna);
+
+                            if (e == null)
+                            {
+                                db.EvalConjunto.Add(Current);
+                            }
+                            else
+                            {
+                                e.Cumple = Current.Cumple;
+                                e.NoCumple = Current.NoCumple;
+                                e.UsuarioMod = username;
+                                e.FechaMod = DateTime.Now;
+                            }
+                        }
+
+                        await db.SaveChangesAsync(username);
+                    }
+
+
+
+                }
                 else
                 {
                     List<CfgColumnaMuestraDC> muestra = await CfgColumnaMuestraAd.Instance.GetList(cd.IdCfgConjuntoDatos);
@@ -266,26 +359,26 @@ namespace SNS.AUD.BLL.Adapters
                         conjuntoDatos.FechaMod = DateTime.Now;
 
 
-                        Muestra m = await db.Muestra.FindAsync(model.IdConjuntoDatos, model.IdCfgMuestra);
+                        //Muestra m = await db.Muestra.FindAsync(model.IdConjuntoDatos, model.IdCfgMuestra);
 
-                        if (m == null)
-                        {
-                            m = new Muestra()
-                            {
-                                IdConjuntoDatos = model.IdConjuntoDatos,
-                                IdCfgMuestra = model.IdCfgMuestra,
-                                TotalRegistros = totalRegistros,
-                                UsuarioReg = username,
-                                FechaReg = DateTime.Now,
-                                UsuarioMod = username,
-                                FechaMod = DateTime.Now
-                            };
-                            db.Muestra.Add(m);
-                        }
-                        else
-                        {
-                            throw new InvalidOperationException("Ya se encuentra cargada la informción solicitada");
-                        }
+                        //if (m == null)
+                        //{
+                        //    m = new Muestra()
+                        //    {
+                        //        IdConjuntoDatos = model.IdConjuntoDatos,
+                        //        IdCfgMuestra = model.IdCfgMuestra,
+                        //        TotalRegistros = totalRegistros,
+                        //        UsuarioReg = username,
+                        //        FechaReg = DateTime.Now,
+                        //        UsuarioMod = username,
+                        //        FechaMod = DateTime.Now
+                        //    };
+                        //    db.Muestra.Add(m);
+                        //}
+                        //else
+                        //{
+                        //    throw new InvalidOperationException("Ya se encuentra cargada la informción solicitada");
+                        //}
 
                         db.Registro.AddRange(ToAdd);
                         await db.SaveChangesAsync(username);

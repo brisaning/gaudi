@@ -35,8 +35,11 @@
             <div class="form-group">
                 <label id="lblEPSNAplica" class="control-label col-md-3">No Aplica</label>
                 <div class="col-md-8">
-                    @Html.CheckBoxFor(m => m.SinPlantilla, htmlAttributes: new { @class = "checkbox", onchange = "desHabilitarNA(this);" })
+                    @Html.CheckBoxFor(m => m.SinPlantillaNA, htmlAttributes: new { @class = "checkbox", onchange = "desHabilitarNA(this);" })
                     <label id="lblEPSNA" class="control-label col-md-4">Cuando la entidad auditada manifieste, que no hubo casos frente al criterio a evaluar y durante el período a auditar</label>
+                    <button type="button" class="btn btn-primary" data-toggle="tooltip" data-placement="top" title="Subir" onclick="CriterioJS.muestra.add.submit();">
+                        <span class="glyphicon glyphicon-upload"> </span> Subir
+                    </button>
                 </div>
             </div>
         </div>

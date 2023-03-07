@@ -140,11 +140,14 @@ var CriterioJS = {
             jsUtils.openModal('', this.url + '/' + id);
         },
         add: {
+            
              apiUrl: '',
             apiToken: '',
             submit: function () {
+                debugger;
                 var file = document.querySelector('#Base64').files[0];
                 var sinPlantilla = $('#SinPlantilla');
+                var sinPlantillaNa = $('#SinPlantillaNA');
 
                 var obj = $("#AddForm").serializeObject();
                 console.log(obj);
@@ -155,6 +158,14 @@ var CriterioJS = {
                     jsUtils.showProgress();
                     obj.Base64 = "EPS no suministra plantilla";
                     obj.SinPlantilla = true;
+                    CriterioJS.muestra.add.load(obj);
+                }
+                else if (sinPlantillaNa.prop('checked'))
+                {
+                    debugger;
+                    jsUtils.showProgress();
+                    obj.Base64 = "EPS No Aplica plantilla";
+                    obj.SinPlantillaNA = true;
                     CriterioJS.muestra.add.load(obj);
                 }
                 else {

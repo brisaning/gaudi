@@ -60,6 +60,7 @@ namespace SNS.AUD.WS.Controllers
             ViewBag.FechaFin = aud.FechaFin.ToString("dd/MM/yyyy");
             ViewBag.FechaInicial = aud.FechaInicio.Value.ToString("dd/MM/yyyy");
             ViewBag.Columns = await ColumnaAd.Instance.GetList(id);
+            var aux1 = await ConjuntoDatosAd.Instance.GetGrid(id);
             return PartialView("_RegistroGrid", await ConjuntoDatosAd.Instance.GetGrid(id));
 
         }

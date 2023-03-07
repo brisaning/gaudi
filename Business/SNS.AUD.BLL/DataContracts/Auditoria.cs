@@ -501,6 +501,8 @@ namespace SNS.AUD.BLL.DataContracts
         public string Base64 { get; set; }
         [DataMember]
         public bool SinPlantilla { get; set; }
+        [DataMember]
+        public bool SinPlantillaNA { get; set; }
     }
     [DataContract]
     public partial class HallazgoDC
