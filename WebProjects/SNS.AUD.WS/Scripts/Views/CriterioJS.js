@@ -17,6 +17,7 @@ var CriterioJS = {
             jsUtils.openModal('', this.url);
         },
         submit: function () {
+            debugger;
             var obj = $("#SaveForm").serializeObject();
             ApiClient.AjaxPost(JSON.stringify(obj), this);
         },
@@ -270,7 +271,7 @@ var CriterioJS = {
         apiUrl: '',
         apiToken: '',
         submit: function (inp) {
-            debugger
+            debugger;
             var tipo = $(inp).attr("tipo");
             if (tipo == "Lista") {
                 $("#" + $(inp).attr("target")).val($(inp).children("option:selected").val());
