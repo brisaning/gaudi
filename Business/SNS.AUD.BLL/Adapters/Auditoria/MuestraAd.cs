@@ -135,7 +135,8 @@ namespace SNS.AUD.BLL.Adapters
                             UsuarioReg = username,
                             FechaReg = DateTime.Now,
                             UsuarioMod = username,
-                            FechaMod = DateTime.Now
+                            FechaMod = DateTime.Now,
+                            Noaplica=true
                         };                     
 
                     using (AUDEntities db = new AUDEntities())

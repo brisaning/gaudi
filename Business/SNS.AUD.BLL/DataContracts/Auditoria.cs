@@ -235,6 +235,8 @@ namespace SNS.AUD.BLL.DataContracts
         [DataMember]
         public string UsuarioMod { get; set; }
         [DataMember]
+        public bool Noaplica { get; set; } 
+        [DataMember]
         public List<RegistroXML> Registro { get; set; }
     }
     [DataContract]

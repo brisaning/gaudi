@@ -190,9 +190,14 @@ namespace SNS.AUD.BLL.Adapters
                 List<ColumnaDC> Columnas = await ColumnaAd.Instance.GetList(model.Id);
                 List<RegistroXML> registros = await GetListRegistroXML(model.Id);
                 List<EvalConjuntoDC> retValue = new List<EvalConjuntoDC>();
+                List<RegistroDC> registro = await RegistroAd.Instance.GetList(model.Id);
+                if (registro.FirstOrDefault() != null && registro.FirstOrDefault().Noaplica)
+                {
+                    NoAPlicaCjtoNull = true;
+                }
 
 
-                    using (AUDEntities db = new AUDEntities())
+                using (AUDEntities db = new AUDEntities())
                     {
                         //Tipo de datos que se evaluan Cumple/No Cumple y Cumple/No Aplica
                         List<Guid> TipoDato = new List<Guid>() { new Guid("0DB051F7-DB5D-4213-8F9D-41C79D2C36CC"),
@@ -201,7 +206,24 @@ namespace SNS.AUD.BLL.Adapters
 
                         foreach (ColumnaDC col in Columnas.Where(p => TipoDato.Contains(p.IdCfgTipoDato)))
                         {
-                            if (!NoAPlicaCjtoNull)
+                            if (NoAPlicaCjtoNull)
+                            {
+                                EvalConjunto CurrentNA = new EvalConjunto()
+                                {
+                                    IdConjuntoDatos = model.Id,
+                                    IdColumna = col.Id,
+                                    Cumple = 1,
+                                    NoCumple = 0,
+                                    UsuarioReg = username,
+                                    FechaReg = DateTime.Now,
+                                    UsuarioMod = username,
+                                    FechaMod = DateTime.Now
+                                };
+
+                                retValue.Add(await UpdateEvalConjuntoDC(CurrentNA, username));
+                                break;
+                            }
+                            else
                             {
 
                                 EvalConjunto Current = new EvalConjunto()
@@ -219,12 +241,6 @@ namespace SNS.AUD.BLL.Adapters
                                 foreach (RegistroXML r in registros)
                                 {
                                     ColumnaXML colXml = r.Columnas.FirstOrDefault(p => p.Id == col.Id);
-
-                                    if (colXml == null && registros.Count()==1)
-                                    {
-                                        NoAPlicaCjtoNull = true;
-                                        break;
-                                    }
 
                                     if (colXml == null)
                                         colXml = r.Columnas.FirstOrDefault(p => p.Id == col.IdCfgColumna);
@@ -244,31 +260,8 @@ namespace SNS.AUD.BLL.Adapters
                                     else
                                         Current.Cumple++;
                                 }
-
-                                if (NoAPlicaCjtoNull) 
-                                {
-                                    EvalConjunto CurrentNA = new EvalConjunto()
-                                    {
-                                        IdConjuntoDatos = model.Id,
-                                        IdColumna = col.Id,
-                                        Cumple = 1,
-                                        NoCumple = 0,
-                                        UsuarioReg = username,
-                                        FechaReg = DateTime.Now,
-                                        UsuarioMod = username,
-                                        FechaMod = DateTime.Now
-                                    };
-
-                                    retValue.Add(await UpdateEvalConjuntoDC(CurrentNA, username));
-                                }                           
-                                 else
-                                    retValue.Add(await UpdateEvalConjuntoDC(Current, username));
-
-                            }
-                            else
-                            {
-                                break;
-                            }
+                                retValue.Add(await UpdateEvalConjuntoDC(Current, username));
+                           }
                         }
 
                     }
