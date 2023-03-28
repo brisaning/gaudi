@@ -172,9 +172,12 @@ namespace SNS.AUD.BLL.Adapters
         {
             try
             {
+
+                bool NoAPlicaCjtoNull = false;
                 //Flujos Permitidos
                 //Inicio - Ajuste para cuando la auditoria esta cancelada JLR
                 AuditoriaDC audi = await AuditoriaAd.Instance.GetByConjuntoDatosId(model.Id);
+
                 if (audi.EEstado == EEstadoAuditoria.Cancelada)
                     throw new InvalidOperationException("Actualización no permitida, Auditoria Cancelada");
                 //Fin - Ajuste JLR
@@ -187,55 +190,83 @@ namespace SNS.AUD.BLL.Adapters
                 List<ColumnaDC> Columnas = await ColumnaAd.Instance.GetList(model.Id);
                 List<RegistroXML> registros = await GetListRegistroXML(model.Id);
                 List<EvalConjuntoDC> retValue = new List<EvalConjuntoDC>();
+                List<RegistroDC> registro = await RegistroAd.Instance.GetList(model.Id);
+                if (registro.FirstOrDefault() != null && registro.FirstOrDefault().Noaplica)
+                {
+                    NoAPlicaCjtoNull = true;
+                }
+
 
                 using (AUDEntities db = new AUDEntities())
-                {
-                    //Tipo de datos que se evaluan Cumple/No Cumple y Cumple/No Aplica
-                    List<Guid> TipoDato = new List<Guid>() { new Guid("0DB051F7-DB5D-4213-8F9D-41C79D2C36CC"),
+                    {
+                        //Tipo de datos que se evaluan Cumple/No Cumple y Cumple/No Aplica
+                        List<Guid> TipoDato = new List<Guid>() { new Guid("0DB051F7-DB5D-4213-8F9D-41C79D2C36CC"),
                         new Guid("02BE90CF-BF31-4826-ADA3-EB95072B7B4C"),
                         new Guid("D77AD9A8-5635-4644-B762-D9C039D2304B") };
 
-                    foreach (ColumnaDC col in Columnas.Where(p => TipoDato.Contains(p.IdCfgTipoDato)))
-                    {
-                        EvalConjunto Current = new EvalConjunto()
+                        foreach (ColumnaDC col in Columnas.Where(p => TipoDato.Contains(p.IdCfgTipoDato)))
                         {
-                            IdConjuntoDatos = model.Id,
-                            IdColumna = col.Id,
-                            Cumple = 0,
-                            NoCumple = 0,
-                            UsuarioReg = username,
-                            FechaReg = DateTime.Now,
-                            UsuarioMod = username,
-                            FechaMod = DateTime.Now
-                        };
-
-                        foreach (RegistroXML r in registros)
-                        {
-                            ColumnaXML colXml = r.Columnas.FirstOrDefault(p => p.Id == col.Id);
-                            if (colXml == null)
-                                colXml = r.Columnas.FirstOrDefault(p => p.Id == col.IdCfgColumna);
-                            if (colXml == null)
-                                throw new InvalidOperationException("Registro inválido");
-
-                            if (col.IdCfgTipoDato == new Guid("D77AD9A8-5635-4644-B762-D9C039D2304B"))
+                            if (NoAPlicaCjtoNull)
                             {
-                                Current.NoCumple++;
-                                continue;
-                            }
+                                EvalConjunto CurrentNA = new EvalConjunto()
+                                {
+                                    IdConjuntoDatos = model.Id,
+                                    IdColumna = col.Id,
+                                    Cumple = 1,
+                                    NoCumple = 0,
+                                    UsuarioReg = username,
+                                    FechaReg = DateTime.Now,
+                                    UsuarioMod = username,
+                                    FechaMod = DateTime.Now
+                                };
 
-                            if (string.IsNullOrEmpty(colXml.Valor))
-                                Current.NoCumple++;
-                            else if (colXml.Valor.ToUpper() == "NO CUMPLE")
-                                Current.NoCumple++;
+                                retValue.Add(await UpdateEvalConjuntoDC(CurrentNA, username));
+                                break;
+                            }
                             else
-                                Current.Cumple++;
+                            {
+
+                                EvalConjunto Current = new EvalConjunto()
+                                {
+                                    IdConjuntoDatos = model.Id,
+                                    IdColumna = col.Id,
+                                    Cumple = 0,
+                                    NoCumple = 0,
+                                    UsuarioReg = username,
+                                    FechaReg = DateTime.Now,
+                                    UsuarioMod = username,
+                                    FechaMod = DateTime.Now
+                                };
+
+                                foreach (RegistroXML r in registros)
+                                {
+                                    ColumnaXML colXml = r.Columnas.FirstOrDefault(p => p.Id == col.Id);
+
+                                    if (colXml == null)
+                                        colXml = r.Columnas.FirstOrDefault(p => p.Id == col.IdCfgColumna);
+                                    if (colXml == null)
+                                        throw new InvalidOperationException("Registro inválido");
+
+                                    if (col.IdCfgTipoDato == new Guid("D77AD9A8-5635-4644-B762-D9C039D2304B"))
+                                    {
+                                        Current.NoCumple++;
+                                        continue;
+                                    }
+
+                                    if (string.IsNullOrEmpty(colXml.Valor))
+                                        Current.NoCumple++;
+                                    else if (colXml.Valor.ToUpper() == "NO CUMPLE")
+                                        Current.NoCumple++;
+                                    else
+                                        Current.Cumple++;
+                                }
+                                retValue.Add(await UpdateEvalConjuntoDC(Current, username));
+                           }
                         }
 
-                        retValue.Add(await UpdateEvalConjuntoDC(Current, username));
                     }
+                    return retValue;
 
-                }
-                return retValue;
             }
             catch (Exception ex)
             {

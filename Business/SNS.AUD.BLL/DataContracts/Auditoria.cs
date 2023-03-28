@@ -235,6 +235,8 @@ namespace SNS.AUD.BLL.DataContracts
         [DataMember]
         public string UsuarioMod { get; set; }
         [DataMember]
+        public bool Noaplica { get; set; } 
+        [DataMember]
         public List<RegistroXML> Registro { get; set; }
     }
     [DataContract]
@@ -501,6 +503,8 @@ namespace SNS.AUD.BLL.DataContracts
         public string Base64 { get; set; }
         [DataMember]
         public bool SinPlantilla { get; set; }
+        [DataMember]
+        public bool SinPlantillaNA { get; set; }
     }
     [DataContract]
     public partial class HallazgoDC
