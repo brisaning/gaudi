@@ -10,8 +10,8 @@
         columns.Add(model => model.Codigo).Titled("Orden");
         columns.Add(model => model.Nombre).Titled("Nombre");
         columns.Add(model => model.DiasNotificaAnt).Titled("Dias Notificacion");
-        columns.Add(model => model.FechaInicial).Titled("FechaInicial");
-        columns.Add(model => model.FechaFinal).Titled("FechaFinal");
+        columns.Add(model => model.FechaInicial).Titled("FechaInicial").Formatted("{0: dd/MM/yyyy}");
+        columns.Add(model => model.FechaFinal).Titled("FechaFinal").Formatted("{0: dd/MM/yyyy}");
         //columns.Add(model => model.IdCfgPeriodo).Titled("IdCfgPeriodo");
         columns.Add(model => model.Activo).Titled("Activo").RenderedAs(foo => @MVCHelpers.RenderBool(foo.Activo));
         columns.Add(model =>

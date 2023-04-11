@@ -31,6 +31,8 @@
                     return "Cancelada";
                 case "Finalizada":
                     return "Finalizada";
+                case "CerradaIncumple":
+                    return "Cerrada por Incumplimiento";
                 default: return x.FEstado;
             }
         }).Css("tightleft");
@@ -82,6 +84,12 @@
 
         .Finalizada {
             background-color: forestgreen;
+            min-width: 15px;
+            border-radius: 50%;
+        }
+
+        .CerradaIncumple {
+            background-color: #ff00d7;
             min-width: 15px;
             border-radius: 50%;
         }

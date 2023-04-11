@@ -241,6 +241,7 @@
     <Compile Include="Api\Config\ApiCfgPeriodo.cs" />
     <Compile Include="Api\Config\ApiCfgRangoMuestra.cs" />
     <Compile Include="Api\Config\ApiCfgColumnaMuestra.cs" />
+    <Compile Include="Api\Config\ApiCfgCancelarAuditoria.cs" />
     <Compile Include="Api\General\ApiMunicipio.cs" />
     <Compile Include="Api\General\ApiSubTipoVigilado.cs" />
     <Compile Include="Api\General\ApiDepartamento.cs" />
@@ -302,6 +303,7 @@
     <Compile Include="Controllers\Auditoria\EntidadVerificadoraController.cs" />
     <Compile Include="Controllers\Auditoria\EntidadAuditoraController.cs" />
     <Compile Include="Controllers\Config\CfgBateriaController.cs" />
+    <Compile Include="Controllers\Config\CfgCancelarAuditoriaController.cs" />
     <Compile Include="Controllers\Config\CfgComponenteController.cs" />
     <Compile Include="Controllers\Config\CfgEtapaController.cs" />
     <Compile Include="Controllers\Config\CfgHallazgoController.cs" />
@@ -430,6 +432,7 @@
     <Content Include="Scripts\moment.min.js" />
     <Content Include="Scripts\MvcGrid\mvc-grid.js" />
     <Content Include="Scripts\site.js" />
+    <Content Include="Scripts\Views\CfgCancelarAuditoriaJS.js" />
     <Content Include="Scripts\Views\CfgComponenteJS.js" />
     <Content Include="Scripts\Views\CfgEtapaJS.js" />
     <Content Include="Scripts\Views\CfgPeriodoJS.js" />
@@ -625,6 +628,9 @@
     <Content Include="Views\CfgEtapa\Edit.cshtml" />
     <Content Include="Views\CfgEtapa\_CfgEtapaTipoAuditoriaGrid.cshtml" />
     <Content Include="Views\CfgEtapa\TipoAuditorias.cshtml" />
+    <Content Include="Views\CfgCancelarAuditoria\Index.cshtml" />
+    <Content Include="Views\CfgCancelarAuditoria\_CfgAuditoriaSnsGrid.cshtml" />
+    <Content Include="Views\CfgCancelarAuditoria\Cancel.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

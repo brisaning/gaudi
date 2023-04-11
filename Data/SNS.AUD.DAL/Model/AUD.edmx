@@ -1314,6 +1314,7 @@
         <Function Name="GetAuditoriasByVerificador" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="IdVerificador" Type="varchar" Mode="In" />
         </Function>
+        <Function Name="GetAuditoriaSNS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD" />
         <Function Name="GetCfgCriterioBateria" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="CfgBateriaId" Type="nvarchar" Mode="In" />
         </Function>
@@ -1912,6 +1913,7 @@
             <Parameter Name="IdCfgEtapa" Mode="In" Type="Guid" />
             <Parameter Name="Usuario" Mode="In" Type="String" />
           </FunctionImport>
+          <FunctionImport Name="GetAuditoriaSNS" ReturnType="Collection(Model.AuditoriaSNS)" />
           </EntityContainer>
         <ComplexType Name="Vigilado">
           <Property Type="String" Name="UserId" Nullable="false" MaxLength="128" />
@@ -3487,6 +3489,32 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <ComplexType Name="AuditoriaSNS">
+          <Property Type="Guid" Name="Id" Nullable="false" />
+          <Property Type="Guid" Name="IdAuditor" Nullable="false" />
+          <Property Type="Guid" Name="IdTipoAuditoria" Nullable="false" />
+          <Property Type="Guid" Name="IdAuditado" Nullable="false" />
+          <Property Type="Byte" Name="IdDepartamento" Nullable="false" />
+          <Property Type="Int32" Name="IdMunicipio" Nullable="false" />
+          <Property Type="DateTime" Name="FechaInicio" Nullable="false" Precision="23" />
+          <Property Type="DateTime" Name="FechaFin" Nullable="false" Precision="23" />
+          <Property Type="Int32" Name="Periodo" Nullable="false" />
+          <Property Type="Byte" Name="Estado" Nullable="false" />
+          <Property Type="Boolean" Name="Activo" Nullable="false" />
+          <Property Type="DateTime" Name="FechaReg" Nullable="false" Precision="23" />
+          <Property Type="String" Name="UsuarioReg" Nullable="false" MaxLength="100" />
+          <Property Type="DateTime" Name="FechaMod" Nullable="false" Precision="23" />
+          <Property Type="String" Name="UsuarioMod" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="EquipoAuditor" Nullable="false" MaxLength="500" />
+          <Property Type="String" Name="Responsable" Nullable="false" MaxLength="500" />
+          <Property Type="String" Name="TipoAuditoria" Nullable="false" MaxLength="200" />
+          <Property Type="String" Name="Auditor" Nullable="false" MaxLength="221" />
+          <Property Type="String" Name="Auditado" Nullable="false" MaxLength="220" />
+          <Property Type="String" Name="Departamento" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Municipio" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="CodigoAuditoria" Nullable="true" />
+          <Property Type="String" Name="CodigoEntidad" Nullable="true" MaxLength="8" />
+        </ComplexType>
      </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -4357,6 +4385,36 @@
             </EntityTypeMapping>
           </EntitySetMapping>
           <FunctionImportMapping FunctionImportName="InsertarSemillaEtapasTipoAuditoriaxEtapa" FunctionName="Model.Store.InsertarSemillaEtapasTipoAuditoriaxEtapa">
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetAuditoriaSNS" FunctionName="Model.Store.GetAuditoriaSNS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Model.AuditoriaSNS">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="IdAuditor" ColumnName="IdAuditor" />
+                <ScalarProperty Name="IdTipoAuditoria" ColumnName="IdTipoAuditoria" />
+                <ScalarProperty Name="IdAuditado" ColumnName="IdAuditado" />
+                <ScalarProperty Name="IdDepartamento" ColumnName="IdDepartamento" />
+                <ScalarProperty Name="IdMunicipio" ColumnName="IdMunicipio" />
+                <ScalarProperty Name="FechaInicio" ColumnName="FechaInicio" />
+                <ScalarProperty Name="FechaFin" ColumnName="FechaFin" />
+                <ScalarProperty Name="Periodo" ColumnName="Periodo" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="Activo" ColumnName="Activo" />
+                <ScalarProperty Name="FechaReg" ColumnName="FechaReg" />
+                <ScalarProperty Name="UsuarioReg" ColumnName="UsuarioReg" />
+                <ScalarProperty Name="FechaMod" ColumnName="FechaMod" />
+                <ScalarProperty Name="UsuarioMod" ColumnName="UsuarioMod" />
+                <ScalarProperty Name="EquipoAuditor" ColumnName="EquipoAuditor" />
+                <ScalarProperty Name="Responsable" ColumnName="Responsable" />
+                <ScalarProperty Name="TipoAuditoria" ColumnName="TipoAuditoria" />
+                <ScalarProperty Name="Auditor" ColumnName="Auditor" />
+                <ScalarProperty Name="Auditado" ColumnName="Auditado" />
+                <ScalarProperty Name="Departamento" ColumnName="Departamento" />
+                <ScalarProperty Name="Municipio" ColumnName="Municipio" />
+                <ScalarProperty Name="CodigoAuditoria" ColumnName="CodigoAuditoria" />
+                <ScalarProperty Name="CodigoEntidad" ColumnName="CodigoEntidad" />
+              </ComplexTypeMapping>
+            </ResultMapping>
           </FunctionImportMapping>
           </EntityContainerMapping>
       </Mapping>
