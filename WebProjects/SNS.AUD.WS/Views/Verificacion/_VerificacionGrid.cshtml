@@ -32,8 +32,12 @@
                     return "Cancelada";
                 case "Finalizada":
                     return "Finalizada";
-                case "CerradaIncumple":
-                    return "Cerrada Por Incumplimiento";
+                case "CerradaIncumpleD":
+                    return "Cerrada Por Incumplimiento Desa";
+                case "CerradaIncumpleV":
+                    return "Cerrada Por Incumplimiento Veri";
+                case "CerradaIncumpleC":
+                    return "Cerrada Por Incumplimiento Corr";
                 default: return x.FEstado;
             }
         }).Css("tightleft");
@@ -92,8 +96,20 @@
         border-radius: 50%;
     }
 
-    .CerradaIncumple {
+    .CerradaIncumpleD {
         background-color: #ff00d7;
+        min-width: 15px;
+        border-radius: 50%;
+    }
+
+    .CerradaIncumpleV {
+        background-color: #BA55D3;
+        min-width: 15px;
+        border-radius: 50%;
+    }
+
+    .CerradaIncumpleC {
+        background-color: #9370DB;
         min-width: 15px;
         border-radius: 50%;
     }

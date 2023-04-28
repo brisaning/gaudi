@@ -81,7 +81,8 @@ namespace SNS.AUD.WS.Controllers
             ViewBag.ApiUrl = GetApiUrl("/Api/Auditoria/AuditoriaArchivosAdd/");
             ViewBag.ApiToken = GetToken(ViewBag.ApiUrl);
 
-            List<ETipoArchivo> tipos = new List<ETipoArchivo>() { ETipoArchivo.Resolucion, ETipoArchivo.Acto };
+            //List<ETipoArchivo> tipos = new List<ETipoArchivo>() { ETipoArchivo.Resolucion, ETipoArchivo.Acto };
+            List<ETipoArchivo> tipos = new List<ETipoArchivo>() { ETipoArchivo.Acta, ETipoArchivo.Acto };
 
             //Combo con tipos de archivo de resolución y acto
             ViewBag.TipoArchivo = (await AuditoriaAd.Instance.GetTipoArchivos()).Where(x => tipos.Exists(y => y.ToString() == x.Codigo));
