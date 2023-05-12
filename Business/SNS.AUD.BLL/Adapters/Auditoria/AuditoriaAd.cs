@@ -386,7 +386,7 @@ namespace SNS.AUD.BLL.Adapters
                 AuditoriaArchivos AA;
                 using (AUDEntities db = new AUDEntities())
                 {
-                    AA = await db.AuditoriaArchivos.FirstOrDefaultAsync(x => x.IdAuditoria == model.IdAuditoria);
+                    AA = await db.AuditoriaArchivos.FirstOrDefaultAsync(x => x.IdAuditoria == model.IdAuditoria && x.TipoArchivo.Codigo == ETipoArchivo.RptAuditoria.ToString());
 
                     //Si no existe, crea un nuevo registro
                     if (AA == null)
