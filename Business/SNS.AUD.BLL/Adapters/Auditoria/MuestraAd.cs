@@ -112,6 +112,46 @@ namespace SNS.AUD.BLL.Adapters
                         await db.SaveChangesAsync(username);
                     }
                 }
+                else if (model.SinPlantillaNA)
+                {
+                    var id= Guid.NewGuid();
+                    RegistroXML xmlNA = new RegistroXML()
+                    {
+                        Activo = true,
+                        Columnas = new List<ColumnaXML>(),
+                        Id = id,
+                        IdConjuntoDatos = model.IdConjuntoDatos,
+                        Orden = 0
+                    };
+
+
+                        Registro r = new Registro()
+                        {
+                            Id = id,
+                            IdConjuntoDatos = model.IdConjuntoDatos,
+                            Orden =0,
+                            RegistroXML = Serializer.SerializeToXml(xmlNA),
+                            Activo = true,
+                            UsuarioReg = username,
+                            FechaReg = DateTime.Now,
+                            UsuarioMod = username,
+                            FechaMod = DateTime.Now,
+                            Noaplica=true
+                        };                     
+
+                    using (AUDEntities db = new AUDEntities())
+                    {
+                        ConjuntoDatos conjuntoDatos = await db.ConjuntoDatos.FindAsync(model.IdConjuntoDatos);
+                        conjuntoDatos.Estado = (int)Enums.EEstadoConjuntoDatos.Muestreo;
+                        conjuntoDatos.UsuarioMod = username;
+                        conjuntoDatos.FechaMod = DateTime.Now;
+                        db.Registro.Add(r);
+                        await db.SaveChangesAsync(username);
+                    }
+
+
+
+                }
                 else
                 {
                     List<CfgColumnaMuestraDC> muestra = await CfgColumnaMuestraAd.Instance.GetList(cd.IdCfgConjuntoDatos);
@@ -264,28 +304,6 @@ namespace SNS.AUD.BLL.Adapters
                         conjuntoDatos.Estado = (int)Enums.EEstadoConjuntoDatos.Muestreo;
                         conjuntoDatos.UsuarioMod = username;
                         conjuntoDatos.FechaMod = DateTime.Now;
-
-
-                        Muestra m = await db.Muestra.FindAsync(model.IdConjuntoDatos, model.IdCfgMuestra);
-
-                        if (m == null)
-                        {
-                            m = new Muestra()
-                            {
-                                IdConjuntoDatos = model.IdConjuntoDatos,
-                                IdCfgMuestra = model.IdCfgMuestra,
-                                TotalRegistros = totalRegistros,
-                                UsuarioReg = username,
-                                FechaReg = DateTime.Now,
-                                UsuarioMod = username,
-                                FechaMod = DateTime.Now
-                            };
-                            db.Muestra.Add(m);
-                        }
-                        else
-                        {
-                            throw new InvalidOperationException("Ya se encuentra cargada la informción solicitada");
-                        }
 
                         db.Registro.AddRange(ToAdd);
                         await db.SaveChangesAsync(username);

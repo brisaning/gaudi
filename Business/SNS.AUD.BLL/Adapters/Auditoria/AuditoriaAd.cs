@@ -248,7 +248,8 @@ namespace SNS.AUD.BLL.Adapters
             {
                 AuditoriaDC aud = await GetById(model.Id);
                 //Inicio - Ajuste para cuando la auditoria esta cancelada JLR
-                if (aud.EEstado == EEstadoAuditoria.Cancelada || aud.EEstado == EEstadoAuditoria.Finalizada || aud.EEstado == EEstadoAuditoria.CerradaIncumple)
+                if (aud.EEstado == EEstadoAuditoria.Cancelada || aud.EEstado == EEstadoAuditoria.Finalizada || aud.EEstado == EEstadoAuditoria.CerradaIncumpleD
+                    || aud.EEstado == EEstadoAuditoria.CerradaIncumpleV || aud.EEstado == EEstadoAuditoria.CerradaIncumpleC)
                     throw new InvalidOperationException("Actualización no permitida, Auditoria en estado bloqueante");
                 //Fin - Ajuste JLR
                 if (aud.EEstado == Enums.EEstadoAuditoria.Desarrollo && model.EEstado != Enums.EEstadoAuditoria.Verificacion)
@@ -474,15 +475,19 @@ namespace SNS.AUD.BLL.Adapters
                 List<AuditoriaArchivosDC> model = new List<AuditoriaArchivosDC>();
                 using (AUDEntities db = new AUDEntities())
                 {
+                    //result = await db.AuditoriaArchivos.Include(y => y.TipoArchivo).Where(x => x.IdAuditoria == id
+                    //                                                                            && (x.TipoArchivo.Codigo == ETipoArchivo.Acto.ToString()
+                    //                                                                            || x.TipoArchivo.Codigo == ETipoArchivo.Resolucion.ToString())).ToListAsync();
                     result = await db.AuditoriaArchivos.Include(y => y.TipoArchivo).Where(x => x.IdAuditoria == id
                                                                                                 && (x.TipoArchivo.Codigo == ETipoArchivo.Acto.ToString()
-                                                                                                || x.TipoArchivo.Codigo == ETipoArchivo.Resolucion.ToString())).ToListAsync();
+                                                                                                || x.TipoArchivo.Codigo == ETipoArchivo.Acta.ToString())).ToListAsync();
                 }
 
                 foreach (var reg in result)
                 {
                     var toAdd = ArchivosMap.Map<AuditoriaArchivos, AuditoriaArchivosDC>(reg);
-                    toAdd.sTipoArchivo = (reg.TipoArchivo.Codigo.ToString() == ETipoArchivo.Resolucion.ToString()) ? "Resolución" : reg.TipoArchivo.Codigo.ToString();
+                    //toAdd.sTipoArchivo = (reg.TipoArchivo.Codigo.ToString() == ETipoArchivo.Resolucion.ToString()) ? "Resolución" : reg.TipoArchivo.Codigo.ToString();
+                    toAdd.sTipoArchivo = (reg.TipoArchivo.Codigo.ToString() == ETipoArchivo.Acto.ToString()) ? "Acto" : reg.TipoArchivo.Codigo.ToString();
 
                     model.Add(toAdd);
                 }

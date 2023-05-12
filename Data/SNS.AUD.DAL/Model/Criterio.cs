@@ -19,7 +19,7 @@ namespace SNS.AUD.DAL.Model
         {
             this.ConjuntoDatos = new HashSet<ConjuntoDatos>();
             this.Hallazgo = new HashSet<Hallazgo>();
-            this.CriterioControl = new HashSet<CriterioControl>();
+            //this.CriterioControl = new HashSet<CriterioControl>();
         }
     
         public System.Guid Id { get; set; }
@@ -44,7 +44,7 @@ namespace SNS.AUD.DAL.Model
         public virtual Estandar Estandar { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Hallazgo> Hallazgo { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<CriterioControl> CriterioControl { get; set; }
+        //[System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        //public virtual ICollection<CriterioControl> CriterioControl { get; set; }
     }
 }

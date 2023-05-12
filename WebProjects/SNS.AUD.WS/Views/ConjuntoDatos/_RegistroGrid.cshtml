@@ -1,4 +1,7 @@
 ﻿@using SNS.AUD.BLL.DataContracts
+@{
+    string Descripcion = ViewBag.Noaplica ? "No Aplica" : string.Empty;
+}
 
 @model IEnumerable<RegistroGrid>
 @(Html
@@ -16,7 +19,7 @@
                     else if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.FechaHora)
                         columns.Add(model => model.Col1).Titled(c.Nombre).Formatted("{0:dd/MM/yyyy HH:mm}");
                     else
-                        columns.Add(model => model.Col1).Titled(c.Nombre);
+                        columns.Add(model => Descripcion.IsEmpty()? model.Col1:Descripcion).Titled(c.Nombre);
                     break;
                 case 2:
                     if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.Fecha)
@@ -24,7 +27,7 @@
                     else if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.FechaHora)
                         columns.Add(model => model.Col2).Titled(c.Nombre).Formatted("{0:dd/MM/yyyy HH:mm}");
                     else
-                        columns.Add(model => model.Col2).Titled(c.Nombre);
+                        columns.Add(model => Descripcion.IsEmpty() ? model.Col2: Descripcion).Titled(c.Nombre);
                     break;
                 case 3:
                     if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.Fecha)
@@ -32,7 +35,7 @@
                     else if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.FechaHora)
                         columns.Add(model => model.Col3).Titled(c.Nombre).Formatted("{0:dd/MM/yyyy HH:mm}");
                     else
-                        columns.Add(model => model.Col3).Titled(c.Nombre);
+                        columns.Add(model => Descripcion.IsEmpty() ? model.Col3: Descripcion).Titled(c.Nombre);
                     break;
                 case 4:
                     if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.Fecha)
@@ -40,7 +43,7 @@
                     else if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.FechaHora)
                         columns.Add(model => model.Col4).Titled(c.Nombre).Formatted("{0:dd/MM/yyyy HH:mm}");
                     else
-                        columns.Add(model => model.Col4).Titled(c.Nombre);
+                        columns.Add(model => Descripcion.IsEmpty() ? model.Col4: Descripcion).Titled(c.Nombre);
                     break;
                 case 5:
                     if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.Fecha)
@@ -48,7 +51,7 @@
                     else if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.FechaHora)
                         columns.Add(model => model.Col5).Titled(c.Nombre).Formatted("{0:dd/MM/yyyy HH:mm}");
                     else
-                        columns.Add(model => model.Col5).Titled(c.Nombre);
+                        columns.Add(model => Descripcion.IsEmpty() ? model.Col5: Descripcion).Titled(c.Nombre);
                     break;
                 case 6:
                     if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.Fecha)
@@ -56,13 +59,13 @@
                     else if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.FechaHora)
                         columns.Add(model => model.Col6).Titled(c.Nombre).Formatted("{0:dd/MM/yyyy HH:mm}");
                     else
-                        columns.Add(model => model.Col6).Titled(c.Nombre);
+                        columns.Add(model => Descripcion.IsEmpty() ? model.Col6: Descripcion).Titled(c.Nombre);
                     break;
                 case 7:
                     if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.Fecha)
                         columns.Add(model => model.Col7).Titled(c.Nombre).Formatted("{0:dd/MM/yyyy}");
                     else if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.FechaHora)
-                        columns.Add(model => model.Col7).Titled(c.Nombre).Formatted("{0:dd/MM/yyyy HH:mm}");
+                        columns.Add(model => Descripcion.IsEmpty() ? model.Col7: Descripcion).Titled(c.Nombre).Formatted("{0:dd/MM/yyyy HH:mm}");
                     else
                         columns.Add(model => model.Col7).Titled(c.Nombre);
                     break;
@@ -72,7 +75,7 @@
                     else if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.FechaHora)
                         columns.Add(model => model.Col8).Titled(c.Nombre).Formatted("{0:dd/MM/yyyy HH:mm}");
                     else
-                        columns.Add(model => model.Col8).Titled(c.Nombre);
+                        columns.Add(model => Descripcion.IsEmpty() ? model.Col8: Descripcion).Titled(c.Nombre);
                     break;
                 case 9:
                     if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.Fecha)
@@ -80,7 +83,7 @@
                     else if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.FechaHora)
                         columns.Add(model => model.Col9).Titled(c.Nombre).Formatted("{0:dd/MM/yyyy HH:mm}");
                     else
-                        columns.Add(model => model.Col9).Titled(c.Nombre);
+                        columns.Add(model => Descripcion.IsEmpty() ? model.Col9: Descripcion).Titled(c.Nombre);
                     break;
                 case 10:
                     if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.Fecha)
@@ -88,7 +91,7 @@
                     else if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.FechaHora)
                         columns.Add(model => model.Col10).Titled(c.Nombre).Formatted("{0:dd/MM/yyyy HH:mm}");
                     else
-                        columns.Add(model => model.Col10).Titled(c.Nombre);
+                        columns.Add(model => Descripcion.IsEmpty() ? model.Col10: Descripcion).Titled(c.Nombre);
                     break;
                 case 11:
                     if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.Fecha)
@@ -96,7 +99,7 @@
                     else if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.FechaHora)
                         columns.Add(model => model.Col11).Titled(c.Nombre).Formatted("{0:dd/MM/yyyy HH:mm}");
                     else
-                        columns.Add(model => model.Col11).Titled(c.Nombre);
+                        columns.Add(model => Descripcion.IsEmpty() ? model.Col11: Descripcion).Titled(c.Nombre);
                     break;
                 case 12:
                     if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.Fecha)
@@ -104,7 +107,7 @@
                     else if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.FechaHora)
                         columns.Add(model => model.Col12).Titled(c.Nombre).Formatted("{0:dd/MM/yyyy HH:mm}");
                     else
-                        columns.Add(model => model.Col12).Titled(c.Nombre);
+                        columns.Add(model => Descripcion.IsEmpty() ? model.Col12:Descripcion).Titled(c.Nombre);
                     break;
                 case 13:
                     if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.Fecha)
@@ -112,7 +115,7 @@
                     else if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.FechaHora)
                         columns.Add(model => model.Col13).Titled(c.Nombre).Formatted("{0:dd/MM/yyyy HH:mm}");
                     else
-                        columns.Add(model => model.Col13).Titled(c.Nombre);
+                        columns.Add(model => Descripcion.IsEmpty() ? model.Col13: Descripcion).Titled(c.Nombre);
                     break;
                 case 14:
                     if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.Fecha)
@@ -120,7 +123,7 @@
                     else if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.FechaHora)
                         columns.Add(model => model.Col14).Titled(c.Nombre).Formatted("{0:dd/MM/yyyy HH:mm}");
                     else
-                        columns.Add(model => model.Col14).Titled(c.Nombre);
+                        columns.Add(model => Descripcion.IsEmpty() ? model.Col14: Descripcion).Titled(c.Nombre);
                     break;
                 case 15:
                     if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.Fecha)
@@ -128,14 +131,14 @@
                     else if (c.ETipoDato == SNS.AUD.BLL.Enums.ETipoDato.FechaHora)
                         columns.Add(model => model.Col15).Titled(c.Nombre).Formatted("{0:dd/MM/yyyy HH:mm}");
                     else
-                        columns.Add(model => model.Col15).Titled(c.Nombre);
+                        columns.Add(model => Descripcion.IsEmpty() ? model.Col15:Descripcion).Titled(c.Nombre);
                     break;
             }
         }
 
         columns.Add(model =>
         "<div class=\"btn-group optionsCol \" >"
-        + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Editar\" onclick=\"CriterioJS.registro.edit.open('" + model.Id + "')\"><span class='glyphicon glyphicon-pencil'></span></button>"
+        + "<button  " + (model.Col1 == null ? "disabled" : "") + " type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Editar\" onclick=\"CriterioJS.registro.edit.open('" + model.Id + "')\"><span class='glyphicon glyphicon-pencil'></span></button>"
         + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Soportes\" onclick=\"CriterioJS.soporte.open('" + model.Id + "')\"><span class='glyphicon glyphicon-paperclip'></span></button>"
         + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Comentarios\" onclick=\"CriterioJS.comentario.open('" + model.Id + "')\"><span class='glyphicon glyphicon-comment'></span></button>"
         + "</div>").Encoded(false).Css("text-center");
