@@ -385,7 +385,7 @@
           <Property Name="FechaMod" Type="datetime" Nullable="false" />
           <Property Name="UsuarioMod" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
-        <EntityType Name="CriterioControl">
+      <!--    <EntityType Name="CriterioControl">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
@@ -399,7 +399,7 @@
           <Property Name="UsuarioReg" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="FechaMod" Type="datetime" Nullable="false" />
           <Property Name="UsuarioMod" Type="varchar" MaxLength="100" Nullable="false" />
-        </EntityType>
+        </EntityType>-->
         <EntityType Name="EntidadAuditada">
           <Key>
             <PropertyRef Name="Id" />
@@ -594,6 +594,7 @@
           <Property Name="UsuarioReg" Type="varchar" MaxLength="100" Nullable="false" />
           <Property Name="FechaMod" Type="datetime" Nullable="false" />
           <Property Name="UsuarioMod" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Noaplica" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="Soporte">
           <Key>
@@ -1049,7 +1050,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_CriterioControl_IdCriterio">
+      <!-- <Association Name="FK_CriterioControl_IdCriterio">
           <End Role="Criterio" Type="Self.Criterio" Multiplicity="0..1" />
           <End Role="CriterioControl" Type="Self.CriterioControl" Multiplicity="*" />
           <ReferentialConstraint>
@@ -1060,7 +1061,7 @@
               <PropertyRef Name="IdCriterio" />
             </Dependent>
           </ReferentialConstraint>
-        </Association>
+        </Association>-->
         <Association Name="FK_EntidadAuditada_EntidadAuditora">
           <End Role="EntidadAuditora" Type="Self.EntidadAuditora" Multiplicity="1" />
           <End Role="EntidadAuditada" Type="Self.EntidadAuditada" Multiplicity="*" />
@@ -1304,10 +1305,7 @@
         <Function Name="CreateAuditoria" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="xmlObj" Type="varchar(max)" Mode="In" />
           <Parameter Name="UserName" Type="varchar" Mode="In" />
-        </Function>
-        <Function Name="GetAuditoriaControl" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
-          <Parameter Name="IdVerificador" Type="varchar" Mode="In" />
-        </Function>
+        </Function>      
         <Function Name="GetAuditorias" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="IdAuditor" Type="varchar" Mode="In" />
         </Function>
@@ -1327,7 +1325,7 @@
         </Function>
         <Function Name="GetModulosByUserId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="UserId" Type="nvarchar" Mode="In" />
-        </Function>
+        </Function>       
         <Function Name="GetRolesByMenuId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="MenuId" Type="nvarchar" Mode="In" />
         </Function>
@@ -1369,7 +1367,6 @@
           <EntitySet Name="Comentario" EntityType="Self.Comentario" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="ConjuntoDatos" EntityType="Self.ConjuntoDatos" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="Criterio" EntityType="Self.Criterio" Schema="AUD" store:Type="Tables" />
-          <EntitySet Name="CriterioControl" EntityType="Self.CriterioControl" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="EntidadAuditada" EntityType="Self.EntidadAuditada" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="EntidadAuditora" EntityType="Self.EntidadAuditora" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="EntidadVerificadora" EntityType="Self.EntidadVerificadora" Schema="AUD" store:Type="Tables" />
@@ -1517,10 +1514,6 @@
           <AssociationSet Name="FK_Criterio_Estandar" Association="Self.FK_Criterio_Estandar">
             <End Role="Estandar" EntitySet="Estandar" />
             <End Role="Criterio" EntitySet="Criterio" />
-          </AssociationSet>
-          <AssociationSet Name="FK_CriterioControl_IdCriterio" Association="Self.FK_CriterioControl_IdCriterio">
-            <End Role="Criterio" EntitySet="Criterio" />
-            <End Role="CriterioControl" EntitySet="CriterioControl" />
           </AssociationSet>
           <AssociationSet Name="FK_EntidadAuditada_EntidadAuditora" Association="Self.FK_EntidadAuditada_EntidadAuditora">
             <End Role="EntidadAuditora" EntitySet="EntidadAuditora" />
@@ -1881,11 +1874,11 @@
             <End Role="AuditoriaArchivos" EntitySet="AuditoriaArchivos" />
           </AssociationSet>
           <EntitySet Name="CfgPeriodo" EntityType="Model.CfgPeriodo" />
-          <EntitySet Name="CriterioControl" EntityType="Model.CriterioControl" />
+         <!-- <EntitySet Name="CriterioControl" EntityType="Model.CriterioControl" />
           <AssociationSet Name="FK_CriterioControl_IdCriterio" Association="Model.FK_CriterioControl_IdCriterio">
             <End Role="Criterio" EntitySet="Criterio" />
             <End Role="CriterioControl" EntitySet="CriterioControl" />
-          </AssociationSet>
+          </AssociationSet>-->
           <FunctionImport Name="GetAuditoriaControl" ReturnType="Collection(Model.GetAuditoriaControl_Result)">
           <Parameter Name="IdVerificador" Mode="In" Type="String" />
           </FunctionImport>
@@ -1913,7 +1906,7 @@
             <Parameter Name="IdCfgEtapa" Mode="In" Type="Guid" />
             <Parameter Name="Usuario" Mode="In" Type="String" />
           </FunctionImport>
-          <FunctionImport Name="GetAuditoriaSNS" ReturnType="Collection(Model.AuditoriaSNS)" />
+          <FunctionImport Name="GetAuditoriaSNS" ReturnType="Collection(Model.AuditoriaSNS)" />         
           </EntityContainer>
         <ComplexType Name="Vigilado">
           <Property Type="String" Name="UserId" Nullable="false" MaxLength="128" />
@@ -2594,6 +2587,7 @@
           <NavigationProperty Name="ConjuntoDatos" Relationship="Model.FK_Registro_ConjuntoDatos" FromRole="Registro" ToRole="ConjuntoDatos" />
           <NavigationProperty Name="Comentario" Relationship="Model.FK_Comentario_Registro" FromRole="Registro" ToRole="Comentario" />
           <NavigationProperty Name="Soporte" Relationship="Model.FK_Soporte_Registro" FromRole="Registro" ToRole="Soporte" />
+          <Property Name="Noaplica" Type="Boolean" Nullable="false" />
         </EntityType>
         <Association Name="FK_Registro_ConjuntoDatos">
           <End Type="Model.ConjuntoDatos" Role="ConjuntoDatos" Multiplicity="1" />
@@ -3062,7 +3056,7 @@
           <NavigationProperty Name="ConjuntoDatos" Relationship="Model.FK_ConjuntoDatos_Criterio" FromRole="Criterio" ToRole="ConjuntoDatos" />
           <NavigationProperty Name="Estandar" Relationship="Model.FK_Criterio_Estandar" FromRole="Criterio" ToRole="Estandar" />
           <NavigationProperty Name="Hallazgo" Relationship="Model.FK_Hallazgo_Criterio" FromRole="Criterio" ToRole="Hallazgo" />
-          <NavigationProperty Name="CriterioControl" Relationship="Model.FK_CriterioControl_IdCriterio" FromRole="Criterio" ToRole="CriterioControl" />
+         <!-- <NavigationProperty Name="CriterioControl" Relationship="Model.FK_CriterioControl_IdCriterio" FromRole="Criterio" ToRole="CriterioControl" />-->
         </EntityType>
         <Association Name="FK_CfgConjuntoDatos_CfgCriterio">
           <End Type="Model.CfgCriterio" Role="CfgCriterio" Multiplicity="1" />
@@ -3347,7 +3341,7 @@
           <Property Name="FechaModificacion" Type="DateTime" Nullable="false" Precision="3" />
           <NavigationProperty Name="CfgEtapa" Relationship="Model.FK_CfgEtapa_CfgPeriodo" FromRole="CfgPeriodo" ToRole="CfgEtapa" />
         </EntityType>
-        <EntityType Name="CriterioControl">
+        <!--<EntityType Name="CriterioControl">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
@@ -3374,7 +3368,7 @@
               <PropertyRef Name="IdCriterio" />
             </Dependent>
           </ReferentialConstraint>
-        </Association>
+        </Association>-->
         <ComplexType Name="GetAuditoriaControl_Result">
           <Property Type="Guid" Name="Id" Nullable="false" />
           <Property Type="Guid" Name="IdAuditor" Nullable="false" />
@@ -3515,7 +3509,7 @@
           <Property Type="Int32" Name="CodigoAuditoria" Nullable="true" />
           <Property Type="String" Name="CodigoEntidad" Nullable="true" MaxLength="8" />
         </ComplexType>
-     </Schema>
+      </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
@@ -3959,6 +3953,7 @@
           <EntitySetMapping Name="Registro">
             <EntityTypeMapping TypeName="Model.Registro">
               <MappingFragment StoreEntitySet="Registro">
+                <ScalarProperty Name="Noaplica" ColumnName="Noaplica" />
                 <ScalarProperty Name="UsuarioMod" ColumnName="UsuarioMod" />
                 <ScalarProperty Name="FechaMod" ColumnName="FechaMod" />
                 <ScalarProperty Name="UsuarioReg" ColumnName="UsuarioReg" />
@@ -4303,52 +4298,6 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="CriterioControl">
-            <EntityTypeMapping TypeName="Model.CriterioControl">
-              <MappingFragment StoreEntitySet="CriterioControl">
-                <ScalarProperty Name="UsuarioMod" ColumnName="UsuarioMod" />
-                <ScalarProperty Name="FechaMod" ColumnName="FechaMod" />
-                <ScalarProperty Name="UsuarioReg" ColumnName="UsuarioReg" />
-                <ScalarProperty Name="FechaReg" ColumnName="FechaReg" />
-                <ScalarProperty Name="Activo" ColumnName="Activo" />
-                <ScalarProperty Name="Motivo" ColumnName="Motivo" />
-                <ScalarProperty Name="TipoObservacion" ColumnName="TipoObservacion" />
-                <ScalarProperty Name="IdCriterio" ColumnName="IdCriterio" />
-                <ScalarProperty Name="IdAuditoria" ColumnName="IdAuditoria" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <FunctionImportMapping FunctionImportName="GetAuditoriaControl" FunctionName="Model.Store.GetAuditoriaControl">
-            <ResultMapping>
-              <ComplexTypeMapping TypeName="Model.GetAuditoriaControl_Result">
-                <ScalarProperty Name="Id" ColumnName="Id" />
-                <ScalarProperty Name="IdAuditor" ColumnName="IdAuditor" />
-                <ScalarProperty Name="IdTipoAuditoria" ColumnName="IdTipoAuditoria" />
-                <ScalarProperty Name="IdAuditado" ColumnName="IdAuditado" />
-                <ScalarProperty Name="IdDepartamento" ColumnName="IdDepartamento" />
-                <ScalarProperty Name="IdMunicipio" ColumnName="IdMunicipio" />
-                <ScalarProperty Name="FechaInicio" ColumnName="FechaInicio" />
-                <ScalarProperty Name="FechaFin" ColumnName="FechaFin" />
-                <ScalarProperty Name="Periodo" ColumnName="Periodo" />
-                <ScalarProperty Name="Estado" ColumnName="Estado" />
-                <ScalarProperty Name="Activo" ColumnName="Activo" />
-                <ScalarProperty Name="FechaReg" ColumnName="FechaReg" />
-                <ScalarProperty Name="UsuarioReg" ColumnName="UsuarioReg" />
-                <ScalarProperty Name="FechaMod" ColumnName="FechaMod" />
-                <ScalarProperty Name="UsuarioMod" ColumnName="UsuarioMod" />
-                <ScalarProperty Name="EquipoAuditor" ColumnName="EquipoAuditor" />
-                <ScalarProperty Name="Responsable" ColumnName="Responsable" />
-                <ScalarProperty Name="TipoAuditoria" ColumnName="TipoAuditoria" />
-                <ScalarProperty Name="Auditor" ColumnName="Auditor" />
-                <ScalarProperty Name="Auditado" ColumnName="Auditado" />
-                <ScalarProperty Name="Departamento" ColumnName="Departamento" />
-                <ScalarProperty Name="Municipio" ColumnName="Municipio" />
-                <ScalarProperty Name="CodigoAuditoria" ColumnName="CodigoAuditoria" />
-                <ScalarProperty Name="CodigoEntidad" ColumnName="CodigoEntidad" />
-              </ComplexTypeMapping>
-            </ResultMapping>
-          </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="InactivarPeriodos" FunctionName="Model.Store.InactivarPeriodos">
           </FunctionImportMapping>
           <EntitySetMapping Name="CfgEtapa">
@@ -4415,7 +4364,7 @@
                 <ScalarProperty Name="CodigoEntidad" ColumnName="CodigoEntidad" />
               </ComplexTypeMapping>
             </ResultMapping>
-          </FunctionImportMapping>
+          </FunctionImportMapping>         
           </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

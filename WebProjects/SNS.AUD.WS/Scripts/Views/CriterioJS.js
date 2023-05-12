@@ -17,6 +17,7 @@ var CriterioJS = {
             jsUtils.openModal('', this.url);
         },
         submit: function () {
+            debugger;
             var obj = $("#SaveForm").serializeObject();
             ApiClient.AjaxPost(JSON.stringify(obj), this);
         },
@@ -140,11 +141,14 @@ var CriterioJS = {
             jsUtils.openModal('', this.url + '/' + id);
         },
         add: {
+            
              apiUrl: '',
             apiToken: '',
             submit: function () {
+                debugger;
                 var file = document.querySelector('#Base64').files[0];
                 var sinPlantilla = $('#SinPlantilla');
+                var sinPlantillaNa = $('#SinPlantillaNA');
 
                 var obj = $("#AddForm").serializeObject();
                 console.log(obj);
@@ -155,6 +159,14 @@ var CriterioJS = {
                     jsUtils.showProgress();
                     obj.Base64 = "EPS no suministra plantilla";
                     obj.SinPlantilla = true;
+                    CriterioJS.muestra.add.load(obj);
+                }
+                else if (sinPlantillaNa.prop('checked'))
+                {
+                    debugger;
+                    jsUtils.showProgress();
+                    obj.Base64 = "EPS No Aplica plantilla";
+                    obj.SinPlantillaNA = true;
                     CriterioJS.muestra.add.load(obj);
                 }
                 else {
@@ -259,7 +271,7 @@ var CriterioJS = {
         apiUrl: '',
         apiToken: '',
         submit: function (inp) {
-            debugger
+            debugger;
             var tipo = $(inp).attr("tipo");
             if (tipo == "Lista") {
                 $("#" + $(inp).attr("target")).val($(inp).children("option:selected").val());

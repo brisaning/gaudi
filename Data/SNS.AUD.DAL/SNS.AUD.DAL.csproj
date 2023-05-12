@@ -155,9 +155,6 @@
     <Compile Include="Model\CriterioBateria.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
-    <Compile Include="Model\CriterioControl.cs">
-      <DependentUpon>AUD.tt</DependentUpon>
-    </Compile>
     <Compile Include="Model\EntidadAud.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>

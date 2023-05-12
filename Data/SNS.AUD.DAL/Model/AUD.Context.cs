@@ -69,7 +69,6 @@ namespace SNS.AUD.DAL.Model
         public virtual DbSet<TipoArchivo> TipoArchivo { get; set; }
         public virtual DbSet<AuditoriaArchivos> AuditoriaArchivos { get; set; }
         public virtual DbSet<CfgPeriodo> CfgPeriodo { get; set; }
-        public virtual DbSet<CriterioControl> CriterioControl { get; set; }
         public virtual DbSet<CfgEtapa> CfgEtapa { get; set; }
         public virtual DbSet<CfgEtapaTipoAuditoria> CfgEtapaTipoAuditoria { get; set; }
     
