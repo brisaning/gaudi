@@ -34,10 +34,15 @@ var VerificacionJS = {
         load: function (id) {
             jsUtils.loadContent(this.url + '/' + id);
         }
-    }
-    ,
+    },
     criterios: {
         url: '',
+        load: function (id) {
+            jsUtils.loadContent(this.url + '/' + id);
+        }
+    },
+    criteriosConsulta: {
+        url: '/ConsultasSNS/VerificacionConsulta',
         load: function (id) {
             jsUtils.loadContent(this.url + '/' + id);
         }

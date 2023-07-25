@@ -292,6 +292,7 @@
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\Admin\AspNetUserController.cs" />
     <Compile Include="Controllers\Auditoria\AddAuditoriaController.cs" />
+    <Compile Include="Controllers\Auditoria\ConsultasSNSController.cs" />
     <Compile Include="Controllers\Auditoria\ReportsController.cs" />
     <Compile Include="Controllers\Auditoria\VerificacionController.cs" />
     <Compile Include="Controllers\Auditoria\ConjuntoDatosController.cs" />
@@ -631,6 +632,20 @@
     <Content Include="Views\CfgCancelarAuditoria\Index.cshtml" />
     <Content Include="Views\CfgCancelarAuditoria\_CfgAuditoriaSnsGrid.cshtml" />
     <Content Include="Views\CfgCancelarAuditoria\Cancel.cshtml" />
+    <Content Include="Views\ConsultasSNS\Index.cshtml" />
+    <Content Include="Views\ConsultasSNS\_VerificacionGrid.cshtml" />
+    <Content Include="Views\ConsultasSNS\Details.cshtml" />
+    <Content Include="Views\ConsultasSNS\_CriteriosGrid.cshtml" />
+    <Content Include="Views\ConsultasSNS\Aprove.cshtml" />
+    <Content Include="Views\ConsultasSNS\VerificacionConsulta.cshtml" />
+    <Content Include="Views\ConsultasSNS\ConjuntoDatosGrid.cshtml" />
+    <Content Include="Views\ConsultasSNS\ConsultaCD.cshtml" />
+    <Content Include="Views\ConsultasSNS\RegistroGrid.cshtml" />
+    <Content Include="Views\ConsultasSNS\ResumenGrid.cshtml" />
+    <Content Include="Views\ConsultasSNS\DetailsCComentarios.cshtml" />
+    <Content Include="Views\ConsultasSNS\ComentarioGrid.cshtml" />
+    <Content Include="Views\ConsultasSNS\DetailsCSoporte.cshtml" />
+    <Content Include="Views\ConsultasSNS\SoporteGrid.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

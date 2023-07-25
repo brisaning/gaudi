@@ -1,0 +1,41 @@
+﻿@model SNS.AUD.BLL.DataContracts.ConjuntoDatosDC
+@using NonFactors.Mvc.Grid
+<div class="col-md-12">
+    <hr />
+    <h4>@Model.Nombre</h4>
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Aprobar" onclick="CriterioJS.conjuntoDatos.save.open();">
+            <span class="glyphicon glyphicon-ok"> </span> Aprobar
+        </button>
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Ajustar" onclick="CriterioJS.conjuntoDatos.fix.open();">
+            <span class="glyphicon glyphicon-remove"> </span> Ajustar
+        </button>
+    </div>
+</div>
+<div class="col-md-12">
+    <hr />
+    <p>@Model.Descripcion</p>
+</div>
+
+<div class="col-md-12">
+    <hr />
+    @Html.AjaxGrid(Url.Action("RegistroGrid", new { id = Model.Id }), new { id = "RegistroGrid" })
+</div>
+<div class="col-md-12">
+    <h5>Resumen</h5>
+    <hr />
+    @Html.AjaxGrid(Url.Action("ResumenGrid", new { id = Model.Id }), new { id = "RegistroGrid" })
+</div>
+<div id="div-registro" class="row">
+</div>
+<script>
+    CriterioJS.conjuntoDatos.save.url = "@Url.Action("Aprove", new {id = Model.Id })";
+    CriterioJS.conjuntoDatos.fix.url = "@Url.Action("Fix", new {id = Model.Id })";
+    CriterioJS.registro.add.url = "@Url.Action("Add")";
+    CriterioJS.registro.edit.url = "@Url.Action("Edit")";
+    CriterioJS.soporte.url = "@Url.Action("Details", "Soporte")";
+    CriterioJS.comentario.url = "@Url.Action("Details", "Comentario")";
+    [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+        new MvcGrid(element);
+    });
+</script>
