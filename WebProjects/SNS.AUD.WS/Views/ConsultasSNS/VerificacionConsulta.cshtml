@@ -1,0 +1,60 @@
+﻿@model SNS.AUD.BLL.DataContracts.CriterioDC
+@using NonFactors.Mvc.Grid
+<div class="col-md-12">
+    <h4>Consulta Critérios</h4>
+    <div class="btn-group pull-right" role="group">
+        @*<button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Aprobar" onclick="CriterioJS.save.open();">
+            <span class="glyphicon glyphicon-ok"></span> Aprobar
+        </button>*@
+    </div>
+</div>
+<div class="col-md-12">
+    <hr />
+    <div class="mvc-grid">
+        <table>
+            <thead>
+                <tr class="mvc-grid-headers">
+                    <th>Número Critério</th>
+                    <th>Estándar</th>
+                    <th>Critério</th>
+                    <th>Modo Verificación</th>
+                    <th>Situación Evidenciada</th>
+                    <th>Normatividad</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@Html.DisplayFor(model => model.Orden)</td>
+                    <td>@Html.DisplayFor(model => model.NombreEstandar)</td>
+                    <td>@Html.DisplayFor(model => model.Nombre)</td>
+                    <td>@Html.DisplayFor(model => model.Verificacion)</td>
+                    <td>@Html.DisplayFor(model => model.Situacion)</td>
+                    <td>@Html.DisplayFor(model => model.Normatividad)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<div class="col-md-12">
+    <h4>Consulta Información Solicitada</h4>
+    <hr />
+    @Html.AjaxGrid(Url.Action("ConjuntoDatosGrid", new { id = Model.Id }), new { id = "ConjuntoDatosGrid" })
+</div>
+<div id="div-conjuntoDatos" class="col-md-12">
+</div>
+<div class="col-md-12">
+    <hr />
+    <div class="btn-group pull-right" role="group">
+        <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Volver" onclick="CriterioJS.back.load();">
+            <span class="glyphicon glyphicon-chevron-left"></span> Volver
+        </button>
+    </div>
+</div>
+<script src="~/Scripts/Views/CriterioJS.js"></script>
+<script>
+    CriterioJS.back.url = "@Url.Action("Details", "ConsultasSNS",new { id = Model.IdAuditoria})";
+    @*CriterioJS.save.url = "@Url.Action("Aprove", new {id = Model.Id })";*@
+    CriterioJS.conjuntoDatos.url = "@Url.Action("ConsultaCD", "ConsultasSNS")";
+</script>

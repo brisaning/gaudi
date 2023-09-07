@@ -1,0 +1,16 @@
+﻿@model IEnumerable<SNS.AUD.BLL.DataContracts.EvalConjuntoDC>
+
+@(Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.Columna).Titled("Criterio");
+        columns.Add(model => model.Cumple).Titled("Cumple");
+        columns.Add(model => model.NoCumple).Titled("No Cumple");
+    })
+    .Id("ResumenGrid")
+    .Empty("No se encontraton resultados")
+    .Pageable(pager => { pager.PagesToDisplay = 3; pager.RowsPerPage = 20; })
+    .Filterable()
+    .Sortable()
+)
