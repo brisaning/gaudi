@@ -8,7 +8,7 @@
         columns.Add(model => model.UsuarioReg).Titled("Propietario");
         columns.Add(model => model.FechaReg).Titled("Fecha Creación").Formatted("{0: dd/MM/yyyy HH:mm}");
         columns.Add(model =>
-"<a target=\"_blank\" href=\"" + Url.Action("Get", new { id = model.Id }) + "\"><span class=\"glyphicon glyphicon-download\"></span></a>"
+"<a target=\"_blank\" href=\"" + Url.Action("../Soporte/Get/", new { id = model.Id }) + "\"><span class=\"glyphicon glyphicon-download\"></span></a>"
 ).Encoded(false);
     })
     .Empty("No se encontraton resultados")
