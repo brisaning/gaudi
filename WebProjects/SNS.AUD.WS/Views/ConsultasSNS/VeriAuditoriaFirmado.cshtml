@@ -1,0 +1,19 @@
+﻿@model SNS.AUD.BLL.DataContracts.AuditoriaArchivosDC
+
+<div class="modal-content">
+    <div class="modal-header">
+        <h4 class="modal-title">Cargue/Descargue de Informe de Auditoría Firmado</h4>
+    </div>
+    <div class="modal-body">
+        @Html.AjaxGrid(Url.Action("ConsAuditoriaFirmadoGrid", new { id = Model.IdAuditoria }))
+        <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+    </div>
+ </div>
+<script>
+    [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+        new MvcGrid(element);
+    });
+
+    @*ConsultasSNSJS.RptAuditoria.AuditoriaFirmado.add.apiUrl = '@((string)ViewBag.ApiUrl)';
+    ConsultasSNSJS.RptAuditoria.AuditoriaFirmado.add.apiToken = '@((string)ViewBag.ApiToken)';*@
+</script>
