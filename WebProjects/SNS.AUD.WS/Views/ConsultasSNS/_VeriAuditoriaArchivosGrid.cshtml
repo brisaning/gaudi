@@ -1,0 +1,27 @@
+﻿@model List<SNS.AUD.BLL.DataContracts.AuditoriaArchivosDC>
+
+@(Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+       
+        columns.Add(model => model.Nombre).Titled("Nombre");
+        columns.Add(model => model.Tamano.ToString() + " Bytes").Titled("Tamaño");
+        columns.Add(model => model.sTipoArchivo).Titled("Tipo");
+        columns.Add(model => model.UsuarioMod == null?model.UsuarioReg: model.UsuarioMod).Titled("Propietario");
+        columns.Add(model => model.UsuarioMod == null?model.FechaReg: model.FechaMod).Titled("Fecha Archivo").Formatted("{0: dd/MM/yyyy HH:mm}");
+
+        columns.Add(model =>
+           "<a target=\"_blank\" title=\"Descargar\" href=\"" + Url.Action("../Auditoria/AuditoriaDownload", new { id = model.Id }) + "\"><span class=\"glyphicon glyphicon-download\"></span></a>"
+       ).Encoded(false);
+    })
+    .Empty("No se encontraton resultados")
+    .Id("VeriAuditoriaArchivosGrid")
+    .Pageable(pager =>
+    {
+        pager.PagesToDisplay = 2;
+        pager.RowsPerPage = 10;
+    })
+    .Filterable()
+    .Sortable()
+)
