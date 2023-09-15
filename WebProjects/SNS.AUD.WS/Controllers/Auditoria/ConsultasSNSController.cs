@@ -123,16 +123,6 @@ namespace SNS.AUD.WS.Controllers.Auditoria
         }
 
 
-
-
-        //public async Task<FileResult> ConsAuditoriaDownload(Guid id)
-        //{
-        //    var model = await AuditoriaAd.Instance.AuditoriaDownload(id);
-        //    var Contenido = Convert.FromBase64String(model.ContenidoArchivo);
-
-        //    return File(Contenido, System.Net.Mime.MediaTypeNames.Application.Octet, model.Nombre);
-        //}
-
         public async Task<ActionResult> VeriAuditoriaFirmado(Guid id)
         {
             ViewBag.ApiUrl = GetApiUrl("/Api/Auditoria/AuditoriaFirmadoAdd/");

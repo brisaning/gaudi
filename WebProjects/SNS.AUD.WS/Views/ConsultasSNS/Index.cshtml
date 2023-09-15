@@ -4,11 +4,11 @@
     <hr />
     @Html.AjaxGrid(Url.Action("VerificacionGrid"), new { id = "VerificacionGrid" })
 </div>
-@*<script src="~/Scripts/Views/VerificacionJS.js"></script>*@
+
 <script src="~/Scripts/Views/ConsultasSNSJS.js"></script>
 <script>
     ConsultasSNSJS.details.url = "@Url.Action("Details")";
     ConsultasSNSJS.AuditoriaArchivos.url = "@Url.Action("VeriAuditoriaArchivos")";
     ConsultasSNSJS.RptAuditoria.AuditoriaFirmado.url = "@Url.Action("VeriAuditoriaFirmado")";
-    ConsultasSNSJS.RptAuditoria.url = "@Url.Action("RptAuditoria")";
+    
 </script>   
