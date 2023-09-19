@@ -16,12 +16,12 @@ namespace SNS.AUD.WS.Controllers
         public async Task<ActionResult> Details(Guid id)
         {
             var model = await ConjuntoDatosAd.Instance.GetById(id);
-            if ((model.EEstado == BLL.Enums.EEstadoConjuntoDatos.Desarrollo || model.EEstado == BLL.Enums.EEstadoConjuntoDatos.Correccion)
-                && !model.Muestra)
-                return PartialView(model);
+            //if ((model.EEstado == BLL.Enums.EEstadoConjuntoDatos.Desarrollo || model.EEstado == BLL.Enums.EEstadoConjuntoDatos.Correccion)
+            //    && !model.Muestra)
+            //    return PartialView(model);
 
-            if (model.EEstado == BLL.Enums.EEstadoConjuntoDatos.Desarrollo && model.Muestra)
-                return await _Muestra(model);
+            //if (model.EEstado == BLL.Enums.EEstadoConjuntoDatos.Desarrollo && model.Muestra)
+            //    return await _Muestra(model);
 
             //Cuando se va a corregir una muestra que no fué suministrada por la EPS
             if (model.EEstado == BLL.Enums.EEstadoConjuntoDatos.Correccion && model.Muestra)
@@ -36,7 +36,14 @@ namespace SNS.AUD.WS.Controllers
             if ((model.EEstado == BLL.Enums.EEstadoConjuntoDatos.Muestreo || model.EEstado == BLL.Enums.EEstadoConjuntoDatos.Correccion) && model.Muestra)
                 return PartialView(model);
 
-            return PartialView("Resumen", model);
+             //   return PartialView("Resumen", model);           
+
+            if ( model.Muestra && (model.EEstado != BLL.Enums.EEstadoConjuntoDatos.Correccion && model.EEstado != BLL.Enums.EEstadoConjuntoDatos.Finalizado))
+                return await _Muestra(model);
+
+         
+                return PartialView(model);
+
         }
 
         public async Task<ActionResult> Verificacion(Guid id)
