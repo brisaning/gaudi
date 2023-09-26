@@ -76,6 +76,11 @@ namespace SNS.AUD.WS.Controllers
                     ViewBag.Noaplica = true;
 
             }
+            if (aud.EEstado == BLL.Enums.EEstadoAuditoria.Finalizada)
+                ViewBag.Finalizado = true;
+            else
+                ViewBag.Finalizado = false;
+
 
             return PartialView("_RegistroGrid", await ConjuntoDatosAd.Instance.GetGrid(id));
 
