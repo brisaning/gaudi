@@ -1,4 +1,7 @@
 ﻿@model SNS.AUD.BLL.DataContracts.SoporteDC
+@{
+    bool Efinalizado = ViewBag.Finalizado ? true : false;
+}
 <div class="modal-content">
     <div class="modal-header">
         @*    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>*@
@@ -8,23 +11,29 @@
     <div class="modal-body">
         @Html.AjaxGrid(Url.Action("SoporteGrid", new { id = Model.IdRegistro }), new { id = "SoportesGrid" })
     </div>
+   
     <div class="modal-footer">
-        <p>Nuevo Soporte</p>
-        <form id="AddForm" class="form-horizontal">
-            @Html.HiddenFor(model => model.IdRegistro)
-            @Html.HiddenFor(model => model.IdConjuntoDatos)
-            <div class="form-group">
-                <div class="col-md-12">
-                    <div class="input-group">
-                        <input type="file" class="form-control" id="Archivo" name="Archivo" aria-describedby="Archivo">
-                        <div class="input-group-addon" for="Archivo"><i class="glyphicon glyphicon-paperclip"></i></div>
+        @if (!Efinalizado)
+        {
+            <p>Nuevo Soporte</p>
+            <form id="AddForm" class="form-horizontal">
+                @Html.HiddenFor(model => model.IdRegistro)
+                @Html.HiddenFor(model => model.IdConjuntoDatos)
+                <div class="form-group">
+                    <div class="col-md-12">
+                        <div class="input-group">
+                            <input type="file" class="form-control" id="Archivo" name="Archivo" aria-describedby="Archivo">
+                            <div class="input-group-addon" for="Archivo"><i class="glyphicon glyphicon-paperclip"></i></div>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <button type="button" class="btn btn-primary" onclick="CriterioJS.soporte.add.submit()">Guardar</button>
-        </form>
+                <button type="button" class="btn btn-primary" onclick="CriterioJS.soporte.add.submit()">Guardar</button>
+            </form>
+        }
+        </div>
+    
     </div>
-</div>
+   
 <script>
     [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
         new MvcGrid(element);
