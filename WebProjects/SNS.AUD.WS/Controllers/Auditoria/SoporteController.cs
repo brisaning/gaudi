@@ -15,6 +15,12 @@ namespace SNS.AUD.WS.Controllers
             ViewBag.ApiToken = GetToken(ViewBag.ApiUrl);
 
             RegistroDC model = await RegistroAd.Instance.GetById(id);
+            AuditoriaDC aud = await AuditoriaAd.Instance.GetByConjuntoDatosId(model.IdConjuntoDatos);
+            if (aud.EEstado == BLL.Enums.EEstadoAuditoria.Finalizada)
+                ViewBag.Finalizado = true;
+            else
+                ViewBag.Finalizado = false;
+
             return PartialView(new SoporteDC { IdRegistro = model.Id, IdConjuntoDatos = model.IdConjuntoDatos });
         }
         public async Task<ActionResult> SoporteGrid(Guid id)
