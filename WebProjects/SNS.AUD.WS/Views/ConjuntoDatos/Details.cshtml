@@ -26,6 +26,14 @@
     <hr />
     @Html.AjaxGrid(Url.Action("RegistroGrid", new { id = Model.Id }), new { id = "RegistroGrid" })
 </div>
+<div class="col-md-12">
+    @if (Model.EEstado == SNS.AUD.BLL.Enums.EEstadoConjuntoDatos.Finalizado)
+    {
+        <h5>Resumen</h5>
+        <hr />
+        @Html.AjaxGrid(Url.Action("ResumenGrid", new { id = Model.Id }), new { id = "RegistroGrid" })
+    }
+    </div>
 <div id="div-registro" class="row">
 </div>
 <script>
