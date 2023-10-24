@@ -385,21 +385,6 @@
           <Property Name="FechaMod" Type="datetime" Nullable="false" />
           <Property Name="UsuarioMod" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
-      <!--    <EntityType Name="CriterioControl">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="uniqueidentifier" Nullable="false" />
-          <Property Name="IdAuditoria" Type="uniqueidentifier" Nullable="false" />
-          <Property Name="IdCriterio" Type="uniqueidentifier" />
-          <Property Name="TipoObservacion" Type="int" Nullable="false" />
-          <Property Name="Motivo" Type="varchar" MaxLength="3000" Nullable="false" />
-          <Property Name="Activo" Type="bit" Nullable="false" />
-          <Property Name="FechaReg" Type="datetime" Nullable="false" />
-          <Property Name="UsuarioReg" Type="varchar" MaxLength="100" Nullable="false" />
-          <Property Name="FechaMod" Type="datetime" Nullable="false" />
-          <Property Name="UsuarioMod" Type="varchar" MaxLength="100" Nullable="false" />
-        </EntityType>-->
         <EntityType Name="EntidadAuditada">
           <Key>
             <PropertyRef Name="Id" />
@@ -1050,18 +1035,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-      <!-- <Association Name="FK_CriterioControl_IdCriterio">
-          <End Role="Criterio" Type="Self.Criterio" Multiplicity="0..1" />
-          <End Role="CriterioControl" Type="Self.CriterioControl" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Criterio">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="CriterioControl">
-              <PropertyRef Name="IdCriterio" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>-->
         <Association Name="FK_EntidadAuditada_EntidadAuditora">
           <End Role="EntidadAuditora" Type="Self.EntidadAuditora" Multiplicity="1" />
           <End Role="EntidadAuditada" Type="Self.EntidadAuditada" Multiplicity="*" />
@@ -1305,7 +1278,17 @@
         <Function Name="CreateAuditoria" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="xmlObj" Type="varchar(max)" Mode="In" />
           <Parameter Name="UserName" Type="varchar" Mode="In" />
-        </Function>      
+        </Function>
+        <Function Name="CreateAuditoria_bk_15092022" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
+          <Parameter Name="xmlObj" Type="varchar(max)" Mode="In" />
+          <Parameter Name="UserName" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="CreateAuditoria_bk_20012023" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
+          <Parameter Name="xmlObj" Type="varchar(max)" Mode="In" />
+          <Parameter Name="UserName" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="FinalizaIncumplimientoE1" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD" />
+        <Function Name="FinalizaIncumplimientoE1_28042023" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD" StoreFunctionName="FinalizaIncumplimientoE1-28042023" />
         <Function Name="GetAuditorias" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="IdAuditor" Type="varchar" Mode="In" />
         </Function>
@@ -1319,18 +1302,27 @@
         <Function Name="GetEntidadesAuditadasBySubTipo" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="IdTrSubTipo" Type="varchar" Mode="In" />
         </Function>
+        <Function Name="GetHistoricoXAuditoria" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
+          <Parameter Name="IdAuditoria" Type="uniqueidentifier" Mode="In" />
+        </Function>
         <Function Name="GetMenusByModuloUserId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="IdModulo" Type="nvarchar" Mode="In" />
           <Parameter Name="UserId" Type="nvarchar" Mode="In" />
         </Function>
         <Function Name="GetModulosByUserId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="UserId" Type="nvarchar" Mode="In" />
-        </Function>       
+        </Function>
+        <Function Name="GetPermisionsByUserId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
+          <Parameter Name="UserId" Type="nvarchar" Mode="In" />
+        </Function>
         <Function Name="GetRolesByMenuId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="MenuId" Type="nvarchar" Mode="In" />
         </Function>
         <Function Name="GetRolesByModuloId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="ModuloId" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="GetRolesByUserId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
+          <Parameter Name="UserId" Type="nvarchar" Mode="In" />
         </Function>
         <Function Name="InactivarPeriodos" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="IdCfgPeriodo" Type="uniqueidentifier" Mode="In" />
@@ -1341,6 +1333,15 @@
         </Function>
         <Function Name="RptAuditoria" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="IdAuditoria" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="SP_FinalizaAuditoriasIncumplimiento" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD" />
+        <Function Name="SP_recorrido" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
+          <Parameter Name="ETAPA" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="UpdateUserVigilado" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
+          <Parameter Name="IdUser" Type="nvarchar" Mode="In" />
+          <Parameter Name="IdGnVigilado" Type="nvarchar" Mode="In" />
+          <Parameter Name="Activo" Type="bit" Mode="In" />
         </Function>
         <EntityContainer Name="ModelStoreContainer">
           <EntitySet Name="Auditoria" EntityType="Self.Auditoria" Schema="AUD" store:Type="Tables" />
@@ -1906,7 +1907,35 @@
             <Parameter Name="IdCfgEtapa" Mode="In" Type="Guid" />
             <Parameter Name="Usuario" Mode="In" Type="String" />
           </FunctionImport>
-          <FunctionImport Name="GetAuditoriaSNS" ReturnType="Collection(Model.AuditoriaSNS)" />         
+          <FunctionImport Name="GetAuditoriaSNS" ReturnType="Collection(Model.AuditoriaSNS)" />
+          <FunctionImport Name="CreateAuditoria_bk_15092022" ReturnType="Collection(Model.CreateAuditoria_bk_15092022_Result)">
+            <Parameter Name="xmlObj" Mode="In" Type="String" />
+            <Parameter Name="UserName" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="CreateAuditoria_bk_20012023" ReturnType="Collection(Model.CreateAuditoria_bk_20012023_Result)">
+            <Parameter Name="xmlObj" Mode="In" Type="String" />
+            <Parameter Name="UserName" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="FinalizaIncumplimientoE1" />
+          <FunctionImport Name="FinalizaIncumplimientoE1_28042023" />
+          <FunctionImport Name="GetHistoricoXAuditoria" ReturnType="Collection(Model.GetHistoricoXAuditoria_Result)">
+            <Parameter Name="IdAuditoria" Mode="In" Type="Guid" />
+          </FunctionImport>
+          <FunctionImport Name="GetPermisionsByUserId" ReturnType="Collection(Model.GetPermisionsByUserId_Result)">
+            <Parameter Name="UserId" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="GetRolesByUserId" ReturnType="Collection(Model.GetRolesByUserId_Result)">
+            <Parameter Name="UserId" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SP_FinalizaAuditoriasIncumplimiento" />
+          <FunctionImport Name="SP_recorrido">
+            <Parameter Name="ETAPA" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="UpdateUserVigilado" ReturnType="Collection(Model.UpdateUserVigilado_Result)">
+            <Parameter Name="IdUser" Mode="In" Type="String" />
+            <Parameter Name="IdGnVigilado" Mode="In" Type="String" />
+            <Parameter Name="Activo" Mode="In" Type="Boolean" />
+          </FunctionImport>         
           </EntityContainer>
         <ComplexType Name="Vigilado">
           <Property Type="String" Name="UserId" Nullable="false" MaxLength="128" />
@@ -3509,6 +3538,70 @@
           <Property Type="Int32" Name="CodigoAuditoria" Nullable="true" />
           <Property Type="String" Name="CodigoEntidad" Nullable="true" MaxLength="8" />
         </ComplexType>
+        <ComplexType Name="CreateAuditoria_bk_15092022_Result">
+          <Property Type="Guid" Name="Id" Nullable="false" />
+          <Property Type="Guid" Name="IdAuditor" Nullable="false" />
+          <Property Type="Guid" Name="IdTipoAuditoria" Nullable="false" />
+          <Property Type="Guid" Name="IdAuditado" Nullable="false" />
+          <Property Type="Byte" Name="IdDepartamento" Nullable="false" />
+          <Property Type="Int32" Name="IdMunicipio" Nullable="false" />
+          <Property Type="DateTime" Name="FechaInicio" Nullable="false" Precision="23" />
+          <Property Type="DateTime" Name="FechaFin" Nullable="false" Precision="23" />
+          <Property Type="Int32" Name="Periodo" Nullable="false" />
+          <Property Type="Byte" Name="Estado" Nullable="false" />
+          <Property Type="Boolean" Name="Activo" Nullable="false" />
+          <Property Type="DateTime" Name="FechaReg" Nullable="false" Precision="23" />
+          <Property Type="String" Name="UsuarioReg" Nullable="false" MaxLength="100" />
+          <Property Type="DateTime" Name="FechaMod" Nullable="false" Precision="23" />
+          <Property Type="String" Name="UsuarioMod" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="EquipoAuditor" Nullable="false" MaxLength="500" />
+          <Property Type="String" Name="Responsable" Nullable="false" MaxLength="500" />
+          <Property Type="Int32" Name="CodigoAuditoria" Nullable="false" />
+          <Property Type="Guid" Name="IdTrGrupoClasificacion" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="CreateAuditoria_bk_20012023_Result">
+          <Property Type="Guid" Name="Id" Nullable="false" />
+          <Property Type="Guid" Name="IdAuditor" Nullable="false" />
+          <Property Type="Guid" Name="IdTipoAuditoria" Nullable="false" />
+          <Property Type="Guid" Name="IdAuditado" Nullable="false" />
+          <Property Type="Byte" Name="IdDepartamento" Nullable="false" />
+          <Property Type="Int32" Name="IdMunicipio" Nullable="false" />
+          <Property Type="DateTime" Name="FechaInicio" Nullable="false" Precision="23" />
+          <Property Type="DateTime" Name="FechaFin" Nullable="false" Precision="23" />
+          <Property Type="Int32" Name="Periodo" Nullable="false" />
+          <Property Type="Byte" Name="Estado" Nullable="false" />
+          <Property Type="Boolean" Name="Activo" Nullable="false" />
+          <Property Type="DateTime" Name="FechaReg" Nullable="false" Precision="23" />
+          <Property Type="String" Name="UsuarioReg" Nullable="false" MaxLength="100" />
+          <Property Type="DateTime" Name="FechaMod" Nullable="false" Precision="23" />
+          <Property Type="String" Name="UsuarioMod" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="EquipoAuditor" Nullable="false" MaxLength="500" />
+          <Property Type="String" Name="Responsable" Nullable="false" MaxLength="500" />
+          <Property Type="Int32" Name="CodigoAuditoria" Nullable="false" />
+          <Property Type="Guid" Name="IdTrGrupoClasificacion" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="GetHistoricoXAuditoria_Result">
+          <Property Type="Int32" Name="CodigoAuditoria" Nullable="false" />
+          <Property Type="DateTime" Name="FechaRegistro" Nullable="false" Precision="23" />
+          <Property Type="String" Name="Usuario" Nullable="false" MaxLength="256" />
+          <Property Type="Guid" Name="id" Nullable="false" />
+          <Property Type="String" Name="ValorOriginal" Nullable="false" MaxLength="38" />
+          <Property Type="String" Name="ValorNuevo" Nullable="false" MaxLength="38" />
+        </ComplexType>
+        <ComplexType Name="GetPermisionsByUserId_Result">
+          <Property Type="String" Name="Id" Nullable="false" MaxLength="128" />
+          <Property Type="String" Name="Name" Nullable="false" MaxLength="256" />
+        </ComplexType>
+        <ComplexType Name="GetRolesByUserId_Result">
+          <Property Type="String" Name="Id" Nullable="false" MaxLength="128" />
+          <Property Type="String" Name="Name" Nullable="false" MaxLength="256" />
+          <Property Type="Int32" Name="Activo" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="UpdateUserVigilado_Result">
+          <Property Type="String" Name="IdAspNetUsers" Nullable="false" MaxLength="128" />
+          <Property Type="Guid" Name="IdGnVigilado" Nullable="false" />
+          <Property Type="Boolean" Name="Activo" Nullable="false" />
+        </ComplexType>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -4362,6 +4455,98 @@
                 <ScalarProperty Name="Municipio" ColumnName="Municipio" />
                 <ScalarProperty Name="CodigoAuditoria" ColumnName="CodigoAuditoria" />
                 <ScalarProperty Name="CodigoEntidad" ColumnName="CodigoEntidad" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="CreateAuditoria_bk_15092022" FunctionName="Model.Store.CreateAuditoria_bk_15092022">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Model.CreateAuditoria_bk_15092022_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="IdAuditor" ColumnName="IdAuditor" />
+                <ScalarProperty Name="IdTipoAuditoria" ColumnName="IdTipoAuditoria" />
+                <ScalarProperty Name="IdAuditado" ColumnName="IdAuditado" />
+                <ScalarProperty Name="IdDepartamento" ColumnName="IdDepartamento" />
+                <ScalarProperty Name="IdMunicipio" ColumnName="IdMunicipio" />
+                <ScalarProperty Name="FechaInicio" ColumnName="FechaInicio" />
+                <ScalarProperty Name="FechaFin" ColumnName="FechaFin" />
+                <ScalarProperty Name="Periodo" ColumnName="Periodo" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="Activo" ColumnName="Activo" />
+                <ScalarProperty Name="FechaReg" ColumnName="FechaReg" />
+                <ScalarProperty Name="UsuarioReg" ColumnName="UsuarioReg" />
+                <ScalarProperty Name="FechaMod" ColumnName="FechaMod" />
+                <ScalarProperty Name="UsuarioMod" ColumnName="UsuarioMod" />
+                <ScalarProperty Name="EquipoAuditor" ColumnName="EquipoAuditor" />
+                <ScalarProperty Name="Responsable" ColumnName="Responsable" />
+                <ScalarProperty Name="CodigoAuditoria" ColumnName="CodigoAuditoria" />
+                <ScalarProperty Name="IdTrGrupoClasificacion" ColumnName="IdTrGrupoClasificacion" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="CreateAuditoria_bk_20012023" FunctionName="Model.Store.CreateAuditoria_bk_20012023">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Model.CreateAuditoria_bk_20012023_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="IdAuditor" ColumnName="IdAuditor" />
+                <ScalarProperty Name="IdTipoAuditoria" ColumnName="IdTipoAuditoria" />
+                <ScalarProperty Name="IdAuditado" ColumnName="IdAuditado" />
+                <ScalarProperty Name="IdDepartamento" ColumnName="IdDepartamento" />
+                <ScalarProperty Name="IdMunicipio" ColumnName="IdMunicipio" />
+                <ScalarProperty Name="FechaInicio" ColumnName="FechaInicio" />
+                <ScalarProperty Name="FechaFin" ColumnName="FechaFin" />
+                <ScalarProperty Name="Periodo" ColumnName="Periodo" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="Activo" ColumnName="Activo" />
+                <ScalarProperty Name="FechaReg" ColumnName="FechaReg" />
+                <ScalarProperty Name="UsuarioReg" ColumnName="UsuarioReg" />
+                <ScalarProperty Name="FechaMod" ColumnName="FechaMod" />
+                <ScalarProperty Name="UsuarioMod" ColumnName="UsuarioMod" />
+                <ScalarProperty Name="EquipoAuditor" ColumnName="EquipoAuditor" />
+                <ScalarProperty Name="Responsable" ColumnName="Responsable" />
+                <ScalarProperty Name="CodigoAuditoria" ColumnName="CodigoAuditoria" />
+                <ScalarProperty Name="IdTrGrupoClasificacion" ColumnName="IdTrGrupoClasificacion" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="FinalizaIncumplimientoE1" FunctionName="Model.Store.FinalizaIncumplimientoE1" />
+          <FunctionImportMapping FunctionImportName="FinalizaIncumplimientoE1_28042023" FunctionName="Model.Store.FinalizaIncumplimientoE1_28042023" />
+          <FunctionImportMapping FunctionImportName="GetHistoricoXAuditoria" FunctionName="Model.Store.GetHistoricoXAuditoria">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Model.GetHistoricoXAuditoria_Result">
+                <ScalarProperty Name="CodigoAuditoria" ColumnName="CodigoAuditoria" />
+                <ScalarProperty Name="FechaRegistro" ColumnName="FechaRegistro" />
+                <ScalarProperty Name="Usuario" ColumnName="Usuario" />
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="ValorOriginal" ColumnName="ValorOriginal" />
+                <ScalarProperty Name="ValorNuevo" ColumnName="ValorNuevo" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetPermisionsByUserId" FunctionName="Model.Store.GetPermisionsByUserId">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Model.GetPermisionsByUserId_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetRolesByUserId" FunctionName="Model.Store.GetRolesByUserId">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Model.GetRolesByUserId_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Activo" ColumnName="Activo" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SP_FinalizaAuditoriasIncumplimiento" FunctionName="Model.Store.SP_FinalizaAuditoriasIncumplimiento" />
+          <FunctionImportMapping FunctionImportName="SP_recorrido" FunctionName="Model.Store.SP_recorrido" />
+          <FunctionImportMapping FunctionImportName="UpdateUserVigilado" FunctionName="Model.Store.UpdateUserVigilado">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Model.UpdateUserVigilado_Result">
+                <ScalarProperty Name="IdAspNetUsers" ColumnName="IdAspNetUsers" />
+                <ScalarProperty Name="IdGnVigilado" ColumnName="IdGnVigilado" />
+                <ScalarProperty Name="Activo" ColumnName="Activo" />
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>         
