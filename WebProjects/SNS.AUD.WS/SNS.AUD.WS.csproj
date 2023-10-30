@@ -651,6 +651,8 @@
     <Content Include="Views\ConsultasSNS\_VeriAuditoriaArchivosGrid.cshtml" />
     <Content Include="Views\ConsultasSNS\VeriAuditoriaArchivos.cshtml" />
     <Content Include="Views\ConsultasSNS\VeriAuditoriaFirmado.cshtml" />
+    <Content Include="Views\Auditoria\HistoriaAuditoria.cshtml" />
+    <Content Include="Views\Auditoria\_HistoricoAuditoriaGrid.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
