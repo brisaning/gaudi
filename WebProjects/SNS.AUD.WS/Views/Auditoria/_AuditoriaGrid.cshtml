@@ -51,6 +51,7 @@
             + "<button " + (model.EEstado.ToString() != EEstadoAuditoria.Finalizada.ToString() ? "disabled" : "") + " type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Generar Informe de Auditoria\" onclick=\"AuditoriaJS.RptAuditoria.load('" + model.Id + "')\"><span class='glyphicon glyphicon-book'></span></button>"
             + "<button " + (model.EEstado.ToString() != EEstadoAuditoria.Finalizada.ToString() ? "disabled" : "") + " type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Cargar/Descargar Informe Firmado\" onclick=\"AuditoriaJS.RptAuditoria.AuditoriaFirmado.open('" + model.Id + "')\"><span class='glyphicon glyphicon-paperclip'></span></button>"
             + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Archivos Auditoría\" onclick=\"AuditoriaJS.AuditoriaArchivos.open('" + model.Id + "')\"><span class='glyphicon glyphicon-file'></span></button>"
+             + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Historico Estados Auditoría\" onclick=\"AuditoriaJS.HistoriaAuditoria.open('" + model.Id + "')\"><span class='glyphicon glyphicon-time'></span></button>"
         + "</div>").Encoded(false).Css("text-center").Titled("Informe de Auditoria");
     })
     .Id("AuditoriaGrid")

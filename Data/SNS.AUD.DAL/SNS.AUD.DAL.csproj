@@ -179,6 +179,9 @@
     <Compile Include="Model\GetAuditoriaControl_Result.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
+    <Compile Include="Model\GetHistoricoXAuditoria_Result.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
     <Compile Include="Model\GnVigilado.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
