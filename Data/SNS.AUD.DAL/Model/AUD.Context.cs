@@ -258,5 +258,17 @@ namespace SNS.AUD.DAL.Model
         {
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<AuditoriaSNS>("GetAuditoriaSNS");
         }
+           
+  
+        public virtual ObjectResult<GetHistoricoXAuditoria_Result> GetHistoricoXAuditoria(Nullable<System.Guid> idAuditoria)
+        {
+            var idAuditoriaParameter = idAuditoria.HasValue ?
+                new ObjectParameter("IdAuditoria", idAuditoria) :
+                new ObjectParameter("IdAuditoria", typeof(System.Guid));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<GetHistoricoXAuditoria_Result>("GetHistoricoXAuditoria", idAuditoriaParameter);
+        }
+    
+       
     }
 }

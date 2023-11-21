@@ -155,5 +155,12 @@ var AuditoriaJS = {
                 jsUtils.showAlert("error", data.responseText); return null;
             }
         }
+    },
+    HistoriaAuditoria: {
+        url: '',
+        open: function (id) {
+            jsUtils.openModal('', this.url + '/' + id);
+        }
     }
+
 }

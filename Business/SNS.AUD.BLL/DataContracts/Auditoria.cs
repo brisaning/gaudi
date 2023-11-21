@@ -632,4 +632,22 @@ namespace SNS.AUD.BLL.DataContracts
         [DataMember]
         public bool Activo { get; set; }
     }
+
+    [DataContract]
+    public partial class HistoricoXAuditoriaDC
+    {
+        [DataMember]
+        public int CodigoAuditoria { get; set; }
+        [DataMember]
+        public System.DateTime FechaRegistro { get; set; }
+        [DataMember]
+        public string Usuario { get; set; }
+        [DataMember]
+        public System.Guid Id { get; set; }
+        [DataMember]
+        public string ValorOriginal { get; set; }
+        [DataMember]
+        public string ValorNuevo { get; set; }
+    }
+
 }

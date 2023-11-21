@@ -22,6 +22,7 @@ namespace SNS.AUD.BLL.Adapters
         protected static IMapper VerMap = null;
         protected static IMapper ArchivosMap = null;
         protected static IMapper TipoArchivoMap = null;
+        protected static IMapper HistoricoMap = null;
 
         public AuditoriaAd()
         {
@@ -35,6 +36,8 @@ namespace SNS.AUD.BLL.Adapters
             ArchivosMap = AuditoriaArchivosConfig.CreateMapper();
             MapperConfiguration TipoArchivoConfig = new MapperConfiguration(cfg => cfg.CreateMap<TipoArchivo, TipoArchivoDC>());
             TipoArchivoMap = TipoArchivoConfig.CreateMapper();
+            MapperConfiguration HistoricoConfig = new MapperConfiguration(cfg => cfg.CreateMap<GetHistoricoXAuditoria_Result, HistoricoXAuditoriaDC>());
+            HistoricoMap = HistoricoConfig.CreateMapper();
         }
         public static AuditoriaAd Instance
         {
@@ -106,6 +109,35 @@ namespace SNS.AUD.BLL.Adapters
                 throw;
             }
         }
+
+        /// <summary>
+        /// permite obtener la trazavilidad de los estados de la Auditoria 
+        /// </summary>
+        /// <param name="id">IdAuditoria</param>
+        /// <returns>list de historico de estados y cambios realizados</returns>
+        public List<HistoricoXAuditoriaDC> GetListHistoricoXAuditoria(Guid id)
+        {
+            try
+            {
+                List<GetHistoricoXAuditoria_Result> result = null;
+
+                using (AUDEntities db = new AUDEntities())
+                {
+                    result = db.GetHistoricoXAuditoria(id).OrderBy(p => p.FechaRegistro).ToList();
+                }
+
+                List<HistoricoXAuditoriaDC> model = new List<HistoricoXAuditoriaDC>();
+                result.ForEach(p => model.Add(HistoricoMap.Map<GetHistoricoXAuditoria_Result, HistoricoXAuditoriaDC>(p)));
+                return model;
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+
+        
         public async Task<AuditoriaDC> Add(AuditoriaDC model, string username)
         {
             try
@@ -595,5 +627,6 @@ namespace SNS.AUD.BLL.Adapters
                 throw;
             }
         }
+       
     }
 }
