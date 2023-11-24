@@ -46,6 +46,12 @@ var ConsultasSNSJS = {
             debugger
             jsUtils.openModal('', this.url + '/' + id);
         }
+    },
+    HistoriaAuditoriaConsulta: {
+        url: '',
+        open: function (id) {
+            jsUtils.openModal('', this.url + '/' + id);
+        }
     }
 
 }
