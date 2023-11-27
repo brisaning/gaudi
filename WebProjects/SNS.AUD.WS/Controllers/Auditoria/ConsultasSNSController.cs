@@ -135,6 +135,21 @@ namespace SNS.AUD.WS.Controllers.Auditoria
             return PartialView(model);
         }
 
+        public async Task<ActionResult> HistoriaAuditoriaConsulta(Guid id)
+        {
+            AuditoriaArchivosDC model = new AuditoriaArchivosDC()
+            {
+                IdAuditoria = id
+            };
+            return PartialView(model);
+
+        }
+
+
+        public ActionResult ConsultaHistoricoAuditoriaGrid(Guid id)
+        {
+            return PartialView("_ConsultaHistoricoAuditoriaGrid", AuditoriaAd.Instance.GetListHistoricoXAuditoria(id));
+        }
 
     }
 }

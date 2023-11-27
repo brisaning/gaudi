@@ -161,5 +161,11 @@ var VerificacionJS = {
                 jsUtils.showAlert("error", data.responseText); return null;
             }
         }
+    },
+    verHistoriaAuditoria: {
+        url: '',
+        open: function (id) {
+            jsUtils.openModal('', this.url + '/' + id);
+        }
     }
 }
