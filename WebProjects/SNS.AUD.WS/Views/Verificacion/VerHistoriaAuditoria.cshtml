@@ -1,0 +1,16 @@
+﻿@model SNS.AUD.BLL.DataContracts.AuditoriaArchivosDC
+
+<div class="modal-content">
+    <div class="modal-header">
+        <h4 class="modal-title">Historico de Estados de Auditoría</h4>
+    </div>
+    <div class="modal-body">
+        @Html.AjaxGrid(Url.Action("VerHistoricoAuditoriaGrid", new { id = Model.IdAuditoria }))
+    </div>
+</div>
+<script>
+    [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+        new MvcGrid(element);
+    });
+    
+</script>
