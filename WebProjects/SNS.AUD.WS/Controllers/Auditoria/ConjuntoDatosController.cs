@@ -38,7 +38,7 @@ namespace SNS.AUD.WS.Controllers
 
              //   return PartialView("Resumen", model);           
 
-            if ( model.Muestra && (model.EEstado != BLL.Enums.EEstadoConjuntoDatos.Correccion && model.EEstado != BLL.Enums.EEstadoConjuntoDatos.Finalizado))
+            if ( model.Muestra && (model.EEstado != BLL.Enums.EEstadoConjuntoDatos.Correccion && model.EEstado != BLL.Enums.EEstadoConjuntoDatos.Finalizado && model.EEstado != BLL.Enums.EEstadoConjuntoDatos.Verificacion))
                 return await _Muestra(model);
 
          
