@@ -9,7 +9,7 @@ namespace SNS.Utils.Encryption
     public static class RijndaelEncript
     {
         private const int Keysize = 256;
-        private const string InternalKey = "SNS.@UD*2019";
+        private const string InternalKey = "Rilco$2016";
         private const int DerivationIterations = 1000;
         public static void Main()
         {
