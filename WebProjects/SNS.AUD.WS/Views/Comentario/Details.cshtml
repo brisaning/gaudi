@@ -1,4 +1,7 @@
 ﻿@model SNS.AUD.BLL.DataContracts.ComentarioDC
+@{
+    bool Efinalizado = ViewBag.Finalizado ? true : false;
+}
 <div class="modal-content">
     <div class="modal-header">
         @*  <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>*@
@@ -9,18 +12,21 @@
         @Html.AjaxGrid(Url.Action("ComentarioGrid", new { id = Model.IdRegistro }), new { id = "ComentariosGrid" })
     </div>
     <div class="modal-footer">
-        <form id="AddForm" class="form-horizontal">
-            <p>Nuevo Comentario</p>
-            @Html.HiddenFor(model => model.IdRegistro)
-            @Html.HiddenFor(model => model.IdConjuntoDatos)
-            <div class="form-group">
-                <div class="col-md-12">
-                    @Html.TextAreaFor(Model => Model.Descripcion, new { @class = "form-control", @rows = "5", @maxlength = "999" })
+        @if (!Efinalizado)
+        {
+            <form id="AddForm" class="form-horizontal">
+                <p>Nuevo Comentario</p>
+                @Html.HiddenFor(model => model.IdRegistro)
+                @Html.HiddenFor(model => model.IdConjuntoDatos)
+                <div class="form-group">
+                    <div class="col-md-12">
+                        @Html.TextAreaFor(Model => Model.Descripcion, new { @class = "form-control", @rows = "5", @maxlength = "999" })
+                    </div>
                 </div>
-            </div>
-            <button type="button" class="btn btn-primary" onclick="CriterioJS.comentario.add.submit()">Guardar</button>
-        </form>
-    </div>
+                <button type="button" class="btn btn-primary" onclick="CriterioJS.comentario.add.submit()">Guardar</button>
+            </form>
+        }
+        </div>
 </div>
 <script>
     [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {

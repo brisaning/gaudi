@@ -1,0 +1,23 @@
+﻿@model List<SNS.AUD.BLL.DataContracts.HistoricoXAuditoriaDC>
+
+@(Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.CodigoAuditoria).Titled("Codigo");
+        columns.Add(model => model.ValorOriginal).Titled("Valor Original");
+        columns.Add(model => model.ValorNuevo).Titled("Valor Nuevo");
+        columns.Add(model => model.Usuario).Titled("Usuario");
+        columns.Add(model => model.FechaRegistro).Titled("Fecha Registro").Formatted("{0: dd/MM/yyyy HH:mm}");
+        
+    })
+    .Empty("No se encontraton resultados")
+    .Id("ConsultaHistoricoAuditoriaGrid")
+    .Pageable(pager =>
+    {
+        pager.PagesToDisplay = 2;
+        pager.RowsPerPage = 10;
+    })
+    .Filterable()
+    .Sortable()
+)

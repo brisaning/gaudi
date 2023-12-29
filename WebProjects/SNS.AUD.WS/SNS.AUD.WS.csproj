@@ -437,6 +437,7 @@
     <Content Include="Scripts\Views\CfgComponenteJS.js" />
     <Content Include="Scripts\Views\CfgEtapaJS.js" />
     <Content Include="Scripts\Views\CfgPeriodoJS.js" />
+    <Content Include="Scripts\Views\ConsultasSNSJS.js" />
     <Content Include="Scripts\Views\VerificacionJS.js" />
     <Content Include="Scripts\Views\AuditoriaJS.js" />
     <Content Include="Scripts\Views\ConjuntoDatos.js" />
@@ -646,6 +647,16 @@
     <Content Include="Views\ConsultasSNS\ComentarioGrid.cshtml" />
     <Content Include="Views\ConsultasSNS\DetailsCSoporte.cshtml" />
     <Content Include="Views\ConsultasSNS\SoporteGrid.cshtml" />
+    <Content Include="Views\ConsultasSNS\_ConsAuditoriaFirmadoGrid.cshtml" />
+    <Content Include="Views\ConsultasSNS\_VeriAuditoriaArchivosGrid.cshtml" />
+    <Content Include="Views\ConsultasSNS\VeriAuditoriaArchivos.cshtml" />
+    <Content Include="Views\ConsultasSNS\VeriAuditoriaFirmado.cshtml" />
+    <Content Include="Views\Auditoria\HistoriaAuditoria.cshtml" />
+    <Content Include="Views\Auditoria\_HistoricoAuditoriaGrid.cshtml" />
+    <Content Include="Views\ConsultasSNS\HistoriaAuditoriaConsulta.cshtml" />
+    <Content Include="Views\ConsultasSNS\_ConsultaHistoricoAuditoriaGrid.cshtml" />
+    <Content Include="Views\Verificacion\_VerHistoricoAuditoriaGrid.cshtml" />
+    <Content Include="Views\Verificacion\VerHistoriaAuditoria.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
