@@ -110,8 +110,14 @@ namespace SNS.AUD.BLL.Adapters
             try
             {
                 AuditoriaDC aud = await AuditoriaAd.Instance.GetById(model.Id);
-                if (aud.EEstado != Enums.EEstadoAuditoria.Desarrollo)
-                    throw new InvalidOperationException("Actualización no permitida");
+                // Se pone comentario a la validación ya que el SP restringe la muestra.
+                //if (aud.EEstado != Enums.EEstadoAuditoria.Desarrollo)
+                //if (aud.EEstado == Enums.EEstadoAuditoria.Cancelada ||
+                //    aud.EEstado == Enums.EEstadoAuditoria.CerradaIncumpleC ||
+                //    aud.EEstado == Enums.EEstadoAuditoria.CerradaIncumpleD ||
+                //    aud.EEstado == Enums.EEstadoAuditoria.CerradaIncumpleV ||
+                //    aud.EEstado == Enums.EEstadoAuditoria.Finalizada)
+                //    throw new InvalidOperationException("Actualización no permitida");
 
                 Auditoria toUpdate = null;
                 using (AUDEntities db = new AUDEntities())
