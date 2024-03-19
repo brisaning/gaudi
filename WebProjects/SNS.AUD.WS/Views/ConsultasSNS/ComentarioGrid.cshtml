@@ -4,7 +4,7 @@
     .Grid(Model)
     .Build(columns =>
     {
-        columns.Add(model => model.Descripcion).Titled("Comentario");
+        columns.Add(model => model.Descripcion).Titled("Análisis");
         columns.Add(model => model.UsuarioReg).Titled("Propietario");
         columns.Add(model => model.FechaReg).Titled("Fecha Creación").Formatted("{0: dd/MM/yyyy HH:mm}");
     })
