@@ -1,7 +1,7 @@
 ﻿@model SNS.AUD.BLL.DataContracts.ComentarioDC
 <div class="modal-content">
     <div class="modal-header">
-        <h4 class="modal-title">Consulta Comentarios</h4>
+        <h4 class="modal-title">Consulta Análisis</h4>
     </div>
     <div class="modal-body">
         @Html.AjaxGrid(Url.Action("ComentarioGrid", new { id = Model.IdRegistro }), new { id = "ComentariosGrid" })

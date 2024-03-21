@@ -284,11 +284,19 @@ namespace SNS.SSO.BLL.Adapters
 
                     toUpdate.UserName = model.UserName;
                     toUpdate.Email = model.Email;
+                    //if (model.EmailConfirmed) { toUpdate.EmailConfirmed = true; }
+                    //else { toUpdate.EmailConfirmed = false; }
+
                     if (model.Activo)
+                    { 
                         toUpdate.LockoutEndDateUtc = null;
+                        //toUpdate.EmailConfirmed = true;
+                    }
                     else
-                    toUpdate.LockoutEndDateUtc = DateTime.Today;
-                    toUpdate.EmailConfirmed = false;
+                    {
+                        toUpdate.LockoutEndDateUtc = DateTime.Today;
+                        toUpdate.EmailConfirmed = false;
+                    }
                     await db.SaveChangesAsync(username);
                 }
                 return model;
