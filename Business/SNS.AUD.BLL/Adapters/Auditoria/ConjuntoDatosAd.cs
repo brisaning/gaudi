@@ -110,8 +110,8 @@ namespace SNS.AUD.BLL.Adapters
                     || audi.EEstado == EEstadoAuditoria.CerradaIncumpleV || audi.EEstado == EEstadoAuditoria.CerradaIncumpleC)
                     throw new InvalidOperationException("Actualización no permitida, Auditoria en estado bloqueante");
                 //Fin - Ajuste JLR
-                if (cd.EEstado == model.EEstado)
-                    throw new InvalidOperationException("Actualización no permitida");
+                //if (cd.EEstado == model.EEstado)
+                //    throw new InvalidOperationException("Actualización no permitida");
 
            //     if (criterio.EEstado == EEstadoCriterio.Verificacion && model.EEstado != EEstadoConjuntoDatos.Finalizado && model.EEstado != EEstadoConjuntoDatos.Correccion)
            //         throw new InvalidOperationException("Actualización no permitida");
@@ -132,7 +132,7 @@ namespace SNS.AUD.BLL.Adapters
                 }
                 if (!cd.Muestra)
                 {
-                    if (((cd.EEstado == EEstadoConjuntoDatos.Finalizado || cd.EEstado == EEstadoConjuntoDatos.Correccion || cd.EEstado == EEstadoConjuntoDatos.Muestreo) && model.EEstado != EEstadoConjuntoDatos.Finalizado))
+                    if (((cd.EEstado == EEstadoConjuntoDatos.Finalizado || cd.EEstado == EEstadoConjuntoDatos.Correccion) && model.EEstado == EEstadoConjuntoDatos.Finalizado))
                         throw new InvalidOperationException("Actualización no permitida");
                 }
                 else
@@ -147,6 +147,9 @@ namespace SNS.AUD.BLL.Adapters
 
                 if ((cd.EEstado == EEstadoConjuntoDatos.Muestreo || cd.EEstado == EEstadoConjuntoDatos.Correccion) && cd.Muestra)
                     await EvalConjuntoDatos(cd, username);
+
+                //if ((cd.EEstado == EEstadoConjuntoDatos.Verificacion|| cd.EEstado == EEstadoConjuntoDatos.Correccion) && cd.Muestra)
+                //    await EvalConjuntoDatos(cd, username);
 
                 using (AUDEntities db = new AUDEntities())
                 {
