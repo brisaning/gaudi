@@ -16,7 +16,7 @@
 <div class="col-md-12">
     <h5>Resumen</h5>
     <hr />
-    @Html.AjaxGrid(Url.Action("ResumenGrid", new { id = Model.Id }), new { id = "RegistroGrid" })
+    @Html.AjaxGrid(Url.Action("RegistroGrid", new { id = Model.Id }), new { id = "RegistroGrid" })
 </div>
 <script>
     [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
