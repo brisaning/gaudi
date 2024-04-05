@@ -36,14 +36,13 @@ namespace SNS.AUD.WS.Controllers
             if ((model.EEstado == BLL.Enums.EEstadoConjuntoDatos.Muestreo || model.EEstado == BLL.Enums.EEstadoConjuntoDatos.Correccion) && model.Muestra)
                 return PartialView(model);
 
-             //   return PartialView("Resumen", model);           
-
             if ( model.Muestra && (model.EEstado != BLL.Enums.EEstadoConjuntoDatos.Correccion && model.EEstado != BLL.Enums.EEstadoConjuntoDatos.Finalizado && model.EEstado != BLL.Enums.EEstadoConjuntoDatos.Verificacion))
                 return await _Muestra(model);
-
-         
-                return PartialView(model);
-
+            //if (model.EEstado == BLL.Enums.EEstadoConjuntoDatos.Verificacion && model.Muestra)
+            if (model.EEstado == BLL.Enums.EEstadoConjuntoDatos.Verificacion)
+            { return PartialView("Resumen", model); }
+            else
+            { return PartialView(model); }
         }
 
         public async Task<ActionResult> Verificacion(Guid id)

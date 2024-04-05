@@ -258,7 +258,7 @@ var CriterioJS = {
                 ApiClient.AjaxPost(JSON.stringify(obj), this);
             },
             onSuccess: function (data) {
-                jsUtils.showAlert("success", "Comentario Creado");
+                jsUtils.showAlert("success", "Análisis Creado");
                 $("#Descripcion").val("");
                 new MvcGrid(document.querySelector('#ComentarioGrid')).reload();
             },

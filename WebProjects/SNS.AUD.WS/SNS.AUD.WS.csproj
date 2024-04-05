@@ -318,6 +318,7 @@
     <Compile Include="Controllers\Config\CfgTipoDato.cs" />
     <Compile Include="Controllers\Config\CfgCriterioController.cs" />
     <Compile Include="Controllers\Config\CfgEstandarController.cs" />
+    <Compile Include="Controllers\Config\PowerBIController.cs" />
     <Compile Include="Controllers\Seguridad\SecurityController.cs" />
     <Compile Include="Controllers\Auditoria\AuditoriaController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
@@ -657,6 +658,7 @@
     <Content Include="Views\ConsultasSNS\_ConsultaHistoricoAuditoriaGrid.cshtml" />
     <Content Include="Views\Verificacion\_VerHistoricoAuditoriaGrid.cshtml" />
     <Content Include="Views\Verificacion\VerHistoriaAuditoria.cshtml" />
+    <Content Include="Views\PowerBI\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
