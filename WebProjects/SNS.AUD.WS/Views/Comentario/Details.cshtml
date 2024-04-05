@@ -5,8 +5,8 @@
 <div class="modal-content">
     <div class="modal-header">
         @*  <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>*@
-        <h4 class="modal-title">Registrar Comentarios</h4>
-        <p align="left"> El registro de los comentarios es obligatorio para Guardar el criterio que se encuentra auditado</p>
+        <h4 class="modal-title">Registrar Análisis</h4>
+        <p align="left"> El registro de los análisis es obligatorio para Guardar el criterio que se encuentra auditado</p>
     </div>
     <div class="modal-body">
         @Html.AjaxGrid(Url.Action("ComentarioGrid", new { id = Model.IdRegistro }), new { id = "ComentariosGrid" })
@@ -15,7 +15,7 @@
         @if (!Efinalizado)
         {
             <form id="AddForm" class="form-horizontal">
-                <p>Nuevo Comentario</p>
+                <p>Nuevo Análisis</p>
                 @Html.HiddenFor(model => model.IdRegistro)
                 @Html.HiddenFor(model => model.IdConjuntoDatos)
                 <div class="form-group">
