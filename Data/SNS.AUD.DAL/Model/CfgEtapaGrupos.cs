@@ -18,6 +18,7 @@ namespace SNS.AUD.DAL.Model
         public System.Guid IdCfgEtapa { get; set; }
         public System.Guid IdCfgGrupos { get; set; }
         public bool Activo { get; set; }
+        public string NombreGrupo { get; set; }
         public string UsuarioCreacion { get; set; }
         public System.DateTime FechaCreacion { get; set; }
         public string UsuarioModificacion { get; set; }

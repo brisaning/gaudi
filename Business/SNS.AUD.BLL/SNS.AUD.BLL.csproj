@@ -81,7 +81,9 @@
     <Compile Include="Adapters\Config\CfgComponenteAd.cs" />
     <Compile Include="Adapters\Config\CfgEtapaAd.cs" />
     <Compile Include="Adapters\Config\CfgEtapaTipoAuditoriaAd.cs" />
+    <Compile Include="Adapters\Config\CfgGruposDeptosAd.cs" />
     <Compile Include="Adapters\Config\CfgHallazgoAd.cs" />
+    <Compile Include="Adapters\Config\CfgGruposAd.cs" />
     <Compile Include="Adapters\Config\CfgPeriodoAd.cs" />
     <Compile Include="Adapters\Config\CfgRangoMuestraAd.cs" />
     <Compile Include="Adapters\Config\CfgMuestraAd.cs" />

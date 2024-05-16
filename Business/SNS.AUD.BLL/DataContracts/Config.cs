@@ -521,6 +521,74 @@ namespace SNS.AUD.BLL.DataContracts
 
     }
     [DataContract]
+    public class CfgEtapaGruposDC
+    {
+        [DataMember]
+        public System.Guid Id { get; set; }
+        [DataMember]
+        [Required]
+        public System.Guid IdCfgEtapa { get; set; }
+        [DataMember]
+        [Required]
+        public System.Guid IdCfgGrupos { get; set; }
+        [DataMember]
+        [Required]
+        public bool Activo { get; set; }
+        [DataMember]
+        public string NombreGrupo { get; set; }
+        [DataMember]
+        public string UsuarioCreacion { get; set; }
+        [DataMember]
+        public System.DateTime FechaCreacion { get; set; }
+        [DataMember]
+        public string UsuarioModificacion { get; set; }
+        [DataMember]
+        public System.DateTime FechaModificacion { get; set; }
+    }
+    [DataContract]
+    public class CfgGruposDC
+    {
+        [DataMember]
+        public System.Guid Id { get; set; }
+        [DataMember]
+        [Required]
+        public string Nombre { get; set; }
+        [DataMember]
+        public string UsuarioCreacion { get; set; }
+        [DataMember]
+        public System.DateTime FechaCreacion { get; set; }
+        [DataMember]
+        public string UsuarioModificacion { get; set; }
+        [DataMember]
+        public System.DateTime FechaModificacion { get; set; }
+    }
+    [DataContract]
+    public class CfgGruposDeptosDC
+    {
+        [DataMember]
+        public System.Guid Id { get; set; }
+        [DataMember]
+        [Required]
+        public System.Guid IdCfgGrupos { get; set; }
+        [DataMember]
+        [Required]
+        public int IdTrDepartamento { get; set; }
+        [DataMember]
+        [Required]
+        public string NombreDepto { get; set; }
+        [DataMember]
+        [Required]
+        public bool Activo { get; set; }
+        [DataMember]
+        public string UsuarioCreacion { get; set; }
+        [DataMember]
+        public System.DateTime FechaCreacion { get; set; }
+        [DataMember]
+        public string UsuarioModificacion { get; set; }
+        [DataMember]
+        public System.DateTime FechaModificacion { get; set; }
+    }
+    [DataContract]
     public class CfgEtapaTipoAuditoriaDC
     {
         [DataMember]

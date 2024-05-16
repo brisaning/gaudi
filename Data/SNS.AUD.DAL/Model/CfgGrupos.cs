@@ -17,8 +17,8 @@ namespace SNS.AUD.DAL.Model
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public CfgGrupos()
         {
-            this.CfgEtapaGrupos = new HashSet<CfgEtapaGrupos>();
             this.CfgGruposDeptos = new HashSet<CfgGruposDeptos>();
+            this.CfgEtapaGrupos = new HashSet<CfgEtapaGrupos>();
         }
     
         public System.Guid Id { get; set; }
@@ -29,8 +29,8 @@ namespace SNS.AUD.DAL.Model
         public System.DateTime FechaModificacion { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<CfgEtapaGrupos> CfgEtapaGrupos { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<CfgGruposDeptos> CfgGruposDeptos { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CfgEtapaGrupos> CfgEtapaGrupos { get; set; }
     }
 }

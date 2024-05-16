@@ -22,6 +22,7 @@ namespace SNS.AUD.DAL.Model
         public System.DateTime FechaCreacion { get; set; }
         public string UsuarioModificacion { get; set; }
         public System.DateTime FechaModificacion { get; set; }
+        public string NombreDepto { get; set; }
     
         public virtual CfgGrupos CfgGrupos { get; set; }
     }

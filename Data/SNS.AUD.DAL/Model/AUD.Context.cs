@@ -71,9 +71,9 @@ namespace SNS.AUD.DAL.Model
         public virtual DbSet<CfgPeriodo> CfgPeriodo { get; set; }
         public virtual DbSet<CfgEtapa> CfgEtapa { get; set; }
         public virtual DbSet<CfgEtapaTipoAuditoria> CfgEtapaTipoAuditoria { get; set; }
-        public virtual DbSet<CfgEtapaGrupos> CfgEtapaGrupos { get; set; }
         public virtual DbSet<CfgGrupos> CfgGrupos { get; set; }
         public virtual DbSet<CfgGruposDeptos> CfgGruposDeptos { get; set; }
+        public virtual DbSet<CfgEtapaGrupos> CfgEtapaGrupos { get; set; }
     
         public virtual ObjectResult<Vigilado> GetVigiladoByUsername(string username)
         {
