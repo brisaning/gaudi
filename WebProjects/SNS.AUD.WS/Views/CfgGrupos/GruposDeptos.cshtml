@@ -1,0 +1,21 @@
+﻿@model IEnumerable<SNS.AUD.BLL.DataContracts.CfgGruposDeptosDC>
+<div class="modal-content">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Departamentos para el Grupo</h4>
+    </div>
+    <div class="modal-body">
+        @Html.AjaxGrid(Url.Action("CfgGruposDeptosGrid", new { id = ViewBag.IdCfgGrupo }), new { id = "CfgGruposDeptosGrid" })
+    </div>
+    <div class="modal-footer">
+    </div>
+</div>
+<script>
+    [].forEach.call(document.getElementsByClassName('mvc-grid'), function (element) {
+        new MvcGrid(element);
+    });
+
+    CfgGruposJS.GruposDeptos.apiUrl = '@((string)ViewBag.ApiUrl)';
+    CfgGruposJS.GruposDeptos.apiToken = '@((string)ViewBag.ApiToken)';
+</script>
+

@@ -101,6 +101,14 @@
         <AssociationConnector Association="Model.FK_CfgEtapa_CfgEtapaTipoAuditoria" />
         <AssociationConnector Association="Model.FK_CfgEtapa_CfgPeriodo" />
         <AssociationConnector Association="Model.FK_CfgEtapaTipoAuditoria_TrSubTipoVigilado" />
+        <EntityTypeShape EntityType="Model.CfgGrupos" Width="1.5" PointX="11.375" PointY="3.125" />
+        <EntityTypeShape EntityType="Model.CfgGruposDeptos" Width="1.5" PointX="13.625" PointY="3" />
+        <AssociationConnector Association="Model.FK_CfgGruposDeptos_CfgGrupos" />
+        <EntityTypeShape EntityType="Model.CfgEtapaGrupos" Width="1.5" PointX="13.625" PointY="7.25" />
+        <AssociationConnector Association="Model.FK_CfgEtapaGrupos_CfgEtapa" />
+        <AssociationConnector Association="Model.FK_CfgEtapaGrupos_CfgGrupos" />
+        <EntityTypeShape EntityType="Model.TrDepartamento" Width="1.5" PointX="0.75" PointY="9.875" />
+        <AssociationConnector Association="Model.FK_Auditoria_TrDepartamento" />
               </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

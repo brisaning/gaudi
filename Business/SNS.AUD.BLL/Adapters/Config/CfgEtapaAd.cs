@@ -17,7 +17,8 @@ namespace SNS.AUD.BLL.Adapters
         protected static CfgEtapaAd objControl = null;
         protected static IMapper Map = null;
         protected static IMapper MapETipoAuditoria = null;
-        
+        protected static IMapper MapEGrupos = null;
+
         public CfgEtapaAd()
         {
             MapperConfiguration CfgEtapaConfig = new MapperConfiguration(cfg => cfg.CreateMap<CfgEtapa, CfgEtapaDC>());
@@ -25,6 +26,10 @@ namespace SNS.AUD.BLL.Adapters
 
             MapperConfiguration CfgEtipoAuditoriaConfig = new MapperConfiguration(cfg => cfg.CreateMap<CfgEtapaTipoAuditoria, CfgEtapaTipoAuditoriaDC>());
             MapETipoAuditoria = CfgEtipoAuditoriaConfig.CreateMapper();
+
+            MapperConfiguration CfgEGruposConfig = new MapperConfiguration(cfg => cfg.CreateMap<CfgEtapaGrupos, CfgEtapaGruposDC>());
+            MapEGrupos = CfgEGruposConfig.CreateMapper();
+
         }
 
         public static CfgEtapaAd Instance
@@ -196,5 +201,54 @@ namespace SNS.AUD.BLL.Adapters
             }
         }
 
+        public async Task<List<CfgEtapaGruposDC>> GetEtapaGruposByIdCfgEtapa(Guid id)
+        {
+            try
+            {
+                List<CfgEtapaGrupos> result = new List<CfgEtapaGrupos>();
+                using (AUDEntities db = new AUDEntities())
+                {
+                    result = await db.CfgEtapaGrupos.Where(e => e.IdCfgEtapa == id).OrderBy(p => p.IdCfgGrupos).ToListAsync();
+                }
+
+                List<CfgEtapaGruposDC> retValue = new List<CfgEtapaGruposDC>();
+                result.ForEach(p => retValue.Add(MapEGrupos.Map<CfgEtapaGrupos, CfgEtapaGruposDC>(p)));
+                return retValue;
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
+        
+        public async Task<CfgEtapaGruposDC> UpdateEtapaGrupos(CfgEtapaGruposDC model, string username)
+        {
+            try
+            {
+                
+                CfgEtapaGrupos etapaGrupos = null;
+                using (AUDEntities db = new AUDEntities())
+                {
+                    etapaGrupos = await db.CfgEtapaGrupos.FindAsync(model.Id);
+                    if (etapaGrupos != null)
+                    {
+                        //Si la asignación ya existia previamente
+                        etapaGrupos.Activo = model.Activo;
+                        //etapaGrupos.NombreGrupo = model.NombreGrupo;
+                        etapaGrupos.UsuarioModificacion = username;
+                        etapaGrupos.FechaModificacion = DateTime.Now;
+                    }
+                    await db.SaveChangesAsync(username);
+                }
+
+                return MapEGrupos.Map<CfgEtapaGrupos, CfgEtapaGruposDC>(etapaGrupos);
+            }
+            catch (Exception ex)
+            {
+                log.Error(ex);
+                throw;
+            }
+        }
     }
 }

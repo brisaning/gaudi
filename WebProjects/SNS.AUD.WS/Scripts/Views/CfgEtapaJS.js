@@ -138,6 +138,34 @@ var CfgEtapaJS = {
             jsUtils.showAlert("error", data.responseText); return null;
         }
     },   
+    EtapaGrupos: {
+        url: '',
+        apiUrl: '',
+        apiToken: '',
+        idEtapa: '',
+        open: function (id) {
+            debugger
+            this.idEtapa = id;
+            this.url = '/CfgEtapa/EtapaGrupos';
+            jsUtils.openModal('', this.url + '/' + id);
+            
+        },
+        submit: function (id, check) {
+            debugger
+            var obj = {
+                idCfgEtapa: this.idEtapa,
+                activo: check.checked,
+                id: id
+            }
+            ApiClient.AjaxPost(JSON.stringify(obj), this);
+        },
+        onSuccess: function (data) {
+            jsUtils.showAlert("success", "Se asignó correctamente el Grupo a la Etapa");
+        },
+        onError: function (data) {
+            jsUtils.showAlert("error", data.responseText); return null;
+        }
+    },
     onError: function (data) {
         //debugger
         jsUtils.showAlert("error", data.responseText); return null;

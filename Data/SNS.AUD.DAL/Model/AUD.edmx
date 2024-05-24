@@ -184,6 +184,20 @@
           <Property Name="UsuarioModificacion" Type="varchar" MaxLength="200" Nullable="false" />
           <Property Name="FechaModificacion" Type="datetime" Nullable="false" />
         </EntityType>
+        <EntityType Name="CfgEtapaGrupos">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IdCfgEtapa" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IdCfgGrupos" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="Activo" Type="bit" Nullable="false" />
+          <Property Name="NombreGrupo" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="UsuarioCreacion" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="FechaCreacion" Type="datetime" Nullable="false" />
+          <Property Name="UsuarioModificacion" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="FechaModificacion" Type="datetime" Nullable="false" />
+        </EntityType>
         <EntityType Name="CfgEtapaTipoAuditoria">
           <Key>
             <PropertyRef Name="Id" />
@@ -197,6 +211,31 @@
           <Property Name="FechaModificacion" Type="datetime" Nullable="false" />
           <Property Name="Activo" Type="bit" Nullable="false" />
           <Property Name="Nombre" Type="varchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CfgGrupos">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="UsuarioCreacion" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="FechaCreacion" Type="datetime" Nullable="false" />
+          <Property Name="UsuarioModificacion" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="FechaModificacion" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CfgGruposDeptos">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IdCfgGrupos" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IdTrDepartamento" Type="tinyint" Nullable="false" />
+          <Property Name="NombreDepto" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Activo" Type="bit" Nullable="false" />
+          <Property Name="UsuarioCreacion" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="FechaCreacion" Type="datetime" Nullable="false" />
+          <Property Name="UsuarioModificacion" Type="varchar" MaxLength="200" Nullable="false" />
+          <Property Name="FechaModificacion" Type="datetime" Nullable="false" />
         </EntityType>
         <EntityType Name="CfgHallazgo">
           <Key>
@@ -855,6 +894,30 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_CfgEtapaGrupos_CfgEtapa">
+          <End Role="CfgEtapa" Type="Self.CfgEtapa" Multiplicity="1" />
+          <End Role="CfgEtapaGrupos" Type="Self.CfgEtapaGrupos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CfgEtapa">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CfgEtapaGrupos">
+              <PropertyRef Name="IdCfgEtapa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CfgEtapaGrupos_CfgGrupos">
+          <End Role="CfgGrupos" Type="Self.CfgGrupos" Multiplicity="1" />
+          <End Role="CfgEtapaGrupos" Type="Self.CfgEtapaGrupos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CfgGrupos">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CfgEtapaGrupos">
+              <PropertyRef Name="IdCfgGrupos" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_CfgEtapaTipoAuditoria_TrSubTipoVigilado">
           <End Role="TrSubTipoVigilado" Type="Self.TrSubTipoVigilado" Multiplicity="1" />
           <End Role="CfgEtapaTipoAuditoria" Type="Self.CfgEtapaTipoAuditoria" Multiplicity="*" />
@@ -864,6 +927,18 @@
             </Principal>
             <Dependent Role="CfgEtapaTipoAuditoria">
               <PropertyRef Name="IdTrSubTipoVigilado" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CfgGruposDeptos_CfgGrupos">
+          <End Role="CfgGrupos" Type="Self.CfgGrupos" Multiplicity="1" />
+          <End Role="CfgGruposDeptos" Type="Self.CfgGruposDeptos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CfgGrupos">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CfgGruposDeptos">
+              <PropertyRef Name="IdCfgGrupos" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1355,7 +1430,10 @@
           <EntitySet Name="CfgCriterioBateria" EntityType="Self.CfgCriterioBateria" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="CfgEstandar" EntityType="Self.CfgEstandar" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="CfgEtapa" EntityType="Self.CfgEtapa" Schema="AUD" store:Type="Tables" />
+          <EntitySet Name="CfgEtapaGrupos" EntityType="Self.CfgEtapaGrupos" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="CfgEtapaTipoAuditoria" EntityType="Self.CfgEtapaTipoAuditoria" Schema="AUD" store:Type="Tables" />
+          <EntitySet Name="CfgGrupos" EntityType="Self.CfgGrupos" Schema="AUD" store:Type="Tables" />
+          <EntitySet Name="CfgGruposDeptos" EntityType="Self.CfgGruposDeptos" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="CfgHallazgo" EntityType="Self.CfgHallazgo" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="CfgMuestra" EntityType="Self.CfgMuestra" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="CfgPeriodo" EntityType="Self.CfgPeriodo" Schema="AUD" store:Type="Tables" />
@@ -1456,9 +1534,21 @@
             <End Role="CfgPeriodo" EntitySet="CfgPeriodo" />
             <End Role="CfgEtapa" EntitySet="CfgEtapa" />
           </AssociationSet>
+          <AssociationSet Name="FK_CfgEtapaGrupos_CfgEtapa" Association="Self.FK_CfgEtapaGrupos_CfgEtapa">
+            <End Role="CfgEtapa" EntitySet="CfgEtapa" />
+            <End Role="CfgEtapaGrupos" EntitySet="CfgEtapaGrupos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CfgEtapaGrupos_CfgGrupos" Association="Self.FK_CfgEtapaGrupos_CfgGrupos">
+            <End Role="CfgGrupos" EntitySet="CfgGrupos" />
+            <End Role="CfgEtapaGrupos" EntitySet="CfgEtapaGrupos" />
+          </AssociationSet>
           <AssociationSet Name="FK_CfgEtapaTipoAuditoria_TrSubTipoVigilado" Association="Self.FK_CfgEtapaTipoAuditoria_TrSubTipoVigilado">
             <End Role="TrSubTipoVigilado" EntitySet="TrSubTipoVigilado" />
             <End Role="CfgEtapaTipoAuditoria" EntitySet="CfgEtapaTipoAuditoria" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CfgGruposDeptos_CfgGrupos" Association="Self.FK_CfgGruposDeptos_CfgGrupos">
+            <End Role="CfgGrupos" EntitySet="CfgGrupos" />
+            <End Role="CfgGruposDeptos" EntitySet="CfgGruposDeptos" />
           </AssociationSet>
           <AssociationSet Name="FK_CfgHallazgo_CfgCriterio" Association="Self.FK_CfgHallazgo_CfgCriterio">
             <End Role="CfgCriterio" EntitySet="CfgCriterio" />
@@ -1919,23 +2009,38 @@
           <FunctionImport Name="FinalizaIncumplimientoE1" />
           <FunctionImport Name="FinalizaIncumplimientoE1_28042023" />
           <FunctionImport Name="GetHistoricoXAuditoria" ReturnType="Collection(Model.GetHistoricoXAuditoria_Result)">
-            <Parameter Name="IdAuditoria" Mode="In" Type="Guid" />
+          <Parameter Name="IdAuditoria" Mode="In" Type="Guid" />
           </FunctionImport>
           <FunctionImport Name="GetPermisionsByUserId" ReturnType="Collection(Model.GetPermisionsByUserId_Result)">
-            <Parameter Name="UserId" Mode="In" Type="String" />
+          <Parameter Name="UserId" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="GetRolesByUserId" ReturnType="Collection(Model.GetRolesByUserId_Result)">
-            <Parameter Name="UserId" Mode="In" Type="String" />
+          <Parameter Name="UserId" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="SP_FinalizaAuditoriasIncumplimiento" />
           <FunctionImport Name="SP_recorrido">
-            <Parameter Name="ETAPA" Mode="In" Type="String" />
+          <Parameter Name="ETAPA" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="UpdateUserVigilado" ReturnType="Collection(Model.UpdateUserVigilado_Result)">
             <Parameter Name="IdUser" Mode="In" Type="String" />
             <Parameter Name="IdGnVigilado" Mode="In" Type="String" />
             <Parameter Name="Activo" Mode="In" Type="Boolean" />
-          </FunctionImport>         
+          </FunctionImport>
+          <EntitySet Name="CfgGrupos" EntityType="Model.CfgGrupos" />
+          <EntitySet Name="CfgGruposDeptos" EntityType="Model.CfgGruposDeptos" />
+          <AssociationSet Name="FK_CfgGruposDeptos_CfgGrupos" Association="Model.FK_CfgGruposDeptos_CfgGrupos">
+            <End Role="CfgGrupos" EntitySet="CfgGrupos" />
+            <End Role="CfgGruposDeptos" EntitySet="CfgGruposDeptos" />
+          </AssociationSet>
+          <EntitySet Name="CfgEtapaGrupos" EntityType="Model.CfgEtapaGrupos" />
+          <AssociationSet Name="FK_CfgEtapaGrupos_CfgEtapa" Association="Model.FK_CfgEtapaGrupos_CfgEtapa">
+            <End Role="CfgEtapa" EntitySet="CfgEtapa" />
+            <End Role="CfgEtapaGrupos" EntitySet="CfgEtapaGrupos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CfgEtapaGrupos_CfgGrupos" Association="Model.FK_CfgEtapaGrupos_CfgGrupos">
+            <End Role="CfgGrupos" EntitySet="CfgGrupos" />
+            <End Role="CfgEtapaGrupos" EntitySet="CfgEtapaGrupos" />
+          </AssociationSet>         
           </EntityContainer>
         <ComplexType Name="Vigilado">
           <Property Type="String" Name="UserId" Nullable="false" MaxLength="128" />
@@ -3459,6 +3564,7 @@
           <Property Name="FechaModificacion" Type="DateTime" Nullable="false" Precision="3" />
           <NavigationProperty Name="CfgEtapaTipoAuditoria" Relationship="Model.FK_CfgEtapa_CfgEtapaTipoAuditoria" FromRole="CfgEtapa" ToRole="CfgEtapaTipoAuditoria" />
           <NavigationProperty Name="CfgPeriodo" Relationship="Model.FK_CfgEtapa_CfgPeriodo" FromRole="CfgEtapa" ToRole="CfgPeriodo" />
+          <NavigationProperty Name="CfgEtapaGrupos" Relationship="Model.FK_CfgEtapaGrupos_CfgEtapa" FromRole="CfgEtapa" ToRole="CfgEtapaGrupos" />
         </EntityType>
         <EntityType Name="CfgEtapaTipoAuditoria">
           <Key>
@@ -3602,6 +3708,86 @@
           <Property Type="Guid" Name="IdGnVigilado" Nullable="false" />
           <Property Type="Boolean" Name="Activo" Nullable="false" />
         </ComplexType>
+        <EntityType Name="CfgGrupos">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Guid" Nullable="false" />
+          <Property Name="Nombre" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="UsuarioCreacion" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="FechaCreacion" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UsuarioModificacion" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="FechaModificacion" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="CfgGruposDeptos" Relationship="Model.FK_CfgGruposDeptos_CfgGrupos" FromRole="CfgGrupos" ToRole="CfgGruposDeptos" />
+          <NavigationProperty Name="CfgEtapaGrupos" Relationship="Model.FK_CfgEtapaGrupos_CfgGrupos" FromRole="CfgGrupos" ToRole="CfgEtapaGrupos" />
+        </EntityType>
+        <EntityType Name="CfgGruposDeptos">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Guid" Nullable="false" />
+          <Property Name="IdCfgGrupos" Type="Guid" Nullable="false" />
+          <Property Name="IdTrDepartamento" Type="Byte" Nullable="false" />
+          <Property Name="Activo" Type="Boolean" Nullable="false" />
+          <Property Name="UsuarioCreacion" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="FechaCreacion" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UsuarioModificacion" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="FechaModificacion" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="CfgGrupos" Relationship="Model.FK_CfgGruposDeptos_CfgGrupos" FromRole="CfgGruposDeptos" ToRole="CfgGrupos" />
+          <Property Name="NombreDepto" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <Association Name="FK_CfgGruposDeptos_CfgGrupos">
+          <End Type="Model.CfgGrupos" Role="CfgGrupos" Multiplicity="1" />
+          <End Type="Model.CfgGruposDeptos" Role="CfgGruposDeptos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CfgGrupos">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CfgGruposDeptos">
+              <PropertyRef Name="IdCfgGrupos" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CfgEtapaGrupos">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Guid" Nullable="false" />
+          <Property Name="IdCfgEtapa" Type="Guid" Nullable="false" />
+          <Property Name="IdCfgGrupos" Type="Guid" Nullable="false" />
+          <Property Name="Activo" Type="Boolean" Nullable="false" />
+          <Property Name="NombreGrupo" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="UsuarioCreacion" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="FechaCreacion" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UsuarioModificacion" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="FechaModificacion" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="CfgEtapa" Relationship="Model.FK_CfgEtapaGrupos_CfgEtapa" FromRole="CfgEtapaGrupos" ToRole="CfgEtapa" />
+          <NavigationProperty Name="CfgGrupos" Relationship="Model.FK_CfgEtapaGrupos_CfgGrupos" FromRole="CfgEtapaGrupos" ToRole="CfgGrupos" />
+        </EntityType>
+        <Association Name="FK_CfgEtapaGrupos_CfgEtapa">
+          <End Type="Model.CfgEtapa" Role="CfgEtapa" Multiplicity="1" />
+          <End Type="Model.CfgEtapaGrupos" Role="CfgEtapaGrupos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CfgEtapa">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CfgEtapaGrupos">
+              <PropertyRef Name="IdCfgEtapa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CfgEtapaGrupos_CfgGrupos">
+          <End Type="Model.CfgGrupos" Role="CfgGrupos" Multiplicity="1" />
+          <End Type="Model.CfgEtapaGrupos" Role="CfgEtapaGrupos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CfgGrupos">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CfgEtapaGrupos">
+              <PropertyRef Name="IdCfgGrupos" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
       </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -4549,7 +4735,49 @@
                 <ScalarProperty Name="Activo" ColumnName="Activo" />
               </ComplexTypeMapping>
             </ResultMapping>
-          </FunctionImportMapping>         
+          </FunctionImportMapping>
+          <EntitySetMapping Name="CfgGrupos">
+            <EntityTypeMapping TypeName="Model.CfgGrupos">
+              <MappingFragment StoreEntitySet="CfgGrupos">
+                <ScalarProperty Name="FechaModificacion" ColumnName="FechaModificacion" />
+                <ScalarProperty Name="UsuarioModificacion" ColumnName="UsuarioModificacion" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+                <ScalarProperty Name="UsuarioCreacion" ColumnName="UsuarioCreacion" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CfgGruposDeptos">
+            <EntityTypeMapping TypeName="Model.CfgGruposDeptos">
+              <MappingFragment StoreEntitySet="CfgGruposDeptos">
+                <ScalarProperty Name="NombreDepto" ColumnName="NombreDepto" />
+                <ScalarProperty Name="FechaModificacion" ColumnName="FechaModificacion" />
+                <ScalarProperty Name="UsuarioModificacion" ColumnName="UsuarioModificacion" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+                <ScalarProperty Name="UsuarioCreacion" ColumnName="UsuarioCreacion" />
+                <ScalarProperty Name="Activo" ColumnName="Activo" />
+                <ScalarProperty Name="IdTrDepartamento" ColumnName="IdTrDepartamento" />
+                <ScalarProperty Name="IdCfgGrupos" ColumnName="IdCfgGrupos" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CfgEtapaGrupos">
+            <EntityTypeMapping TypeName="Model.CfgEtapaGrupos">
+              <MappingFragment StoreEntitySet="CfgEtapaGrupos">
+                <ScalarProperty Name="FechaModificacion" ColumnName="FechaModificacion" />
+                <ScalarProperty Name="UsuarioModificacion" ColumnName="UsuarioModificacion" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+                <ScalarProperty Name="UsuarioCreacion" ColumnName="UsuarioCreacion" />
+                <ScalarProperty Name="NombreGrupo" ColumnName="NombreGrupo" />
+                <ScalarProperty Name="Activo" ColumnName="Activo" />
+                <ScalarProperty Name="IdCfgGrupos" ColumnName="IdCfgGrupos" />
+                <ScalarProperty Name="IdCfgEtapa" ColumnName="IdCfgEtapa" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>         
           </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

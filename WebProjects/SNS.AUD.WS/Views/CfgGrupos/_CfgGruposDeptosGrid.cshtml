@@ -1,0 +1,20 @@
+﻿@model IEnumerable<SNS.AUD.BLL.DataContracts.CfgGruposDeptosDC>
+@(Html
+.Grid(Model)
+.Build(columns =>
+{
+    columns.Add(model => model.Id).Css("hidden");
+    columns.Add(model => model.IdCfgGrupos).Css("hidden");
+    columns.Add(model => model.IdTrDepartamento).Css("hidden");
+    columns.Add(model => model.NombreDepto).Titled("Departamento");
+    columns.Add(model =>
+    "<div class=\"btn-group \" >"
+    + "<label><input type=\"checkbox\" " + (model.Activo != false ? "checked" : "") + " onclick=\"CfgGruposJS.GruposDeptos.submit('" + model.Id + "',this)\" ></label>"
+    + "</div>").Encoded(false).Titled("Activo");
+})
+.Id("CfgGruposDeptosGrid")
+.Empty("No se encontraron resultados")
+.Pageable(pager => { pager.PagesToDisplay = 3; pager.RowsPerPage = 10; })
+.Filterable()
+.Sortable()
+)
