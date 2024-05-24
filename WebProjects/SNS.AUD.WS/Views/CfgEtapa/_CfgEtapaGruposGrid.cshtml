@@ -1,0 +1,22 @@
+﻿@model IEnumerable<SNS.AUD.BLL.DataContracts.CfgEtapaGruposDC>
+
+@(Html
+.Grid(Model)
+.Build(columns =>
+{
+    columns.Add(model => model.Id).Css("hidden");
+    columns.Add(model => model.IdCfgEtapa).Css("hidden");
+    columns.Add(model => model.IdCfgGrupos).Css("hidden");
+    columns.Add(model => model.NombreGrupo).Css("hidden");
+    columns.Add(model => model.NombreGrupo).Titled("Grupo");
+    columns.Add(model =>
+    "<div class=\"btn-group \" >"
+    + "<label><input type=\"checkbox\" " + (model.Activo != false ? "checked" : "") + " onclick=\"CfgEtapaJS.EtapaGrupos.submit('" + model.Id + "',this)\" ></label>"
+    + "</div>").Encoded(false).Titled("Activo");
+})
+.Id("CfgEtapaGruposGrid")
+.Empty("No se encontraron resultados")
+.Pageable(pager => { pager.PagesToDisplay = 3; pager.RowsPerPage = 10; })
+.Filterable()
+.Sortable()
+)

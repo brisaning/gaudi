@@ -2,7 +2,7 @@
 @(Html
 .Grid(Model)
 .Build(columns =>
-{
+  {
     columns.Add(model => model.Id).Css("hidden");
     columns.Add(model => model.IdCfgEtapa).Css("hidden");
     columns.Add(model => model.IdTrSubTipoVigilado).Css("hidden");
@@ -11,7 +11,7 @@
         "<div class=\"btn-group \" >"
         + "<label><input type=\"checkbox\" " + (model.Activo!=false ? "checked" : "") + " onclick=\"CfgEtapaJS.TipoAuditorias.submit('" + model.Id + "',this)\" ></label>"
         + "</div>").Encoded(false).Titled("Activo");
-})
+  })
 .Id("CfgEtapaTipoAuditoriaGrid")
 .Empty("No se encontraton resultados")
 .Pageable(pager => { pager.PagesToDisplay = 3; pager.RowsPerPage = 10; })
