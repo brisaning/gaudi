@@ -73,6 +73,19 @@ namespace SNS.AUD.WS.Controllers
             return PartialView();
         }
 
+        public async Task<ActionResult> CfgEtapaGruposGrid(Guid id)
+        {
+            List<CfgEtapaGruposDC> results = await CfgEtapaAd.Instance.GetEtapaGruposByIdCfgEtapa(id);
+            return PartialView("_CfgEtapaGruposGrid", results);
+        }
+
+        public ActionResult EtapaGrupos(Guid id)
+        {
+            ViewBag.ApiUrl = GetApiUrl("/Api/CfgEtapa/EtapaGrupos");
+            ViewBag.ApiToken = GetToken(ViewBag.ApiUrl);
+            ViewBag.IdCfgEtapa = id;
+            return PartialView();
+        }
         //public async Task<ActionResult> GetTipoAuditoria(Guid idEtapa)
         //{
 

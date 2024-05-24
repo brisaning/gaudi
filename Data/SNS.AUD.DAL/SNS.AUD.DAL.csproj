@@ -110,7 +110,16 @@
     <Compile Include="Model\CfgEtapa.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
+    <Compile Include="Model\CfgEtapaGrupos.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
     <Compile Include="Model\CfgEtapaTipoAuditoria.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\CfgGrupos.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\CfgGruposDeptos.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
     <Compile Include="Model\CfgHallazgo.cs">
@@ -144,6 +153,12 @@
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
     <Compile Include="Model\ConjuntoDatos.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\CreateAuditoria_bk_15092022_Result.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\CreateAuditoria_bk_20012023_Result.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
     <Compile Include="Model\CreateAuditoria_Result.cs">
@@ -180,6 +195,12 @@
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
     <Compile Include="Model\GetHistoricoXAuditoria_Result.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\GetPermisionsByUserId_Result.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\GetRolesByUserId_Result.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
     <Compile Include="Model\GnVigilado.cs">
@@ -231,6 +252,9 @@
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
     <Compile Include="Model\UpdateEstadoCriterio_Result.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\UpdateUserVigilado_Result.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
     <Compile Include="Model\Validacion.cs">

@@ -1,0 +1,26 @@
+
+@using NonFactors.Mvc.Grid
+<h3>Configuración Grupos</h3>
+
+<div class="col-md-12">
+    <h3>Grupos</h3>
+    <!--<div class="col-md-12">
+        <div class="btn-group pull-right" role="group">
+            <button type="button" class="btn btn-xs btn-primary" data-toggle="tooltip" data-placement="left" title="Agregar" onclick="CfgGruposJS.add.open();">
+                <span class="glyphicon glyphicon-plus"></span>
+            </button>
+        </div>
+    </div>-->
+    <div class="col-md-12">
+        <hr />
+        @Html.AjaxGrid(Url.Action("CfgGruposGrid"), new { id = "CfgGruposGrid" })
+    </div>
+</div>
+<script src="~/Scripts/Views/CfgGruposJS.js"></script>
+<script>
+
+    CfgGruposJS.add.url = "@Url.Action("Add", "CfgGrupos")";
+    CfgGruposJS.edit.url = "@Url.Action("Edit", "CfgGrupos")";
+    CfgGruposJS.GruposDeptos.url = "@Url.Action("GruposDeptos", "CfgGrupos")";
+    CfgGruposJS.initDatePicker(null);
+</script>

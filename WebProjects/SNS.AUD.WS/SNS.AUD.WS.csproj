@@ -238,6 +238,7 @@
     <Compile Include="Api\Config\ApiCfgHallazgo.cs" />
     <Compile Include="Api\Config\ApiCfgMuestra.cs" />
     <Compile Include="Api\Auditoria\ApiConjuntoDatos.cs" />
+    <Compile Include="Api\Config\ApiCfgGrupos.cs" />
     <Compile Include="Api\Config\ApiCfgPeriodo.cs" />
     <Compile Include="Api\Config\ApiCfgRangoMuestra.cs" />
     <Compile Include="Api\Config\ApiCfgColumnaMuestra.cs" />
@@ -307,6 +308,7 @@
     <Compile Include="Controllers\Config\CfgCancelarAuditoriaController.cs" />
     <Compile Include="Controllers\Config\CfgComponenteController.cs" />
     <Compile Include="Controllers\Config\CfgEtapaController.cs" />
+    <Compile Include="Controllers\Config\CfgGruposController.cs" />
     <Compile Include="Controllers\Config\CfgHallazgoController.cs" />
     <Compile Include="Controllers\Config\CfgPeriodoController.cs" />
     <Compile Include="Controllers\Config\CfgRangoMuestraController.cs" />
@@ -437,6 +439,7 @@
     <Content Include="Scripts\Views\CfgCancelarAuditoriaJS.js" />
     <Content Include="Scripts\Views\CfgComponenteJS.js" />
     <Content Include="Scripts\Views\CfgEtapaJS.js" />
+    <Content Include="Scripts\Views\CfgGruposJS.js" />
     <Content Include="Scripts\Views\CfgPeriodoJS.js" />
     <Content Include="Scripts\Views\ConsultasSNSJS.js" />
     <Content Include="Scripts\Views\VerificacionJS.js" />
@@ -659,6 +662,14 @@
     <Content Include="Views\Verificacion\_VerHistoricoAuditoriaGrid.cshtml" />
     <Content Include="Views\Verificacion\VerHistoriaAuditoria.cshtml" />
     <Content Include="Views\PowerBI\Index.cshtml" />
+    <Content Include="Views\CfgEtapa\_CfgEtapaGruposGrid.cshtml" />
+    <Content Include="Views\CfgEtapa\EtapaGrupos.cshtml" />
+    <Content Include="Views\CfgGrupos\Add.cshtml" />
+    <Content Include="Views\CfgGrupos\Edit.cshtml" />
+    <Content Include="Views\CfgGrupos\Index.cshtml" />
+    <Content Include="Views\CfgGrupos\_CfgGruposGrid.cshtml" />
+    <Content Include="Views\CfgGrupos\GruposDeptos.cshtml" />
+    <Content Include="Views\CfgGrupos\_CfgGruposDeptosGrid.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
