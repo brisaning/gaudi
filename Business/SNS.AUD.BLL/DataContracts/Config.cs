@@ -571,10 +571,10 @@ namespace SNS.AUD.BLL.DataContracts
         [Required]
         public System.Guid IdCfgGrupos { get; set; }
         [DataMember]
-        [Required]
+        //[Required]
         public int IdTrDepartamento { get; set; }
         [DataMember]
-        [Required]
+        //[Required]
         public string NombreDepto { get; set; }
         [DataMember]
         [Required]

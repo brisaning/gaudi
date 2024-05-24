@@ -21,7 +21,7 @@ namespace SNS.AUD.BLL.Adapters
         public CfgGruposDeptosAd()
         {
 
-            MapperConfiguration CfgGruposDeptosConfig = new MapperConfiguration(cfg => cfg.CreateMap<CfgGruposDeptos, CfgGruposDeptosDC>());
+            MapperConfiguration CfgGruposDeptosConfig = new MapperConfiguration(cfg => cfg.CreateMap<CfgGruposDeptos, CfgGruposDeptosDC>().ReverseMap());
             MapGruposDeptos = CfgGruposDeptosConfig.CreateMapper();
 
         }
@@ -137,15 +137,13 @@ namespace SNS.AUD.BLL.Adapters
 
                     if (toUpdate == null)
                         throw new InvalidOperationException();
-                    toUpdate.NombreDepto = model.NombreDepto;
+                    toUpdate.Activo = model.Activo;
                     toUpdate.UsuarioModificacion = username;
                     toUpdate.FechaModificacion = DateTime.Now;
 
                     await db.SaveChangesAsync(username);
-                    //if (toUpdate.Activo)
-                    //    db.InactivarGrupos(model.Id);
                 }
-                return Map.Map<CfgGruposDeptos, CfgGruposDeptosDC>(toUpdate);
+                return MapGruposDeptos.Map<CfgGruposDeptos, CfgGruposDeptosDC>(toUpdate);
             }
             catch (Exception ex)
             {

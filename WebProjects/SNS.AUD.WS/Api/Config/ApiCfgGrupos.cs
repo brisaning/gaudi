@@ -86,5 +86,27 @@ namespace SNS.AUD.WS.Api.Config
 
             return null;
         }
+        [HttpPost]
+        [Route("Api/CfgGrupos/GruposDeptos")]
+        [AuthorizationFilter]
+        public async Task<CfgGruposDeptosDC> EditGruposDeptos(CfgGruposDeptosDC model)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    return await CfgGruposDeptosAd.Instance.Update(model, UserName);
+                }
+                catch (Exception ex)
+                {
+                    log.Error(ex);
+                    await ThrowExceptionAsync("No se pudo completar la operación", ex);
+                }
+            }
+            else
+                await ShowErrors();
+
+            return null;
+        }
     }
 }

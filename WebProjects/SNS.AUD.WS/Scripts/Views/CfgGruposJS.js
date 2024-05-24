@@ -93,7 +93,7 @@ var CfgGruposJS = {
         url: '',
         apiUrl: '',
         apiToken: '',
-        idEtapa: '',
+        idGrupos: '',
         open: function (id) {
             debugger
             this.idGrupos = id;
@@ -101,10 +101,12 @@ var CfgGruposJS = {
             jsUtils.openModal('', this.url + '/' + id);
 
         },
+        revisar: function () { console.log("Entro a revisar"); },
         submit: function (id, check) {
             debugger
             var obj = {
-                idCfgGrupos: this.id,
+                IdCfgGrupos: this.idGrupos,
+
                 activo: check.checked,
                 id: id
             }
