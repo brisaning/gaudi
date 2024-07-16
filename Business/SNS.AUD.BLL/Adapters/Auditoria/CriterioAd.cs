@@ -162,7 +162,7 @@ namespace SNS.AUD.BLL.Adapters
                     toUpdate.Estado = model.Estado;
                     toUpdate.Activo = model.Activo;
                     toUpdate.UsuarioMod = username;
-                     toUpdate.FechaMod = DateTime.Now;
+                    toUpdate.FechaMod = DateTime.Now;
                     foreach (Hallazgo h in toUpdate.Hallazgo)
                     {
                         HallazgoDC hDC = model.Hallazgos.FirstOrDefault(p => p.Id == h.Id);
