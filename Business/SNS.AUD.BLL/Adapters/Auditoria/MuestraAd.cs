@@ -160,7 +160,13 @@ namespace SNS.AUD.BLL.Adapters
                     if (!Directory.Exists(path))
                         Directory.CreateDirectory(path);
 
-                    path = Path.Combine(path, model.IdCfgMuestra + ".xlsx");
+                    // Ajuste para cambio de nombre de archivo para evitar sobreescribir
+                    string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+
+                    path = Path.Combine(path, model.IdCfgMuestra + "_" + timestamp + ".xlsx");
+                    
+                    //path = Path.Combine(path, model.IdCfgMuestra + ".xlsx");
+                    
                     ByteArrayToFile(path, Convert.FromBase64String(model.Base64));
 
                     List<RegistroXML> regList = new List<RegistroXML>();
