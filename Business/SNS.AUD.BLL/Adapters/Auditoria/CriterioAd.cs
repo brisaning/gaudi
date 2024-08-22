@@ -104,6 +104,9 @@ namespace SNS.AUD.BLL.Adapters
             try
             {
                 bool tienehallazgo = false;
+                bool hactivo = false;
+                bool ccumple = false;
+
                 CriterioDC criterio = await GetById(model.Id);
                 if (model.Hallazgos == null)
                     model.Hallazgos = new List<HallazgoDC>();
@@ -121,8 +124,6 @@ namespace SNS.AUD.BLL.Adapters
                     throw new InvalidOperationException("Actualización no permitida ");
 
                 List<ConjuntoDatosDC> cd = await ConjuntoDatosAd.Instance.GetList(model.Id);
-
-
                
                 // Se comentarean las dos lineas para validar por estado de criterio
                 //if (model.EEstado == EEstadoCriterio.Verificacion && 0 < cd.Count(p => p.EEstado != EEstadoConjuntoDatos.Verificacion))
@@ -139,7 +140,6 @@ namespace SNS.AUD.BLL.Adapters
                 if (0 < cd.Count(p => p.EEstado == EEstadoConjuntoDatos.Correccion))
                     model.EEstado = EEstadoCriterio.Correccion;
 
-              
                 if (model.EEstado == EEstadoCriterio.Finalizado && 0 < cd.Count(p => p.EEstado != EEstadoConjuntoDatos.Finalizado))
                     throw new InvalidOperationException("Por favor diligencie y guarde toda la información solicitada");
 
@@ -150,6 +150,10 @@ namespace SNS.AUD.BLL.Adapters
                     {
                         throw new InvalidOperationException("Debe Seleccionar al menos un Hallazgo");
                     }
+                    if (eval.Sum(p => p.NoCumple) == 0)
+                    { hactivo = false; }     // CUMPLE 
+                    else 
+                    { hactivo = true; }    // NO CUMPLE 
                 }
 
                 using (AUDEntities db = new AUDEntities())
@@ -163,23 +167,23 @@ namespace SNS.AUD.BLL.Adapters
                     toUpdate.Activo = model.Activo;
                     toUpdate.UsuarioMod = username;
                     toUpdate.FechaMod = DateTime.Now;
+
                     foreach (Hallazgo h in toUpdate.Hallazgo)
                     {
                         HallazgoDC hDC = model.Hallazgos.FirstOrDefault(p => p.Id == h.Id);
-                        if (hDC != null)
-                        {
-                            h.Activo = hDC.Activo;
-                            
-                        }
-                     }
+                            h.Activo = hactivo;
+                    }
 
                     tienehallazgo = !(toUpdate.Hallazgo.Where(h => h.Activo == true).FirstOrDefault() is null);
-                
 
+                    if (tienehallazgo == true)
+                    { ccumple = false; }
+                    else
+                    { ccumple = true; }
 
                     if (model.EEstado == EEstadoCriterio.Verificacion || model.EEstado == EEstadoCriterio.Correccion)
-                    { 
-                        toUpdate.Cumple = tienehallazgo != true; 
+                    {
+                        toUpdate.Cumple = ccumple;
                     }
 
                     await db.SaveChangesAsync(username);
