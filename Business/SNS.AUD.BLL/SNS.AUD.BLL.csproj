@@ -64,6 +64,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Adapters\Auditoria\ComentarioAuditoriaAd.cs" />
     <Compile Include="Adapters\Auditoria\ComentarioAd.cs" />
     <Compile Include="Adapters\Auditoria\MuestraAd.cs" />
     <Compile Include="Adapters\Auditoria\ReportsAdd.cs" />
@@ -76,6 +77,7 @@
     <Compile Include="Adapters\Auditoria\ConjuntoDatosAd.cs" />
     <Compile Include="Adapters\Auditoria\ColumnaAd.cs" />
     <Compile Include="Adapters\Config\CfgBateriaAd.cs" />
+    <Compile Include="Adapters\Config\CfgCierreAuditoriasAd.cs" />
     <Compile Include="Adapters\Config\CfgCancelarAuditoriasAd.cs" />
     <Compile Include="Adapters\Config\CfgColumnaMuestraAd.cs" />
     <Compile Include="Adapters\Config\CfgComponenteAd.cs" />

@@ -1,4 +1,4 @@
-﻿// T4 code generation is enabled for model 'C:\Users\josel.rojas\source\repos\GruposDeptos-06052024\Data\SNS.AUD.DAL\Model\AUD.edmx'. 
+﻿// T4 code generation is enabled for model 'C:\Users\josel.rojas\source\repos\Gaudi-NuevoEstado29082024-1\Data\SNS.AUD.DAL\Model\AUD.edmx'. 
 // To enable legacy code generation, change the value of the 'Code Generation Strategy' designer
 // property to 'Legacy ObjectContext'. This property is available in the Properties Window when the model
 // is open in the designer.

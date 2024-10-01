@@ -481,6 +481,31 @@ namespace SNS.AUD.BLL.DataContracts
         public System.Guid IdConjuntoDatos { get; set; }
     }
     [DataContract]
+    public partial class ComentarioAuditoriaDC
+    {
+        [DataMember]
+        public System.Guid Id { get; set; }
+        [DataMember]
+        [Required]
+        public System.Guid IdAuditoria { get; set; }
+        [DataMember]
+        public string Tipo { get; set; }
+        [DataMember]
+        [Required(AllowEmptyStrings = false)]
+        public string Descripcion { get; set; }
+        [DataMember]
+        public System.DateTime FechaReg { get; set; }
+        [DataMember]
+        public string UsuarioReg { get; set; }
+        [DataMember]
+        public System.DateTime FechaMod { get; set; }
+        [DataMember]
+        public string UsuarioMod { get; set; }
+        //Extension
+        [DataMember]
+        public System.Guid IdConjuntoDatos { get; set; }
+    }
+    [DataContract]
     public class MuestraDC
     {
         [DataMember]

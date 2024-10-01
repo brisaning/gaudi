@@ -13,6 +13,7 @@ namespace SNS.AUD.BLL.Enums
         CerradaIncumpleD = 6,
         CerradaIncumpleV = 7,
         CerradaIncumpleC = 8,
+        CerradaIncumpleCC = 9,
     }
     public enum EEstadoCriterio
     {
