@@ -673,6 +673,10 @@ namespace SNS.AUD.BLL.DataContracts
         public string ValorOriginal { get; set; }
         [DataMember]
         public string ValorNuevo { get; set; }
+        //Extension se debe crear una extension para cargar la descripcion del comentario y mostrarlo por pantalla
+        [DataMember]
+        public System.Guid Descripcion { get; set; }
+
     }
 
 }
