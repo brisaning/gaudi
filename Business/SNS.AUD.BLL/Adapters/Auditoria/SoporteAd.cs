@@ -82,7 +82,8 @@ namespace SNS.AUD.BLL.Adapters
             try
             {
                 ConjuntoDatosDC cd = await ConjuntoDatosAd.Instance.GetById(model.IdConjuntoDatos);
-                if (cd.EEstado == Enums.EEstadoConjuntoDatos.Verificacion)
+                //if (cd.EEstado == Enums.EEstadoConjuntoDatos.Verificacion)
+                if (cd.EEstado != Enums.EEstadoConjuntoDatos.Desarrollo && cd.EEstado != Enums.EEstadoConjuntoDatos.Correccion && cd.EEstado != Enums.EEstadoConjuntoDatos.Muestreo)
                 {
                     throw new InvalidOperationException("El estado actual no permite realizar la operacion");
                 }

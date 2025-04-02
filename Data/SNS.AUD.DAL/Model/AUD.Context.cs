@@ -74,6 +74,7 @@ namespace SNS.AUD.DAL.Model
         public virtual DbSet<CfgGrupos> CfgGrupos { get; set; }
         public virtual DbSet<CfgGruposDeptos> CfgGruposDeptos { get; set; }
         public virtual DbSet<CfgEtapaGrupos> CfgEtapaGrupos { get; set; }
+        public virtual DbSet<ComentarioAuditoria> ComentarioAuditoria { get; set; }
     
         public virtual ObjectResult<Vigilado> GetVigiladoByUsername(string username)
         {
@@ -354,6 +355,11 @@ namespace SNS.AUD.DAL.Model
                 new ObjectParameter("Activo", typeof(bool));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<UpdateUserVigilado_Result>("UpdateUserVigilado", idUserParameter, idGnVigiladoParameter, activoParameter);
+        }
+    
+        public virtual ObjectResult<GetAuditoriaCierreSNS_Result> GetAuditoriaCierreSNS()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<GetAuditoriaCierreSNS_Result>("GetAuditoriaCierreSNS");
         }
     }
 }

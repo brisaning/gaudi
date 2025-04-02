@@ -1,0 +1,11 @@
+﻿
+@using NonFactors.Mvc.Grid
+<h3><b>Auditorías Aptas para Cierre por Incumplimiento por Criterios de Calidad </b></h3>
+<div class="col-md-12">
+    <hr />
+    @Html.AjaxGrid(Url.Action("CfgAuditoriaCierreSnsGrid"))
+</div>
+<script src="~/Scripts/Views/CfgCierreAuditoriaJS.js"></script>
+<script>
+    CfgCierreAuditoriaJS.cancel.url = "@Url.Action("Cancel", "CfgCierreAuditoria")";
+</script>

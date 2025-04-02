@@ -385,6 +385,19 @@
           <Property Name="FechaMod" Type="datetime" Nullable="false" />
           <Property Name="UsuarioMod" Type="varchar" MaxLength="100" Nullable="false" />
         </EntityType>
+        <EntityType Name="ComentarioAuditoria">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="IdAuditoria" Type="uniqueidentifier" Nullable="false" />
+          <Property Name="Tipo" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="1000" Nullable="false" />
+          <Property Name="FechaReg" Type="datetime" Nullable="false" />
+          <Property Name="UsuarioReg" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="FechaMod" Type="datetime" Nullable="false" />
+          <Property Name="UsuarioMod" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
         <EntityType Name="ConjuntoDatos">
           <Key>
             <PropertyRef Name="Id" />
@@ -1050,6 +1063,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Comentario_Auditoria">
+          <End Role="Auditoria" Type="Self.Auditoria" Multiplicity="1" />
+          <End Role="ComentarioAuditoria" Type="Self.ComentarioAuditoria" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Auditoria">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ComentarioAuditoria">
+              <PropertyRef Name="IdAuditoria" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Comentario_Registro">
           <End Role="Registro" Type="Self.Registro" Multiplicity="1" />
           <End Role="Comentario" Type="Self.Comentario" Multiplicity="*" />
@@ -1364,6 +1389,7 @@
         </Function>
         <Function Name="FinalizaIncumplimientoE1" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD" />
         <Function Name="FinalizaIncumplimientoE1_28042023" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD" StoreFunctionName="FinalizaIncumplimientoE1-28042023" />
+        <Function Name="GetAuditoriaCierreSNS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD" />
         <Function Name="GetAuditorias" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="IdAuditor" Type="varchar" Mode="In" />
         </Function>
@@ -1444,6 +1470,7 @@
           <EntitySet Name="CfgValorTipo" EntityType="Self.CfgValorTipo" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="Columna" EntityType="Self.Columna" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="Comentario" EntityType="Self.Comentario" Schema="AUD" store:Type="Tables" />
+          <EntitySet Name="ComentarioAuditoria" EntityType="Self.ComentarioAuditoria" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="ConjuntoDatos" EntityType="Self.ConjuntoDatos" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="Criterio" EntityType="Self.Criterio" Schema="AUD" store:Type="Tables" />
           <EntitySet Name="EntidadAuditada" EntityType="Self.EntidadAuditada" Schema="AUD" store:Type="Tables" />
@@ -1585,6 +1612,10 @@
           <AssociationSet Name="FK_Columna_CfgTipoDato" Association="Self.FK_Columna_CfgTipoDato">
             <End Role="CfgTipoDato" EntitySet="CfgTipoDato" />
             <End Role="Columna" EntitySet="Columna" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Comentario_Auditoria" Association="Self.FK_Comentario_Auditoria">
+            <End Role="Auditoria" EntitySet="Auditoria" />
+            <End Role="ComentarioAuditoria" EntitySet="ComentarioAuditoria" />
           </AssociationSet>
           <AssociationSet Name="FK_Comentario_Registro" Association="Self.FK_Comentario_Registro">
             <End Role="Registro" EntitySet="Registro" />
@@ -2040,6 +2071,12 @@
           <AssociationSet Name="FK_CfgEtapaGrupos_CfgGrupos" Association="Model.FK_CfgEtapaGrupos_CfgGrupos">
             <End Role="CfgGrupos" EntitySet="CfgGrupos" />
             <End Role="CfgEtapaGrupos" EntitySet="CfgEtapaGrupos" />
+          </AssociationSet>
+          <FunctionImport Name="GetAuditoriaCierreSNS" ReturnType="Collection(Model.GetAuditoriaCierreSNS_Result)" />
+          <EntitySet Name="ComentarioAuditoria" EntityType="Model.ComentarioAuditoria" />
+          <AssociationSet Name="FK_Comentario_Auditoria" Association="Model.FK_Comentario_Auditoria">
+            <End Role="Auditoria" EntitySet="Auditoria" />
+            <End Role="ComentarioAuditoria" EntitySet="ComentarioAuditoria" />
           </AssociationSet>         
           </EntityContainer>
         <ComplexType Name="Vigilado">
@@ -3316,6 +3353,7 @@
           <NavigationProperty Name="AuditoriaArchivos" Relationship="Model.FK_AuditoriaArchivos_IdAuditoria" FromRole="Auditoria" ToRole="AuditoriaArchivos" />
           <Property Name="CodigoAuditoria" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="IdTrGrupoClasificacion" Type="Guid" />
+          <NavigationProperty Name="ComentarioAuditoria" Relationship="Model.FK_Comentario_Auditoria" FromRole="Auditoria" ToRole="ComentarioAuditoria" />
         </EntityType>
         <Association Name="FK_Auditoria_Auditado">
           <End Type="Model.GnVigilado" Role="GnVigilado" Multiplicity="1" />
@@ -3785,6 +3823,58 @@
             </Principal>
             <Dependent Role="CfgEtapaGrupos">
               <PropertyRef Name="IdCfgGrupos" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <ComplexType Name="GetAuditoriaCierreSNS_Result">
+          <Property Type="Guid" Name="Id" Nullable="false" />
+          <Property Type="Guid" Name="IdAuditor" Nullable="false" />
+          <Property Type="Guid" Name="IdTipoAuditoria" Nullable="false" />
+          <Property Type="Guid" Name="IdAuditado" Nullable="false" />
+          <Property Type="Byte" Name="IdDepartamento" Nullable="false" />
+          <Property Type="Int32" Name="IdMunicipio" Nullable="false" />
+          <Property Type="DateTime" Name="FechaInicio" Nullable="false" Precision="23" />
+          <Property Type="DateTime" Name="FechaFin" Nullable="false" Precision="23" />
+          <Property Type="Int32" Name="Periodo" Nullable="false" />
+          <Property Type="Byte" Name="Estado" Nullable="false" />
+          <Property Type="Boolean" Name="Activo" Nullable="false" />
+          <Property Type="DateTime" Name="FechaReg" Nullable="false" Precision="23" />
+          <Property Type="String" Name="UsuarioReg" Nullable="false" MaxLength="100" />
+          <Property Type="DateTime" Name="FechaMod" Nullable="false" Precision="23" />
+          <Property Type="String" Name="UsuarioMod" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="EquipoAuditor" Nullable="false" MaxLength="500" />
+          <Property Type="String" Name="Responsable" Nullable="false" MaxLength="500" />
+          <Property Type="String" Name="TipoAuditoria" Nullable="false" MaxLength="200" />
+          <Property Type="String" Name="Auditor" Nullable="false" MaxLength="221" />
+          <Property Type="String" Name="Auditado" Nullable="false" MaxLength="220" />
+          <Property Type="String" Name="Departamento" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="Municipio" Nullable="false" MaxLength="50" />
+          <Property Type="Int32" Name="CodigoAuditoria" Nullable="true" />
+          <Property Type="String" Name="CodigoEntidad" Nullable="true" MaxLength="7" />
+        </ComplexType>
+        <EntityType Name="ComentarioAuditoria">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Guid" Nullable="false" />
+          <Property Name="IdAuditoria" Type="Guid" Nullable="false" />
+          <Property Name="Tipo" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Descripcion" Type="String" Nullable="false" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="FechaReg" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UsuarioReg" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="FechaMod" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UsuarioMod" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Auditoria" Relationship="Model.FK_Comentario_Auditoria" FromRole="ComentarioAuditoria" ToRole="Auditoria" />
+        </EntityType>
+        <Association Name="FK_Comentario_Auditoria">
+          <End Type="Model.Auditoria" Role="Auditoria" Multiplicity="1" />
+          <End Type="Model.ComentarioAuditoria" Role="ComentarioAuditoria" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Auditoria">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ComentarioAuditoria">
+              <PropertyRef Name="IdAuditoria" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -4774,6 +4864,50 @@
                 <ScalarProperty Name="Activo" ColumnName="Activo" />
                 <ScalarProperty Name="IdCfgGrupos" ColumnName="IdCfgGrupos" />
                 <ScalarProperty Name="IdCfgEtapa" ColumnName="IdCfgEtapa" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="GetAuditoriaCierreSNS" FunctionName="Model.Store.GetAuditoriaCierreSNS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="Model.GetAuditoriaCierreSNS_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="IdAuditor" ColumnName="IdAuditor" />
+                <ScalarProperty Name="IdTipoAuditoria" ColumnName="IdTipoAuditoria" />
+                <ScalarProperty Name="IdAuditado" ColumnName="IdAuditado" />
+                <ScalarProperty Name="IdDepartamento" ColumnName="IdDepartamento" />
+                <ScalarProperty Name="IdMunicipio" ColumnName="IdMunicipio" />
+                <ScalarProperty Name="FechaInicio" ColumnName="FechaInicio" />
+                <ScalarProperty Name="FechaFin" ColumnName="FechaFin" />
+                <ScalarProperty Name="Periodo" ColumnName="Periodo" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="Activo" ColumnName="Activo" />
+                <ScalarProperty Name="FechaReg" ColumnName="FechaReg" />
+                <ScalarProperty Name="UsuarioReg" ColumnName="UsuarioReg" />
+                <ScalarProperty Name="FechaMod" ColumnName="FechaMod" />
+                <ScalarProperty Name="UsuarioMod" ColumnName="UsuarioMod" />
+                <ScalarProperty Name="EquipoAuditor" ColumnName="EquipoAuditor" />
+                <ScalarProperty Name="Responsable" ColumnName="Responsable" />
+                <ScalarProperty Name="TipoAuditoria" ColumnName="TipoAuditoria" />
+                <ScalarProperty Name="Auditor" ColumnName="Auditor" />
+                <ScalarProperty Name="Auditado" ColumnName="Auditado" />
+                <ScalarProperty Name="Departamento" ColumnName="Departamento" />
+                <ScalarProperty Name="Municipio" ColumnName="Municipio" />
+                <ScalarProperty Name="CodigoAuditoria" ColumnName="CodigoAuditoria" />
+                <ScalarProperty Name="CodigoEntidad" ColumnName="CodigoEntidad" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="ComentarioAuditoria">
+            <EntityTypeMapping TypeName="Model.ComentarioAuditoria">
+              <MappingFragment StoreEntitySet="ComentarioAuditoria">
+                <ScalarProperty Name="UsuarioMod" ColumnName="UsuarioMod" />
+                <ScalarProperty Name="FechaMod" ColumnName="FechaMod" />
+                <ScalarProperty Name="UsuarioReg" ColumnName="UsuarioReg" />
+                <ScalarProperty Name="FechaReg" ColumnName="FechaReg" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Tipo" ColumnName="Tipo" />
+                <ScalarProperty Name="IdAuditoria" ColumnName="IdAuditoria" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
