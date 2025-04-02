@@ -9,7 +9,8 @@
         columns.Add(model => model.ValorNuevo).Titled("Valor Nuevo");
         columns.Add(model => model.Usuario).Titled("Usuario");
         columns.Add(model => model.FechaRegistro).Titled("Fecha Registro").Formatted("{0: dd/MM/yyyy HH:mm}");
-        
+        columns.Add(model => model.Usuario).Titled("Comentario");
+
     })
     .Empty("No se encontraton resultados")
     .Id("VerHistoricoAuditoriaGrid")

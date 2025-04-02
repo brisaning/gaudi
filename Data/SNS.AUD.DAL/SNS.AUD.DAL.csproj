@@ -152,6 +152,9 @@
     <Compile Include="Model\Comentario.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
+    <Compile Include="Model\ComentarioAuditoria.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
     <Compile Include="Model\ConjuntoDatos.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
@@ -189,6 +192,9 @@
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
     <Compile Include="Model\Festivos.cs">
+      <DependentUpon>AUD.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model\GetAuditoriaCierreSNS_Result.cs">
       <DependentUpon>AUD.tt</DependentUpon>
     </Compile>
     <Compile Include="Model\GetAuditoriaControl_Result.cs">

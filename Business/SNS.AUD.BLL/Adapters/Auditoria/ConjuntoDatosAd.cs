@@ -107,7 +107,7 @@ namespace SNS.AUD.BLL.Adapters
                 //Flujos Permitidos
                 //Inicio - Ajuste para cuando la auditoria esta cancelada o finalizada o finalizadaSNS - JLR
                 if (audi.EEstado == EEstadoAuditoria.Cancelada || audi.EEstado == EEstadoAuditoria.Finalizada || audi.EEstado == EEstadoAuditoria.CerradaIncumpleD
-                    || audi.EEstado == EEstadoAuditoria.CerradaIncumpleV || audi.EEstado == EEstadoAuditoria.CerradaIncumpleC)
+                    || audi.EEstado == EEstadoAuditoria.CerradaIncumpleV || audi.EEstado == EEstadoAuditoria.CerradaIncumpleC || audi.EEstado == EEstadoAuditoria.CerradaIncumpleCC)
                     throw new InvalidOperationException("Actualización no permitida, Auditoria en estado bloqueante");
                 //Fin - Ajuste JLR
                 //if (cd.EEstado == model.EEstado)

@@ -23,7 +23,9 @@ namespace SNS.AUD.WS.Controllers
         }
         public async Task<ActionResult> Details(Guid id)
         {
-            return PartialView(await AuditoriaAd.Instance.GetById(id));
+            var auditoria = await AuditoriaAd.Instance.GetById(id);
+            ViewBag.estado = auditoria.Estado;
+            return PartialView(auditoria);
         }
         public async Task<ActionResult> CriteriosGrid(Guid id)
         {

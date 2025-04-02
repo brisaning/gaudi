@@ -232,6 +232,7 @@
     <Compile Include="Api\Auditoria\ApiEntidadAuditada.cs" />
     <Compile Include="Api\Auditoria\ApiEntidadAuditora.cs" />
     <Compile Include="Api\Config\ApiCfgBateria.cs" />
+    <Compile Include="Api\Config\ApiCfgCierreAuditoria.cs" />
     <Compile Include="Api\Config\ApiCfgComponente.cs" />
     <Compile Include="Api\Config\ApiCfgEtapa.cs" />
     <Compile Include="Api\Config\ApiCfgEtapaTipoAuditoria.cs" />
@@ -293,6 +294,7 @@
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\Admin\AspNetUserController.cs" />
     <Compile Include="Controllers\Auditoria\AddAuditoriaController.cs" />
+    <Compile Include="Controllers\Auditoria\ComentarioAuditoriaController.cs" />
     <Compile Include="Controllers\Auditoria\ConsultasSNSController.cs" />
     <Compile Include="Controllers\Auditoria\ReportsController.cs" />
     <Compile Include="Controllers\Auditoria\VerificacionController.cs" />
@@ -305,6 +307,7 @@
     <Compile Include="Controllers\Auditoria\EntidadVerificadoraController.cs" />
     <Compile Include="Controllers\Auditoria\EntidadAuditoraController.cs" />
     <Compile Include="Controllers\Config\CfgBateriaController.cs" />
+    <Compile Include="Controllers\Config\CfgCierreAuditoriaController.cs" />
     <Compile Include="Controllers\Config\CfgCancelarAuditoriaController.cs" />
     <Compile Include="Controllers\Config\CfgComponenteController.cs" />
     <Compile Include="Controllers\Config\CfgEtapaController.cs" />
@@ -436,6 +439,7 @@
     <Content Include="Scripts\moment.min.js" />
     <Content Include="Scripts\MvcGrid\mvc-grid.js" />
     <Content Include="Scripts\site.js" />
+    <Content Include="Scripts\Views\CfgCierreAuditoriaJS.js" />
     <Content Include="Scripts\Views\CfgCancelarAuditoriaJS.js" />
     <Content Include="Scripts\Views\CfgComponenteJS.js" />
     <Content Include="Scripts\Views\CfgEtapaJS.js" />
@@ -670,6 +674,11 @@
     <Content Include="Views\CfgGrupos\_CfgGruposGrid.cshtml" />
     <Content Include="Views\CfgGrupos\GruposDeptos.cshtml" />
     <Content Include="Views\CfgGrupos\_CfgGruposDeptosGrid.cshtml" />
+    <Content Include="Views\CfgCierreAuditoria\_CfgAuditoriaCierreSnsGrid.cshtml" />
+    <Content Include="Views\CfgCierreAuditoria\Cancel.cshtml" />
+    <Content Include="Views\CfgCierreAuditoria\Index.cshtml" />
+    <Content Include="Views\ComentarioAuditoria\_ComentarioAuditoriaGrid.cshtml" />
+    <Content Include="Views\ComentarioAuditoria\Details.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

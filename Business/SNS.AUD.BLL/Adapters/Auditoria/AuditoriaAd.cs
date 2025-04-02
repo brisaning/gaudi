@@ -281,7 +281,7 @@ namespace SNS.AUD.BLL.Adapters
                 AuditoriaDC aud = await GetById(model.Id);
                 //Inicio - Ajuste para cuando la auditoria esta cancelada JLR
                 if (aud.EEstado == EEstadoAuditoria.Cancelada || aud.EEstado == EEstadoAuditoria.Finalizada || aud.EEstado == EEstadoAuditoria.CerradaIncumpleD
-                    || aud.EEstado == EEstadoAuditoria.CerradaIncumpleV || aud.EEstado == EEstadoAuditoria.CerradaIncumpleC)
+                    || aud.EEstado == EEstadoAuditoria.CerradaIncumpleV || aud.EEstado == EEstadoAuditoria.CerradaIncumpleC || aud.EEstado == EEstadoAuditoria.CerradaIncumpleCC)
                     throw new InvalidOperationException("Actualización no permitida, Auditoria en estado bloqueante");
                 //Fin - Ajuste JLR
                 if (aud.EEstado == Enums.EEstadoAuditoria.Desarrollo && model.EEstado != Enums.EEstadoAuditoria.Verificacion)
@@ -289,7 +289,6 @@ namespace SNS.AUD.BLL.Adapters
 
                 if (aud.EEstado == Enums.EEstadoAuditoria.Finalizada)
                     throw new InvalidOperationException("Actualización no permitida");
-
 
                 if (aud.EEstado == Enums.EEstadoAuditoria.Verificacion && model.EEstado != Enums.EEstadoAuditoria.Finalizada)
                     throw new InvalidOperationException("Actualización no permitida");
@@ -303,6 +302,10 @@ namespace SNS.AUD.BLL.Adapters
 
                 if (model.EEstado == Enums.EEstadoAuditoria.Finalizada && 0 < criterios.Count(p => p.EEstado != Enums.EEstadoCriterio.Finalizado))
                     throw new InvalidOperationException("Por favor verifique todos los criterios de la auditoria");
+                
+                // Ajuste cuando la auditoria este en un estado y se quiera pasar al mismo.
+                if (model.EEstado == Enums.EEstadoAuditoria.Correccion || model.EEstado == Enums.EEstadoAuditoria.Verificacion)
+                    throw new InvalidOperationException("No se proceso modificacion, favor validar el estado de la auditoría.");
 
                 Auditoria toUpdate = null;
                 using (AUDEntities db = new AUDEntities())

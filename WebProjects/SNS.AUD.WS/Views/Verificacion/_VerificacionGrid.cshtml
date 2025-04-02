@@ -38,6 +38,8 @@
                     return "Cerrada Por Incumplimiento Veri";
                 case "CerradaIncumpleC":
                     return "Cerrada Por Incumplimiento Corr";
+                case "CerradaIncumpleCC":
+                    return "Cerrada Incump. Calidad";
                 default: return x.FEstado;
             }
         }).Css("tightleft");
@@ -115,6 +117,11 @@
         border-radius: 50%;
     }
 
+    .CerradaIncumpleCC {
+        background-color: #9370DB;
+        min-width: 15px;
+        border-radius: 50%;
+    }
     .tight {
         max-width: 25px;
         border-right-style: none !important;
