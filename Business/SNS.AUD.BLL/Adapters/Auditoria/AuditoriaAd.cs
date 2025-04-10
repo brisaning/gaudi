@@ -304,8 +304,8 @@ namespace SNS.AUD.BLL.Adapters
                     throw new InvalidOperationException("Por favor verifique todos los criterios de la auditoria");
                 
                 // Ajuste cuando la auditoria este en un estado y se quiera pasar al mismo.
-                if (model.EEstado == Enums.EEstadoAuditoria.Correccion || model.EEstado == Enums.EEstadoAuditoria.Verificacion)
-                    throw new InvalidOperationException("No se proceso modificacion, favor validar el estado de la auditoría.");
+                //if (model.EEstado == Enums.EEstadoAuditoria.Correccion || model.EEstado != Enums.EEstadoAuditoria.Verificacion)
+                //    throw new InvalidOperationException("No se proceso modificacion, favor validar el estado de la auditoría.");
 
                 Auditoria toUpdate = null;
                 using (AUDEntities db = new AUDEntities())
