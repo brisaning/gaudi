@@ -1,6 +1,12 @@
 ﻿@using NonFactors.Mvc.Grid
 <h3><b>Mis Auditorías Verificador</b></h3>
-<h4>Señores auditores (departamento, distrito y municipio) recuerden que el plazo para cargue de información es del 1 de abril al 15 de mayo de 2025. A partir del 16 de mayo el aplicativo no permitirá crear nuevas auditorías. ¡Recuerden cargar el acto administrativo y el acta correspondiente! </h4>
+<h4>
+    Se les recuerda que el 30 de junio de 2025 se cerrará la plataforma y las auditorías en estado diferente a “finalizada” pasarán a estado “cerrada por incumplimiento”, serán procesos auditores no válidos y que no podrán generar informes, lo que constituye un incumplimiento.
+</h4>
+<h4>
+    De igual forma, no olviden que los informes de auditoría se podrán exportar y cargar con firma del representante legal de la entidad territorial a más tardar hasta el 4 de julio de la presenta anualidad, posterior a esta fecha, los criterios se inactivarán.
+</h4>
+
 <div class="col-md-12">
     <hr />
     @Html.AjaxGrid(Url.Action("VerificacionGrid"), new { id = "VerificacionGrid" })

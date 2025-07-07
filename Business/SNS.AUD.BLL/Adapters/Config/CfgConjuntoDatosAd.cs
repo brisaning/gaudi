@@ -80,7 +80,7 @@ namespace SNS.AUD.BLL.Adapters
                 List<CfgConjuntoDatos> result = new List<CfgConjuntoDatos>();
                 using (AUDEntities db = new AUDEntities())
                 {
-                    result = await db.CfgConjuntoDatos.Include(p => p.CfgCriterio).Where(p => p.Muestra == true)
+                    result = await db.CfgConjuntoDatos.Include(p => p.CfgCriterio).Where(p => p.Muestra == true && p.Activo == true && p.CfgCriterio.Activo == true)
                         .OrderBy(p => p.CfgCriterio.Orden).ThenBy(p => p.Orden).ToListAsync();
                 }
 

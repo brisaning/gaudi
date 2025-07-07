@@ -1432,7 +1432,11 @@
           <Parameter Name="IdCfgEtapa" Type="uniqueidentifier" Mode="In" />
           <Parameter Name="Usuario" Type="varchar" Mode="In" />
         </Function>
-        <Function Name="RptAuditoria" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
+		<Function Name="SP_SemillaGruposxEtapa" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
+			<Parameter Name="IdCfgEtapa" Type="uniqueidentifier" Mode="In" />
+			<Parameter Name="Usuario" Type="varchar" Mode="In" />
+		</Function>
+		<Function Name="RptAuditoria" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="IdAuditoria" Type="nvarchar" Mode="In" />
         </Function>
         <Function Name="SP_FinalizaAuditoriasIncumplimiento" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD" />
@@ -2024,11 +2028,15 @@
             <End Role="TrSubTipoVigilado" EntitySet="TrSubTipoVigilado" />
             <End Role="CfgEtapaTipoAuditoria" EntitySet="CfgEtapaTipoAuditoria" />
           </AssociationSet>
-          <FunctionImport Name="InsertarSemillaEtapasTipoAuditoriaxEtapa">
+		  <FunctionImport Name="InsertarSemillaEtapasTipoAuditoriaxEtapa">
             <Parameter Name="IdCfgEtapa" Mode="In" Type="Guid" />
             <Parameter Name="Usuario" Mode="In" Type="String" />
           </FunctionImport>
-          <FunctionImport Name="GetAuditoriaSNS" ReturnType="Collection(Model.AuditoriaSNS)" />
+			<FunctionImport Name="SP_SemillaGruposxEtapa">
+				<Parameter Name="IdCfgEtapa" Mode="In" Type="Guid" />
+				<Parameter Name="Usuario" Mode="In" Type="String" />
+			</FunctionImport>
+			<FunctionImport Name="GetAuditoriaSNS" ReturnType="Collection(Model.AuditoriaSNS)" />
           <FunctionImport Name="CreateAuditoria_bk_15092022" ReturnType="Collection(Model.CreateAuditoria_bk_15092022_Result)">
             <Parameter Name="xmlObj" Mode="In" Type="String" />
             <Parameter Name="UserName" Mode="In" Type="String" />
@@ -4702,9 +4710,11 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <FunctionImportMapping FunctionImportName="InsertarSemillaEtapasTipoAuditoriaxEtapa" FunctionName="Model.Store.InsertarSemillaEtapasTipoAuditoriaxEtapa">
-          </FunctionImportMapping>
-          <FunctionImportMapping FunctionImportName="GetAuditoriaSNS" FunctionName="Model.Store.GetAuditoriaSNS">
+			<FunctionImportMapping FunctionImportName="InsertarSemillaEtapasTipoAuditoriaxEtapa" FunctionName="Model.Store.InsertarSemillaEtapasTipoAuditoriaxEtapa">
+			</FunctionImportMapping>
+			<FunctionImportMapping FunctionImportName="SP_SemillaGruposxEtapa" FunctionName="Model.Store.SP_SemillaGruposxEtapa">
+			</FunctionImportMapping>
+			<FunctionImportMapping FunctionImportName="GetAuditoriaSNS" FunctionName="Model.Store.GetAuditoriaSNS">
             <ResultMapping>
               <ComplexTypeMapping TypeName="Model.AuditoriaSNS">
                 <ScalarProperty Name="Id" ColumnName="Id" />
