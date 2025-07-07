@@ -74,6 +74,7 @@ namespace SNS.AUD.DAL.Model
         public virtual DbSet<CfgGrupos> CfgGrupos { get; set; }
         public virtual DbSet<CfgGruposDeptos> CfgGruposDeptos { get; set; }
         public virtual DbSet<CfgEtapaGrupos> CfgEtapaGrupos { get; set; }
+        public virtual DbSet<ComentarioAuditoria> ComentarioAuditoria { get; set; }
     
         public virtual ObjectResult<Vigilado> GetVigiladoByUsername(string username)
         {
@@ -256,7 +257,20 @@ namespace SNS.AUD.DAL.Model
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("InsertarSemillaEtapasTipoAuditoriaxEtapa", idCfgEtapaParameter, usuarioParameter);
         }
-    
+
+        public virtual int SP_SemillaGruposxEtapa(Nullable<System.Guid> idCfgEtapa, string usuario)
+        {
+            var idCfgEtapaParameter = idCfgEtapa.HasValue ?
+                new ObjectParameter("IdCfgEtapa", idCfgEtapa) :
+                new ObjectParameter("IdCfgEtapa", typeof(System.Guid));
+
+            var usuarioParameter = usuario != null ?
+                new ObjectParameter("Usuario", usuario) :
+                new ObjectParameter("Usuario", typeof(string));
+
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("SP_SemillaGruposxEtapa", idCfgEtapaParameter, usuarioParameter);
+        }
+
         public virtual ObjectResult<AuditoriaSNS> GetAuditoriaSNS()
         {
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<AuditoriaSNS>("GetAuditoriaSNS");
@@ -354,6 +368,11 @@ namespace SNS.AUD.DAL.Model
                 new ObjectParameter("Activo", typeof(bool));
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<UpdateUserVigilado_Result>("UpdateUserVigilado", idUserParameter, idGnVigiladoParameter, activoParameter);
+        }
+    
+        public virtual ObjectResult<GetAuditoriaCierreSNS_Result> GetAuditoriaCierreSNS()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<GetAuditoriaCierreSNS_Result>("GetAuditoriaCierreSNS");
         }
     }
 }

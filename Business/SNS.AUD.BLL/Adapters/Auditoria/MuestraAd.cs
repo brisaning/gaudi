@@ -250,8 +250,13 @@ namespace SNS.AUD.BLL.Adapters
                                     {
                                         col.Valor = ws.Cells[i, j].Text;
                                     }
-
-                                    sReg += "[" + ws.Cells[i, j].Text + "]";
+                                    if (ws.Cells[i, j].Value.GetType() == typeof(DateTime))
+                                    {
+                                        sReg += "[" + ws.Cells[i, j].Value + "]";
+                                    }else
+                                    {
+                                        sReg += "[" + ws.Cells[i, j].Text + "]";
+                                    }                                       
                                 }
                                 else
                                     Errors.Add(string.Format("Valor requerido registro {0}{1}", ColumnName(j), i));

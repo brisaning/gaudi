@@ -1,8 +1,12 @@
 ﻿@using NonFactors.Mvc.Grid
 <h3><b>Mis Auditorías Auditor</b></h3>
-<h4>Señor Auditor (segundo grupo), recuerde que el plazo máximo para cargue de información es: - Municipios: <b>15/07/2024</b>. El <b>16/07/2024</b> las auditorías que se encuentren en estado desarrollo pasarán a cerrada por incumplimiento. - Departamentos y Distritos: <b>31/08/2024</b>.</h4>
-<h4>El departamento definirá con sus municipios el cronograma para los procesos de corrección. </h4>
-<h4>A partir del 01/09/2024 las auditorías que se encuentren en verificación o corrección pasarán a cerrada por incumplimiento.</h4>
+<h4>
+    Se les recuerda que el 30 de junio de 2025 se cerrará la plataforma y las auditorías en estado diferente a “finalizada” pasarán a estado “cerrada por incumplimiento”, serán procesos auditores no válidos y que no podrán generar informes, lo que constituye un incumplimiento.
+</h4>
+<h4>
+    De igual forma, no olviden que los informes de auditoría se podrán exportar y cargar con firma del representante legal de la entidad territorial a más tardar hasta el 4 de julio de la presenta anualidad, posterior a esta fecha, los criterios se inactivarán.
+</h4>
+
 <div class="col-md-12">
     <hr />
     @Html.AjaxGrid(Url.Action("AuditoriaGrid"), new { id = "AuditoriaGrid" })

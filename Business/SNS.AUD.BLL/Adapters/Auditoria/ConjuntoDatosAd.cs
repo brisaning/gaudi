@@ -101,13 +101,15 @@ namespace SNS.AUD.BLL.Adapters
         {
             try
             {
+                
                 ConjuntoDatosDC cd = await ConjuntoDatosAd.Instance.GetById(model.Id);
                 CriterioDC criterio = await CriterioAd.Instance.GetById(cd.IdCriterio);
                 AuditoriaDC audi = await AuditoriaAd.Instance.GetByConjuntoDatosId(model.Id);
+
                 //Flujos Permitidos
                 //Inicio - Ajuste para cuando la auditoria esta cancelada o finalizada o finalizadaSNS - JLR
                 if (audi.EEstado == EEstadoAuditoria.Cancelada || audi.EEstado == EEstadoAuditoria.Finalizada || audi.EEstado == EEstadoAuditoria.CerradaIncumpleD
-                    || audi.EEstado == EEstadoAuditoria.CerradaIncumpleV || audi.EEstado == EEstadoAuditoria.CerradaIncumpleC)
+                    || audi.EEstado == EEstadoAuditoria.CerradaIncumpleV || audi.EEstado == EEstadoAuditoria.CerradaIncumpleC || audi.EEstado == EEstadoAuditoria.CerradaIncumpleCC)
                     throw new InvalidOperationException("Actualización no permitida, Auditoria en estado bloqueante");
                 //Fin - Ajuste JLR
                 //if (cd.EEstado == model.EEstado)
@@ -123,7 +125,11 @@ namespace SNS.AUD.BLL.Adapters
                     throw new InvalidOperationException("Actualización no permitida");
                 if (audi.EEstado == EEstadoAuditoria.Finalizada)
                     throw new InvalidOperationException("Actualización no permitida");
-
+                //Ajuste para NO poder modificar el estado de un CD si esta finalizado
+                if (criterio.EEstado == EEstadoCriterio.Finalizado)
+                    throw new InvalidOperationException("Actualización no permitida");
+                if (cd.EEstado == EEstadoConjuntoDatos.Finalizado)
+                    throw new InvalidOperationException("Actualización no permitida");
 
                 if (!cd.Muestra)
                 {

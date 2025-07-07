@@ -19,6 +19,7 @@ namespace SNS.AUD.DAL.Model
         {
             this.Estandar = new HashSet<Estandar>();
             this.AuditoriaArchivos = new HashSet<AuditoriaArchivos>();
+            this.ComentarioAuditoria = new HashSet<ComentarioAuditoria>();
         }
     
         public System.Guid Id { get; set; }
@@ -48,5 +49,7 @@ namespace SNS.AUD.DAL.Model
         public virtual ICollection<Estandar> Estandar { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<AuditoriaArchivos> AuditoriaArchivos { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<ComentarioAuditoria> ComentarioAuditoria { get; set; }
     }
 }
