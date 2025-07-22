@@ -641,8 +641,8 @@ namespace SNS.AUD.BLL.Adapters
                 case ETipoDato.Numero:
                     if (string.IsNullOrEmpty(value))
                         return null;
-                    int i = 0;
-                    if (int.TryParse(value, out i))
+                    double i = 0;
+                    if (double.TryParse(value, out i))
                         return i;
                     decimal d = 0M;
                     if (decimal.TryParse(value, out d))

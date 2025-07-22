@@ -2,6 +2,7 @@
 using log4net;
 using OfficeOpenXml;
 using OfficeOpenXml.DataValidation;
+using OfficeOpenXml.FormulaParsing.LexicalAnalysis;
 using OfficeOpenXml.Style;
 using SNS.AUD.BLL.DataContracts;
 using SNS.AUD.DAL.Model;
@@ -14,6 +15,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Web.ModelBinding;
 
 namespace SNS.AUD.BLL.Adapters
 {
@@ -276,14 +278,43 @@ namespace SNS.AUD.BLL.Adapters
                     if (0 < Errors.Count)
                         throw new InvalidOperationException(string.Join("<br/>", Errors.ToArray()));
 
+                    CfgMuestraDC muestraA = await CfgMuestraAd.Instance.GetById(model.IdCfgMuestra);
+
                     CfgRangoMuestraDC rango = await CfgRangoMuestraAd.Instance.GetById(model.IdCfgMuestra, totalRegistros);
                     if (rango == null)
                         throw new InvalidOperationException(string.Format("No se encontro rango para el total de registros {0}", totalRegistros));
 
                     Generics.Shuffle<RegistroXML>(regList);
 
-                    int TotalAuditar = (int)Math.Sqrt(Convert.ToDouble(totalRegistros)) + 1;
-                    TotalAuditar = (int)(TotalAuditar * (rango.Porcentaje / 100D));
+                    int TotalAuditar = 0;
+
+                    if (muestraA.Nombre == "Grupo1")
+                    {
+                        TotalAuditar = rango.Porcentaje;
+                    }
+                    else if (muestraA.Nombre == "Grupo2")
+                    {
+                        TotalAuditar = rango.Porcentaje;
+                    }
+                    else if (muestraA.Nombre == "Grupo3")
+                    {
+                        TotalAuditar = rango.Porcentaje;
+                    }
+                    else if (muestraA.Nombre == "Grupo4")
+                    {
+                        TotalAuditar = rango.Porcentaje;
+                    }
+                    else if (muestraA.Nombre == "Grupo5")
+                    {
+                        TotalAuditar = rango.Porcentaje;
+                    }
+                    else
+                    {
+                        TotalAuditar = (int)Math.Sqrt(Convert.ToDouble(totalRegistros)) + 1;
+                        TotalAuditar = (int)(TotalAuditar * (rango.Porcentaje / 100D));
+                    }
+                    
+                    //TotalAuditar = (int)(TotalAuditar * (rango.Porcentaje / 100D));
                     regList = regList.Skip(0).Take(TotalAuditar).ToList();
                     regList = await ConjuntoDatosAd.Instance.ValidatePlantilla(model.IdConjuntoDatos, regList, username);
 
