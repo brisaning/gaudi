@@ -16,7 +16,9 @@ namespace SNS.AUD.WS.Controllers
             string path = ControllerContext.HttpContext.Server.MapPath("~");
             ConjuntoDatosDC cd = await ConjuntoDatosAd.Instance.GetById(id);
             byte[] model = await MuestraAd.Instance.GetPlantilla(id, path, Username);
-            return File(model, System.Net.Mime.MediaTypeNames.Application.Octet, "Plantilla" + cd.Orden + cd.Nombre.Substring(0, Math.Min(100, cd.Nombre.Length)) + DateTime.Now.ToString("ddMMyyyy HHmm") + ".xlsx");
+            //cambio de nombre del archivo
+            CriterioDC cri1 = await CriterioAd.Instance.GetById(cd.IdCriterio);
+            return File(model, System.Net.Mime.MediaTypeNames.Application.Octet, "Criterio " + cri1.Orden + " - ID " + cd.Orden + " - " + cd.Nombre.Substring(0, Math.Min(100, cd.Nombre.Length)) + ".xlsx");
         }
 
         public async Task<ActionResult> Plantilla(Guid id)
@@ -26,7 +28,9 @@ namespace SNS.AUD.WS.Controllers
                 string path = ControllerContext.HttpContext.Server.MapPath("~");
                 CfgConjuntoDatosDC cd = await CfgConjuntoDatosAd.Instance.GetById(id);
                 byte[] model = await MuestraAd.Instance.GetCfgPlantilla(id, path, Username);
-                return File(model, System.Net.Mime.MediaTypeNames.Application.Octet, "Plantilla" + cd.Orden + cd.Nombre.Substring(0, Math.Min(100, cd.Nombre.Length)) + DateTime.Now.ToString("ddMMyyyy HHmm") + ".xlsx");
+                //cambio de nombre del archivo
+                CfgCriterioDC cri = await CfgCriterioAd.Instance.GetById(cd.IdCfgCriterio);
+                return File(model, System.Net.Mime.MediaTypeNames.Application.Octet, "Criterio " + cri.Orden + " - ID " + cd.Orden + " - " + cd.Nombre.Substring(0, Math.Min(100, cd.Nombre.Length)) + ".xlsx");
             }
             catch (Exception)
             {

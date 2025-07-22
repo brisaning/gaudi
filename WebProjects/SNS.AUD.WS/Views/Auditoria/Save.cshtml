@@ -7,19 +7,20 @@
     </div>
     <div class="modal-body">
         <form id="SaveForm" class="form-horizontal">
-            @Html.HiddenFor(model => model.Id)
-            @Html.HiddenFor(model => model.IdAuditor)
-            @Html.HiddenFor(model => model.IdTipoAuditoria)
-            @Html.HiddenFor(model => model.IdAuditado)
-            @Html.HiddenFor(model => model.IdDepartamento)
-            @Html.HiddenFor(model => model.IdMunicipio)
-            @Html.HiddenFor(model => model.FechaInicio)
-            @Html.HiddenFor(model => model.Periodo)
-            @Html.HiddenFor(model => model.EquipoAuditor)
-            @Html.HiddenFor(model => model.Responsable)
+
+            @Html.HiddenFor(model => model.Id, new { Value = Model.Id})
+            @Html.HiddenFor(model => model.IdAuditor, new { Value = Model.IdAuditor })
+            @Html.HiddenFor(model => model.IdTipoAuditoria, new { Value = Model.IdTipoAuditoria })
+            @Html.HiddenFor(model => model.IdAuditado, new { Value = Model.IdAuditado })
+            @Html.HiddenFor(model => model.IdDepartamento, new { Value = Model.IdDepartamento })
+            @Html.HiddenFor(model => model.IdMunicipio, new { Value = Model.IdMunicipio })
+            @Html.HiddenFor(model => model.FechaInicio, new { Value = Model.FechaInicio})
+            @Html.HiddenFor(model => model.Periodo, new { Value = Model.Periodo })
+            @Html.HiddenFor(model => model.EquipoAuditor, new { Value = Model.EquipoAuditor })
+            @Html.HiddenFor(model => model.Responsable, new { Value = Model.Responsable })
         </form>
         <p>
-            ¿Esta seguro de guardar la auditoria?
+            ¿Esta seguro de guardar la auditoria?  
         </p>
     </div>
     <div class="modal-footer">
@@ -29,5 +30,6 @@
 </div>
 <script>
     AuditoriaJS.save.apiUrl = '@((string)ViewBag.ApiUrl)';
+    console.log(AuditoriaJS.save.apiUrl)
     AuditoriaJS.save.apiToken = '@((string)ViewBag.ApiToken)';
 </script>

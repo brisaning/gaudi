@@ -31,7 +31,6 @@ var CfgCriterioJS = {
             jsUtils.openModal('', this.url + '/' + id);
         },
         submit: function () {
-            debugger
             var obj = ApiClient.SerializeObject("#EditForm");
             ApiClient.AjaxPost(JSON.stringify(obj), this);
         },

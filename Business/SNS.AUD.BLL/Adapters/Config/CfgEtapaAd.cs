@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
 using log4net;
+using OfficeOpenXml.FormulaParsing.Excel.Functions.Logical;
 using SNS.AUD.BLL.DataContracts;
+using SNS.AUD.BLL.Enums;
 using SNS.AUD.DAL.Model;
 using System;
 using System.Collections.Generic;
@@ -107,8 +109,10 @@ namespace SNS.AUD.BLL.Adapters
                     db.CfgEtapa.Add(toAdd);
                     await db.SaveChangesAsync(username);
                     db.InsertarSemillaEtapasTipoAuditoriaxEtapa(toAdd.Id, username);
+                    // ajuste para dejar la semilla de EtapasGrupos para la nueva etapa
+                    db.SP_SemillaGruposxEtapa(toAdd.Id, username);
                 }
-
+                
                 return Map.Map<CfgEtapa, CfgEtapaDC>(toAdd);
             }
             catch (Exception ex)
