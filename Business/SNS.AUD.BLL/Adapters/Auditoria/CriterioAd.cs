@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using log4net;
+using OfficeOpenXml.FormulaParsing.Excel.Functions.Logical;
 using SNS.AUD.BLL.DataContracts;
 using SNS.AUD.BLL.Enums;
 using SNS.AUD.DAL.Model;
@@ -143,18 +144,19 @@ namespace SNS.AUD.BLL.Adapters
                 if (model.EEstado == EEstadoCriterio.Finalizado && 0 < cd.Count(p => p.EEstado != EEstadoConjuntoDatos.Finalizado))
                     throw new InvalidOperationException("Por favor diligencie y guarde toda la información solicitada");
 
-                if (model.EEstado == EEstadoCriterio.Verificacion)
-                {
+                //if (model.EEstado == EEstadoCriterio.Verificacion)
+                //{
                     List<EvalConjuntoDC> eval = await ConjuntoDatosAd.Instance.GetEvalConjuntoDatosByCriterio(model.Id);
                     if (0 < eval.Sum(p => p.NoCumple) && model.Hallazgos != null && 0 == model.Hallazgos.Count(p => p.Activo == true))
                     {
-                        throw new InvalidOperationException("Debe Seleccionar al menos un Hallazgo");
+                      if(model.EEstado == EEstadoCriterio.Desarrollo || model.EEstado == EEstadoCriterio.Verificacion)
+                            throw new InvalidOperationException("Debe Seleccionar al menos un Hallazgo");
                     }
                     if (eval.Sum(p => p.NoCumple) == 0)
                     { hactivo = false; }     // CUMPLE 
                     else 
                     { hactivo = true; }    // NO CUMPLE 
-                }
+                //}
 
                 using (AUDEntities db = new AUDEntities())
                 {
