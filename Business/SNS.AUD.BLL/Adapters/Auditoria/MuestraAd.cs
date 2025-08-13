@@ -157,13 +157,18 @@ namespace SNS.AUD.BLL.Adapters
                 else
                 {
                     List<CfgColumnaMuestraDC> muestra = await CfgColumnaMuestraAd.Instance.GetList(cd.IdCfgConjuntoDatos);
+                    
+                    // Se toma variable Repositorio del we.config
+                    var folder = System.Configuration.ConfigurationManager.AppSettings["Repositorio"];
+                    path = Path.Combine(folder, "Temp", username);
 
-                    path = Path.Combine(path, "Temp", username);
+                    //path = Path.Combine(path, "Temp", username);
                     if (!Directory.Exists(path))
                         Directory.CreateDirectory(path);
 
                     // Ajuste para cambio de nombre de archivo para evitar sobreescribir
-                    string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+                    //string timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+                    string timestamp = DateTime.Now.ToString("yyyyMMdd_HH");
 
                     path = Path.Combine(path, model.IdCfgMuestra + "_" + timestamp + ".xlsx");
                     
@@ -174,7 +179,12 @@ namespace SNS.AUD.BLL.Adapters
                     List<RegistroXML> regList = new List<RegistroXML>();
                     List<string> stringList = new List<string>();
 
+                    // Ajuste 11-08-2025:Mejora 1 
+                    CfgMuestraDC muestraA = await CfgMuestraAd.Instance.GetById(model.IdCfgMuestra);
+
                     int totalRegistros = 0;
+                    int CuentaErrores = 0;
+
                     byte[] bin = File.ReadAllBytes(path);
                     using (MemoryStream stream = new MemoryStream(bin))
                     using (ExcelPackage excelPackage = new ExcelPackage(stream))
@@ -186,6 +196,10 @@ namespace SNS.AUD.BLL.Adapters
                         totalRegistros = ws.Dimension.End.Row - 1;
                         if (totalRegistros == 0)
                             throw new InvalidOperationException("Información vacía");
+
+                        CfgRangoMuestraDC rango = await CfgRangoMuestraAd.Instance.GetById(model.IdCfgMuestra, totalRegistros);
+                        if (rango == null)
+                            throw new InvalidOperationException(string.Format("No se encontro rango para el total de registros {0}", totalRegistros));
 
                         //loop all rows
                         for (int i = ws.Dimension.Start.Row + 1; i <= ws.Dimension.End.Row; i++)
@@ -200,6 +214,7 @@ namespace SNS.AUD.BLL.Adapters
                                     if (col.Tipo == Enums.ETipoDato.Lista && !col.Valores.Contains(ws.Cells[i, j].Value))
                                     {
                                         Errors.Add(string.Format("Valor inválido {0} registro {1}{2}", ws.Cells[i, j].Text, ColumnName(j), i));
+                                        CuentaErrores = CuentaErrores + 1;
                                     }
                                     else if (col.Tipo == Enums.ETipoDato.Fecha)
                                     {
@@ -220,7 +235,10 @@ namespace SNS.AUD.BLL.Adapters
                                         }
 
                                         if (dt == DateTime.MinValue)
+                                        {
                                             Errors.Add(string.Format("Formato inválido {0} registro {1}{2} {3}", ws.Cells[i, j].Text, ColumnName(j), i, "dd/mm/aaaa"));
+                                            CuentaErrores = CuentaErrores + 1;
+                                        }
                                         else
                                             col.Valor = dt.ToString("dd/MM/yyyy");
                                     }
@@ -244,7 +262,10 @@ namespace SNS.AUD.BLL.Adapters
                                         }
 
                                         if (dt == DateTime.MinValue)
+                                        {
                                             Errors.Add(string.Format("Formato inválido {0} registro {1}{2} {3}", ws.Cells[i, j].Text, ColumnName(j), i, "dd/mm/aaaa HH:mm"));
+                                            CuentaErrores = CuentaErrores + 1;
+                                        }
                                         else
                                             col.Valor = dt.ToString("dd/MM/yyyy HH:mm");
                                     }
@@ -255,16 +276,25 @@ namespace SNS.AUD.BLL.Adapters
                                     if (ws.Cells[i, j].Value.GetType() == typeof(DateTime))
                                     {
                                         sReg += "[" + ws.Cells[i, j].Value + "]";
-                                    }else
+                                    }
+                                    else
                                     {
                                         sReg += "[" + ws.Cells[i, j].Text + "]";
-                                    }                                       
+                                    }
                                 }
                                 else
+                                {
                                     Errors.Add(string.Format("Valor requerido registro {0}{1}", ColumnName(j), i));
+                                    CuentaErrores = CuentaErrores + 1;
+                                }
                             }
                             regList.Add(reg);
                             stringList.Add(sReg);
+                            if (CuentaErrores > 4)
+                            {
+                                Errors.Add("<br/><p> Valide todo su archivo teniendo en cuenta estos errores </p>");
+                                throw new InvalidOperationException(string.Join("<br/>", Errors.ToArray()));
+                            }
                         }
                     }
 
@@ -278,10 +308,10 @@ namespace SNS.AUD.BLL.Adapters
                     if (0 < Errors.Count)
                         throw new InvalidOperationException(string.Join("<br/>", Errors.ToArray()));
 
-                    CfgMuestraDC muestraA = await CfgMuestraAd.Instance.GetById(model.IdCfgMuestra);
+                    //CfgMuestraDC muestraA = await CfgMuestraAd.Instance.GetById(model.IdCfgMuestra);
 
-                    CfgRangoMuestraDC rango = await CfgRangoMuestraAd.Instance.GetById(model.IdCfgMuestra, totalRegistros);
-                    if (rango == null)
+                    CfgRangoMuestraDC rango1 = await CfgRangoMuestraAd.Instance.GetById(model.IdCfgMuestra, totalRegistros);
+                    if (rango1 == null)
                         throw new InvalidOperationException(string.Format("No se encontro rango para el total de registros {0}", totalRegistros));
 
                     Generics.Shuffle<RegistroXML>(regList);
@@ -290,28 +320,28 @@ namespace SNS.AUD.BLL.Adapters
 
                     if (muestraA.Nombre == "Grupo1")
                     {
-                        TotalAuditar = rango.Porcentaje;
+                        TotalAuditar = rango1.Porcentaje;
                     }
                     else if (muestraA.Nombre == "Grupo2")
                     {
-                        TotalAuditar = rango.Porcentaje;
+                        TotalAuditar = rango1.Porcentaje;
                     }
                     else if (muestraA.Nombre == "Grupo3")
                     {
-                        TotalAuditar = rango.Porcentaje;
+                        TotalAuditar = rango1.Porcentaje;
                     }
                     else if (muestraA.Nombre == "Grupo4")
                     {
-                        TotalAuditar = rango.Porcentaje;
+                        TotalAuditar = rango1.Porcentaje;
                     }
                     else if (muestraA.Nombre == "Grupo5")
                     {
-                        TotalAuditar = rango.Porcentaje;
+                        TotalAuditar = rango1.Porcentaje;
                     }
                     else
                     {
                         TotalAuditar = (int)Math.Sqrt(Convert.ToDouble(totalRegistros)) + 1;
-                        TotalAuditar = (int)(TotalAuditar * (rango.Porcentaje / 100D));
+                        TotalAuditar = (int)(TotalAuditar * (rango1.Porcentaje / 100D));
                     }
                     
                     //TotalAuditar = (int)(TotalAuditar * (rango.Porcentaje / 100D));
