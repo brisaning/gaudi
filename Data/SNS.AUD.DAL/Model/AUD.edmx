@@ -244,7 +244,7 @@
           <Property Name="Id" Type="uniqueidentifier" Nullable="false" />
           <Property Name="IdCfgCriterio" Type="uniqueidentifier" Nullable="false" />
           <Property Name="Nombre" Type="varchar" MaxLength="200" Nullable="false" />
-          <Property Name="Descripcion" Type="varchar" MaxLength="1000" Nullable="false" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="1500" />
           <Property Name="Activo" Type="bit" Nullable="false" />
           <Property Name="FechaReg" Type="datetime" Nullable="false" />
           <Property Name="UsuarioReg" Type="varchar" MaxLength="100" Nullable="false" />
@@ -1432,16 +1432,16 @@
           <Parameter Name="IdCfgEtapa" Type="uniqueidentifier" Mode="In" />
           <Parameter Name="Usuario" Type="varchar" Mode="In" />
         </Function>
-		<Function Name="SP_SemillaGruposxEtapa" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
-			<Parameter Name="IdCfgEtapa" Type="uniqueidentifier" Mode="In" />
-			<Parameter Name="Usuario" Type="varchar" Mode="In" />
-		</Function>
-		<Function Name="RptAuditoria" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
+        <Function Name="RptAuditoria" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="IdAuditoria" Type="nvarchar" Mode="In" />
         </Function>
         <Function Name="SP_FinalizaAuditoriasIncumplimiento" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD" />
         <Function Name="SP_recorrido" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="ETAPA" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="SP_SemillaGruposxEtapa" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
+          <Parameter Name="IdCfgEtapa" Type="uniqueidentifier" Mode="In" />
+          <Parameter Name="Usuario" Type="varchar" Mode="In" />
         </Function>
         <Function Name="UpdateUserVigilado" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="AUD">
           <Parameter Name="IdUser" Type="nvarchar" Mode="In" />
@@ -2034,8 +2034,8 @@
           </FunctionImport>
 			<FunctionImport Name="SP_SemillaGruposxEtapa">
 				<Parameter Name="IdCfgEtapa" Mode="In" Type="Guid" />
-				<Parameter Name="Usuario" Mode="In" Type="String" />
-			</FunctionImport>
+            <Parameter Name="Usuario" Mode="In" Type="String" />
+          </FunctionImport>
 			<FunctionImport Name="GetAuditoriaSNS" ReturnType="Collection(Model.AuditoriaSNS)" />
           <FunctionImport Name="CreateAuditoria_bk_15092022" ReturnType="Collection(Model.CreateAuditoria_bk_15092022_Result)">
             <Parameter Name="xmlObj" Mode="In" Type="String" />
@@ -2542,7 +2542,7 @@
           <Property Name="Id" Type="Guid" Nullable="false" />
           <Property Name="IdCfgCriterio" Type="Guid" Nullable="false" />
           <Property Name="Nombre" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="false" />
-          <Property Name="Descripcion" Type="String" Nullable="false" MaxLength="1000" FixedLength="false" Unicode="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="1500" FixedLength="false" Unicode="false" />
           <Property Name="Activo" Type="Boolean" Nullable="false" />
           <Property Name="FechaReg" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="UsuarioReg" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="false" />

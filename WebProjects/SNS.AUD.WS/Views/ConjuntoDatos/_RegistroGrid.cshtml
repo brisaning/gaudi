@@ -139,7 +139,8 @@
 
     columns.Add(model =>
     "<div class=\"btn-group optionsCol \" >"
-    + "<button  " + ((model.Col1 == null || Efinalizado) ? "disabled" : "") + " type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Editar\" onclick=\"CriterioJS.registro.edit.open('" + model.Id + "')\"><span class='glyphicon glyphicon-pencil'></span></button>"
+    //+ "<button  " + ((model.Col1 == null || Efinalizado) ? "disabled" : "") + " type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Editar\" onclick=\"CriterioJS.registro.edit.open('" + model.Id + "')\"><span class='glyphicon glyphicon-pencil'></span></button>"
+    + "<button  " + ((model.Col1 == null || Efinalizado) ? "disabled" : "") + " type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Editarrrrr\" onclick=\"CriterioJS.registro.edit.open('" + model.Id + "')\"><span class='glyphicon glyphicon-pencil'></span></button>"
         + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Soportes\" onclick=\"CriterioJS.soporte.open('" + model.Id + "')\"><span class='glyphicon glyphicon-paperclip'></span></button>"
         + "<button type = \"button\" class=\"btn btn-xs btn-default\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"Comentario Verificador\" onclick=\"CriterioJS.comentario.open('" + model.Id + "')\"><span class='glyphicon glyphicon-comment'></span></button>"
         + "</div>").Encoded(false).Css("text-center");

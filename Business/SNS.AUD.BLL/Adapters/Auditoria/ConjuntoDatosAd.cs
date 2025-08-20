@@ -106,6 +106,8 @@ namespace SNS.AUD.BLL.Adapters
                 CriterioDC criterio = await CriterioAd.Instance.GetById(cd.IdCriterio);
                 AuditoriaDC audi = await AuditoriaAd.Instance.GetByConjuntoDatosId(model.Id);
 
+                if (audi.EEstado == EEstadoAuditoria.Desarrollo && model.EEstado == EEstadoConjuntoDatos.Finalizado )
+                    throw new InvalidOperationException("Actualización no permitida");
                 //Flujos Permitidos
                 //Inicio - Ajuste para cuando la auditoria esta cancelada o finalizada o finalizadaSNS - JLR
                 if (audi.EEstado == EEstadoAuditoria.Cancelada || audi.EEstado == EEstadoAuditoria.Finalizada || audi.EEstado == EEstadoAuditoria.CerradaIncumpleD
